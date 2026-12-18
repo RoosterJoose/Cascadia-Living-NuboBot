@@ -151,7 +151,9 @@
         setNav(false);
         document.body.classList.remove('drawer-open');
         const drawer = document.getElementById('shortlistDrawer');
-        if (drawer) drawer.setAttribute('aria-hidden', 'true');
+        if (drawer) drawer.setAttribute('inert', '');
+        const btn = document.getElementById('shortlistBtn');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
       }
     });
 
@@ -184,27 +186,29 @@
       const dot = document.getElementById('cursorDot');
       const ring = document.getElementById('cursorRing');
       if (dot && ring) {
-        let mx = window.innerWidth / 2, my = window.innerHeight / 2, rx = mx, ry = my, shown = false;
+        let mx = window.innerWidth / 2, my = window.innerHeight / 2, rx = mx, ry = my, shown = false, raf = null;
         const interactive = 'a, button, .chip, input, select, textarea, .prop-card, .journal-card, .area-tile, .pin, .save-btn';
+        const moveDot = () => { dot.style.transform = `translate3d(${mx}px,${my}px,0) translate(-50%,-50%)`; };
+        const follow = () => {
+          rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+          ring.style.transform = `translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;
+          if (Math.abs(mx - rx) + Math.abs(my - ry) > 0.3) raf = window.requestAnimationFrame(follow);
+          else raf = null;
+        };
         document.addEventListener('mousemove', (event) => {
           mx = event.clientX; my = event.clientY;
-          dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+          moveDot();
           if (!shown) {
             shown = true; rx = mx; ry = my;
-            ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+            ring.style.transform = `translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;
             document.body.classList.add('cursor-ready');
           }
+          if (!raf) raf = window.requestAnimationFrame(follow);
           const target = event.target.closest(interactive);
           ring.classList.toggle('is-hover', Boolean(target));
         }, { passive: true });
         document.addEventListener('mouseleave', () => document.body.classList.remove('cursor-ready'));
         document.addEventListener('mouseenter', () => { if (shown) document.body.classList.add('cursor-ready'); });
-        const follow = () => {
-          rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
-          ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-          window.requestAnimationFrame(follow);
-        };
-        window.requestAnimationFrame(follow);
       }
     }
 
@@ -212,12 +216,14 @@
     const openDrawer = () => {
       document.body.classList.add('drawer-open');
       const drawer = document.getElementById('shortlistDrawer');
-      if (drawer) drawer.setAttribute('aria-hidden', 'false');
+      if (drawer) { drawer.removeAttribute('inert'); const closeBtn = document.getElementById('drawerClose'); if (closeBtn) closeBtn.focus(); }
+      if (shortlistBtn) shortlistBtn.setAttribute('aria-expanded', 'true');
     };
     const closeDrawer = () => {
       document.body.classList.remove('drawer-open');
       const drawer = document.getElementById('shortlistDrawer');
-      if (drawer) drawer.setAttribute('aria-hidden', 'true');
+      if (drawer) drawer.setAttribute('inert', '');
+      if (shortlistBtn) { shortlistBtn.setAttribute('aria-expanded', 'false'); shortlistBtn.focus(); }
     };
     const shortlistBtn = document.getElementById('shortlistBtn');
     const drawerClose = document.getElementById('drawerClose');
