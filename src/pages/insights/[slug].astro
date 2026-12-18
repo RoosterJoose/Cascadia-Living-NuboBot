@@ -10,11 +10,15 @@ const related = articles.filter(a => a.slug !== article.slug);
 ---
 <Base title={article.title} description={article.excerpt} image={article.image}>
   <style>
-    .article-hero{position:relative;padding:190px 0 90px;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line)}
-    .article-hero-bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;filter:saturate(.82)}
-    .article-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,17,20,.68),rgba(5,21,24,.6) 45%,rgba(5,21,24,.96)),linear-gradient(90deg,rgba(4,17,20,.8),transparent 70%)}
+    .article-hero{position:relative;min-height:68vh;display:flex;align-items:flex-end;padding:200px 0 86px;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line)}
+    .article-hero::after{content:"";position:absolute;inset:18px;z-index:1;border:1px solid rgba(215,184,122,.15);pointer-events:none}
+    .article-hero .wrap{position:relative;z-index:2}
+    .article-hero-bg{position:absolute;inset:-4%;z-index:-2;background-size:cover;background-position:center;filter:saturate(.82);animation:heroDrift 24s ease-in-out infinite alternate}
+    .article-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,17,20,.62),rgba(5,21,24,.55) 45%,rgba(5,21,24,.96)),linear-gradient(90deg,rgba(4,17,20,.82),transparent 72%)}
     .article-hero .eyebrow{margin-bottom:18px}
-    .article-hero h1{font-size:clamp(2.8rem,6vw,5.7rem);max-width:980px}
+    .article-hero h1{font-size:clamp(2.9rem,6.4vw,6.2rem);max-width:1040px;line-height:.9;text-shadow:0 10px 50px rgba(0,0,0,.35)}
+    .article-hero .wrap::after{content:"SCROLL TO READ";position:absolute;right:0;bottom:-46px;writing-mode:vertical-rl;font-size:.54rem;letter-spacing:.3em;color:rgba(236,229,214,.34);pointer-events:none}
+    @keyframes heroDrift{to{transform:scale(1.08) translateX(1%)}}
     .article-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin-top:24px}
     .article-layout{display:grid;grid-template-columns:minmax(0,740px) 1fr;gap:70px;align-items:start}
     .article-body{padding-top:8px}
