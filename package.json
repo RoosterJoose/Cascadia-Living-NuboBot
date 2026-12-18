@@ -9,9 +9,13 @@
     "dev": "astro dev",
     "prebuild": "node scripts/prepare-assets.mjs",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "astro": "5.7.3"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
   }
 }
