@@ -31,6 +31,7 @@ const schema = {
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
+  <link rel="preload" as="image" href={image} fetchpriority="high">
   <meta name="theme-color" content="#051518">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,12 +58,12 @@ const schema = {
   <Header />
   <main id="main"><slot /></main>
   <Footer />
-  <button class="shortlist-btn" id="shortlistBtn" type="button" aria-label="Open saved shortlist">
+  <button class="shortlist-btn" id="shortlistBtn" type="button" aria-controls="shortlistDrawer" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.5 3c0 5.5-7.5 10.1-7.5 10.1Z"/></svg>
-    Saved <span class="count zero" id="shortlistCount">0</span>
+    Saved <span class="count zero" id="shortlistCount">0</span><span class="sr-only"> properties · open saved shortlist</span>
   </button>
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="shortlist-drawer" id="shortlistDrawer" aria-label="Saved properties" aria-hidden="true">
+  <aside class="shortlist-drawer" id="shortlistDrawer" aria-label="Saved properties" inert>
     <div class="drawer-head">
       <h3>Your shortlist</h3>
       <button class="drawer-close" id="drawerClose" type="button" aria-label="Close shortlist">✕</button>
