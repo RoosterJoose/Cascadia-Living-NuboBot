@@ -53,7 +53,7 @@ const others = listings.filter((l) => l.slug !== listing.slug).slice(0, 3);
     .amenity-list span{font-size:.74rem;border:1px solid var(--line);border-radius:999px;padding:9px 14px;color:var(--muted);background:rgba(255,255,255,.03)}
     .plan-card{border:1px solid var(--line);border-radius:18px;padding:20px;background:rgba(5,21,24,.45);margin-top:16px}
     .plan-card svg{width:100%;height:auto;display:block}
-    .plan-note{font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(236,229,214,.4);margin-top:12px}
+    .plan-note{font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(236,229,214,.68);margin-top:12px}
     .sidebar{position:sticky;top:104px;display:flex;flex-direction:column;gap:18px}
     .sidebar .form-card{padding:26px}
     .sidebar-actions{display:flex;gap:10px;flex-wrap:wrap}
@@ -205,7 +205,7 @@ const others = listings.filter((l) => l.slug !== listing.slug).slice(0, 3);
           <form id="showingForm" novalidate>
             <div class="field"><label for="shName">Name</label><input id="shName" name="name" type="text" autocomplete="name" required></div>
             <div class="field"><label for="shEmail">Email</label><input id="shEmail" name="email" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="shPhone">Phone <span style="text-transform:none;letter-spacing:0;color:rgba(236,229,214,.4)">(optional)</span></label><input id="shPhone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="shPhone">Phone <span style="text-transform:none;letter-spacing:0;color:rgba(236,229,214,.65)">(optional)</span></label><input id="shPhone" name="phone" type="tel" autocomplete="tel"></div>
             <div class="field"><label for="shMsg">Message</label><textarea id="shMsg" name="message">I'd like to arrange a private showing of {listing.title}.</textarea></div>
             <button class="btn btn-gold" style="width:100%" type="submit">Request private showing
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
@@ -218,7 +218,7 @@ const others = listings.filter((l) => l.slug !== listing.slug).slice(0, 3);
             <p>This is a pre-launch preview, so no message has been sent yet. In the live site, your request for {listing.title} would now be delivered privately.</p>
           </div>
         </div>
-        <div class="sidebar-actions reveal">
+        <div class="sidebar-actions">
           <button class="btn btn-outline save-btn" style="position:relative;top:auto;right:auto;width:auto;height:auto;border-radius:999px;display:inline-flex;gap:9px;padding:14px 18px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase" type="button" data-slug={listing.slug} aria-label={`Save ${listing.title} to shortlist`} aria-pressed="false">
             <svg viewBox="0 0 24 24" style="width:15px;height:15px" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.5 3c0 5.5-7.5 10.1-7.5 10.1Z"/></svg>
             Save to shortlist
