@@ -22,7 +22,7 @@ const initial = areas[0];
     .detail-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,21,24,.62))}
     .detail-body{padding:26px 28px 30px;display:flex;flex-direction:column;flex:1}
     .detail-body .meta-line{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-    .detail-body h3{font-family:var(--serif);font-size:2.5rem;line-height:1;margin-bottom:12px}
+    .detail-body h2{font-family:var(--serif);font-size:2.5rem;line-height:1;margin-bottom:12px}
     .detail-body p{font-size:.9rem;line-height:1.8;margin-bottom:18px}
     .best-for{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
     .best-for span{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line-gold);border-radius:999px;padding:7px 11px;color:var(--gold-soft)}
@@ -88,7 +88,7 @@ const initial = areas[0];
         <div class="detail-photo"><img id="areaDetailImg" src={initial.image} alt={initial.name} width="900" height="560"></div>
         <div class="detail-body">
           <div class="meta-line"><span id="areaDetailCounty">{initial.county}</span><span id="areaDetailKind">{initial.kind}</span></div>
-          <h3 id="areaDetailName">{initial.name}</h3>
+          <h2 id="areaDetailName">{initial.name}</h2>
           <p id="areaDetailDesc">{initial.description}</p>
           <div class="best-for" id="areaDetailBest">{initial.bestFor.map(b => <span>{b}</span>)}</div>
           <a class="btn btn-gold" id="areaDetailLink" href="/properties/">Explore preview properties
