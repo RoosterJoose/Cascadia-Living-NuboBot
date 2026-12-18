@@ -155,6 +155,59 @@
       }
     });
 
+    // Cinematic page curtain transitions
+    const curtain = document.getElementById('pageCurtain');
+    let leaving = false;
+    if (curtain) {
+      window.addEventListener('pageshow', () => { leaving = false; curtain.classList.remove('leaving'); });
+      document.addEventListener('click', (event) => {
+        if (reduceMotion) return;
+        const link = event.target.closest('a[href]');
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        if (link.target === '_blank' || link.hasAttribute('download')) return;
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || /^(mailto:|tel:|javascript:)/i.test(href)) return;
+        const url = new URL(link.href, location.href);
+        if (url.origin !== location.origin) return;
+        if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+        if (url.href === location.href) return;
+        event.preventDefault();
+        if (leaving) return;
+        leaving = true;
+        curtain.classList.add('leaving');
+        setTimeout(() => { window.location.href = url.href; }, 380);
+      }, true);
+    }
+
+    // Subtle custom cursor (desktop pointer devices only)
+    if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const dot = document.getElementById('cursorDot');
+      const ring = document.getElementById('cursorRing');
+      if (dot && ring) {
+        let mx = window.innerWidth / 2, my = window.innerHeight / 2, rx = mx, ry = my, shown = false;
+        const interactive = 'a, button, .chip, input, select, textarea, .prop-card, .journal-card, .area-tile, .pin, .save-btn';
+        document.addEventListener('mousemove', (event) => {
+          mx = event.clientX; my = event.clientY;
+          dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+          if (!shown) {
+            shown = true; rx = mx; ry = my;
+            ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+            document.body.classList.add('cursor-ready');
+          }
+          const target = event.target.closest(interactive);
+          ring.classList.toggle('is-hover', Boolean(target));
+        }, { passive: true });
+        document.addEventListener('mouseleave', () => document.body.classList.remove('cursor-ready'));
+        document.addEventListener('mouseenter', () => { if (shown) document.body.classList.add('cursor-ready'); });
+        const follow = () => {
+          rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+          ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+          window.requestAnimationFrame(follow);
+        };
+        window.requestAnimationFrame(follow);
+      }
+    }
+
     // Shortlist drawer
     const openDrawer = () => {
       document.body.classList.add('drawer-open');
