@@ -18,7 +18,7 @@ import Base from '../layouts/Base.astro';
     .step-meter span{height:2px;flex:1;background:rgba(255,255,255,.12);overflow:hidden;border-radius:2px}
     .step-meter span i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s ease}
     .step-meter span.done i{width:100%}
-    .step-labels{display:flex;justify-content:space-between;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(236,229,214,.42);margin-bottom:26px}
+    .step-labels{display:flex;justify-content:space-between;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(236,229,214,.68);margin-bottom:26px}
     .step-labels span.active{color:var(--gold-soft)}
     .val-step{display:none}
     .val-step.active{display:block;animation:fadeUp .45s ease both}
@@ -115,7 +115,7 @@ import Base from '../layouts/Base.astro';
               <div class="field"><label for="vName">Name</label><input id="vName" type="text" autocomplete="name" required></div>
               <div class="field"><label for="vEmail">Email</label><input id="vEmail" type="email" autocomplete="email" required></div>
             </div>
-            <div class="field"><label for="vPhone">Phone <span style="text-transform:none;letter-spacing:0;color:rgba(236,229,214,.4)">(optional)</span></label><input id="vPhone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="vPhone">Phone <span style="text-transform:none;letter-spacing:0;color:rgba(236,229,214,.65)">(optional)</span></label><input id="vPhone" type="tel" autocomplete="tel"></div>
             <label class="checkbox-row"><input type="checkbox" id="vConsent" required> I agree to be contacted about my property and understand this is a pre-launch preview.</label>
             <div class="form-actions">
               <button class="btn btn-ghost" type="button" data-back="2">← Back</button>
