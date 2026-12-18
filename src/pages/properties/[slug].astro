@@ -14,6 +14,10 @@ const others = listings.filter((l) => l.slug !== listing.slug).slice(0, 3);
 <Base title={listing.title} description={`${listing.title} — ${listing.location}. ${listing.tagline} Sample preview listing from Cascadia Living.`} image={listing.image}>
   <style>
     .property-hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;padding:160px 0 50px;isolation:isolate;background-size:cover;background-position:center;transition:background-image .5s ease}
+    .property-hero .hero-frame{position:absolute;inset:18px;z-index:1;border:1px solid rgba(215,184,122,.16);pointer-events:none}
+    .property-hero .hero-frame::before,.property-hero .hero-frame::after{content:"";position:absolute;width:26px;height:26px;border:1px solid rgba(215,184,122,.62)}
+    .property-hero .hero-frame::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+    .property-hero .hero-frame::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
     .property-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,17,20,.62) 0%,rgba(4,17,20,.18) 35%,rgba(4,17,20,.92) 100%),linear-gradient(90deg,rgba(4,17,20,.7),transparent 68%)}
     .hero-top{position:absolute;top:112px;left:0;right:0;display:flex;justify-content:space-between;align-items:center}
     .back-link{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.75);display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);background:rgba(5,21,24,.4);backdrop-filter:blur(10px);padding:9px 15px;border-radius:999px;transition:all .25s}
@@ -81,6 +85,7 @@ const others = listings.filter((l) => l.slug !== listing.slug).slice(0, 3);
   </style>
 
   <section class="property-hero" id="propertyHero" style={`background-image:url('${listing.image}')`}>
+    <div class="hero-frame" aria-hidden="true"></div>
     <div class="wrap hero-top">
       <a class="back-link" href="/properties/">← All preview properties</a>
       <button class="save-btn hero-save" type="button" data-slug={listing.slug} aria-label={`Save ${listing.title} to shortlist`} aria-pressed="false">
