@@ -46,6 +46,12 @@ const schema = {
   <script is:inline src="/scripts/site.js" defer></script>
 </head>
 <body>
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true">
+    <img src="/logo.webp" alt="" width="600" height="200">
+    <span></span>
+  </div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <Header />
