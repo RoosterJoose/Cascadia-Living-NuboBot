@@ -1,0 +1,203 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Sell With Cascadia" description="A considered, multi-step valuation and consultation experience for legacy waterfront and acreage property owners in Snohomish and Skagit Counties." image="/images/listing-4.webp">
+  <style>
+    .sell-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+    .sell-copy{position:sticky;top:110px}
+    .sell-copy h2{font-size:clamp(2.6rem,4.5vw,4.5rem);margin:16px 0 22px}
+    .sell-copy h2 em{color:var(--gold-soft)}
+    .sell-copy p{font-size:.96rem;max-width:450px;margin-bottom:18px}
+    .value-points{margin-top:34px;display:flex;flex-direction:column;gap:0}
+    .value-point{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:42px 1fr;gap:16px}
+    .value-point:last-child{border-bottom:1px solid var(--line)}
+    .value-point .n{font-family:var(--serif);font-size:1.4rem;color:var(--gold)}
+    .value-point h3{font-family:var(--serif);font-size:1.5rem;margin-bottom:5px}
+    .value-point p{font-size:.82rem;line-height:1.7;margin:0}
+    .step-meter{display:flex;gap:8px;margin-bottom:22px}
+    .step-meter span{height:2px;flex:1;background:rgba(255,255,255,.12);overflow:hidden;border-radius:2px}
+    .step-meter span i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s ease}
+    .step-meter span.done i{width:100%}
+    .step-labels{display:flex;justify-content:space-between;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(236,229,214,.42);margin-bottom:26px}
+    .step-labels span.active{color:var(--gold-soft)}
+    .val-step{display:none}
+    .val-step.active{display:block;animation:fadeUp .45s ease both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .form-actions{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+    .checkbox-row{display:flex;gap:10px;align-items:flex-start;font-size:.78rem;color:var(--muted);line-height:1.6;margin:12px 0}
+    .checkbox-row input{accent-color:var(--gold);margin-top:4px}
+    .sell-note{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:rgba(10,36,40,.5);margin-top:26px;font-size:.78rem;line-height:1.7;color:var(--muted)}
+    .sell-note i{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:7px;flex-shrink:0;box-shadow:0 0 10px var(--gold)}
+    .next-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .next-step{border:1px solid var(--line);border-radius:18px;padding:26px;background:rgba(5,21,24,.3)}
+    .next-step strong{display:block;font-family:var(--serif);font-size:2.2rem;font-weight:400;color:var(--gold-soft);line-height:1;margin-bottom:16px}
+    .next-step h3{font-family:var(--serif);font-size:1.55rem;margin-bottom:8px}
+    .next-step p{font-size:.83rem;line-height:1.75}
+    @media (max-width:1000px){
+      .sell-grid{grid-template-columns:1fr;gap:46px}
+      .sell-copy{position:static}
+      .next-steps{grid-template-columns:1fr}
+    }
+  </style>
+
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('/images/listing-4.webp')"></div>
+    <div class="wrap">
+      <p class="eyebrow reveal">Sell with Cascadia</p>
+      <h1 class="reveal">Your property has a story. <em>Let's tell it well.</em></h1>
+      <p class="lead reveal reveal-d1">A thoughtful valuation and consultation experience for owners of waterfront and legacy acreage in Snohomish and Skagit Counties.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap sell-grid">
+      <div class="sell-copy reveal">
+        <p class="eyebrow">A stewardship conversation</p>
+        <h2>What is your legacy property <em>worth?</em></h2>
+        <p>Not simply a number. A legacy property carries shoreline, timber, views, privacy and decades of memory — and the right buyer sees all of it. Our role is to understand what makes your place rare, then present it with care.</p>
+        <p>Share a few details below. In the full site, this would open a private conversation with a tailored property assessment.</p>
+        <div class="value-points">
+          <div class="value-point"><div class="n">01</div><div><h3>Listen first</h3><p>We begin with your timeline, your plans and what you love about the land.</p></div></div>
+          <div class="value-point"><div class="n">02</div><div><h3>Position with care</h3><p>Waterfronts and acreage are valued differently. We look at the whole asset, not a formula.</p></div></div>
+          <div class="value-point"><div class="n">03</div><div><h3>Present quietly</h3><p>Photography, storytelling and a discreet network of qualified buyers — never noise for noise's sake.</p></div></div>
+        </div>
+        <div class="sell-note"><i></i><div><strong style="color:var(--mist);font-weight:500">Pre-launch preview.</strong> Cascadia Living is preparing for launch and licensure. This valuation flow is illustrative and does not provide a formal appraisal or brokerage representation.</div></div>
+      </div>
+
+      <div class="form-card reveal reveal-d1">
+        <form id="valuationForm" novalidate>
+          <div class="step-meter" aria-hidden="true"><span class="done"><i></i></span><span><i></i></span><span><i></i></span></div>
+          <div class="step-labels"><span class="active" data-label="1">01 Property</span><span data-label="2">02 Story</span><span data-label="3">03 Contact</span></div>
+
+          <div class="val-step active" data-step="1">
+            <p class="eyebrow" style="margin-bottom:10px">Step one</p>
+            <h3>The property</h3>
+            <p class="sub">Start with the basics. You can refine details with us later.</p>
+            <div class="form-grid">
+              <div class="field"><label for="vCounty">County</label>
+                <select id="vCounty" required><option value="">Select county</option><option>Snohomish County</option><option>Skagit County</option><option>Other / not sure</option></select>
+              </div>
+              <div class="field"><label for="vType">Property type</label>
+                <select id="vType" required><option value="">Select type</option><option>Waterfront home</option><option>Legacy acreage</option><option>Waterfront acreage</option><option>Country retreat</option><option>Other</option></select>
+              </div>
+              <div class="field"><label for="vAcres">Approximate acres</label><input id="vAcres" type="number" min="0" step="0.1" placeholder="e.g. 5"></div>
+              <div class="field"><label for="vWater">Shoreline or water access?</label>
+                <select id="vWater"><option>No</option><option>Yes — saltwater</option><option>Yes — lake or river</option><option>Yes — acreage with creek/pond</option></select>
+              </div>
+            </div>
+            <div class="form-actions"><span></span><button class="btn btn-gold" type="button" data-next="2">Continue <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button></div>
+          </div>
+
+          <div class="val-step" data-step="2">
+            <p class="eyebrow" style="margin-bottom:10px">Step two</p>
+            <h3>The story</h3>
+            <p class="sub">What makes this place feel like home?</p>
+            <div class="form-grid">
+              <div class="field"><label for="vTimeline">Timeline</label>
+                <select id="vTimeline" required><option value="">Select a timeframe</option><option>Exploring possibilities</option><option>Within 6–12 months</option><option>Within 3–6 months</option><option>Within 3 months</option><option>Ready now</option></select>
+              </div>
+              <div class="field"><label for="vLiving">Currently</label>
+                <select id="vLiving"><option>Primary residence</option><option>Vacation home</option><option>Rental / investment</option><option>Land only</option><option>Estate / family property</option></select>
+              </div>
+            </div>
+            <div class="field"><label for="vStory">What do you love about it?</label><textarea id="vStory" placeholder="The light in the morning, the shoreline, the old-growth firs, the quiet…"></textarea></div>
+            <div class="form-actions">
+              <button class="btn btn-ghost" type="button" data-back="1">← Back</button>
+              <button class="btn btn-gold" type="button" data-next="3">Continue <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+            </div>
+          </div>
+
+          <div class="val-step" data-step="3">
+            <p class="eyebrow" style="margin-bottom:10px">Step three</p>
+            <h3>Your details</h3>
+            <p class="sub">Where should we follow up with your private consultation?</p>
+            <div class="form-grid">
+              <div class="field"><label for="vName">Name</label><input id="vName" type="text" autocomplete="name" required></div>
+              <div class="field"><label for="vEmail">Email</label><input id="vEmail" type="email" autocomplete="email" required></div>
+            </div>
+            <div class="field"><label for="vPhone">Phone <span style="text-transform:none;letter-spacing:0;color:rgba(236,229,214,.4)">(optional)</span></label><input id="vPhone" type="tel" autocomplete="tel"></div>
+            <label class="checkbox-row"><input type="checkbox" id="vConsent" required> I agree to be contacted about my property and understand this is a pre-launch preview.</label>
+            <div class="form-actions">
+              <button class="btn btn-ghost" type="button" data-back="2">← Back</button>
+              <button class="btn btn-gold" type="submit">Request my private valuation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+            </div>
+          </div>
+        </form>
+        <div class="form-success" id="valuationSuccess" role="status">
+          <div class="icon">✓</div>
+          <h3>Your story is in good hands.</h3>
+          <p id="valuationSummary">Thank you. This preview has saved your details on this device only.</p>
+          <p>In the live site, your private valuation request would now be delivered to Cascadia Living for a personal follow-up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-deep">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">What happens next</p><h2>A quiet, <em>clear path.</em></h2></div>
+        <p>No obligation, no pressure — just a considered next step.</p>
+      </div>
+      <div class="next-steps">
+        <div class="next-step reveal"><strong>01</strong><h3>A private conversation</h3><p>We listen to your plans and answer questions about timing, preparation and the current market for properties like yours.</p></div>
+        <div class="next-step reveal reveal-d1"><strong>02</strong><h3>A tailored perspective</h3><p>We walk the land with you, consider what makes it rare, and prepare a thoughtful view of value and positioning.</p></div>
+        <div class="next-step reveal reveal-d2"><strong>03</strong><h3>A plan at your pace</h3><p>If the time is right, we prepare photography, story and a discreet launch strategy befitting the property.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('valuationForm');
+      const success = document.getElementById('valuationSuccess');
+      const steps = Array.from(form.querySelectorAll('.val-step'));
+      const meter = Array.from(form.querySelectorAll('.step-meter span'));
+      const labels = Array.from(form.querySelectorAll('.step-labels span'));
+      let current = 1;
+      function show(step) {
+        current = step;
+        steps.forEach(s => s.classList.toggle('active', Number(s.dataset.step) === step));
+        meter.forEach((m, i) => m.classList.toggle('done', i < step));
+        labels.forEach(l => l.classList.toggle('active', Number(l.dataset.label) === step));
+      }
+      function validate(step) {
+        const panel = steps.find(s => Number(s.dataset.step) === step);
+        let ok = true;
+        panel.querySelectorAll('[required]').forEach(el => {
+          let valid = el.type === 'checkbox' ? el.checked : el.value.trim() !== '';
+          if (el.type === 'email') valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value);
+          el.classList.toggle('is-error', !valid);
+          if (!valid) ok = false;
+        });
+        if (!ok && window.CL) window.CL.toast('Please complete the highlighted fields.');
+        return ok;
+      }
+      form.querySelectorAll('[data-next]').forEach(btn => btn.addEventListener('click', () => {
+        if (!validate(current)) return;
+        show(Number(btn.dataset.next));
+      }));
+      form.querySelectorAll('[data-back]').forEach(btn => btn.addEventListener('click', () => show(Number(btn.dataset.back))));
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!validate(3)) return;
+        const data = {
+          county: document.getElementById('vCounty').value,
+          propertyType: document.getElementById('vType').value,
+          acres: document.getElementById('vAcres').value,
+          shoreline: document.getElementById('vWater').value,
+          timeline: document.getElementById('vTimeline').value,
+          name: document.getElementById('vName').value.trim(),
+          email: document.getElementById('vEmail').value.trim(),
+          at: new Date().toISOString()
+        };
+        try { localStorage.setItem('cl_valuation', JSON.stringify(data)); } catch (err) {}
+        document.getElementById('valuationSummary').textContent = `Thank you, ${data.name.split(' ')[0] || 'there'}. Your ${data.propertyType.toLowerCase()} in ${data.county} is saved for your private valuation follow-up.`;
+        form.style.display = 'none';
+        document.querySelector('.step-meter').style.display = 'none';
+        document.querySelector('.step-labels').style.display = 'none';
+        success.classList.add('show');
+      });
+    });
+  </script>
+</Base>

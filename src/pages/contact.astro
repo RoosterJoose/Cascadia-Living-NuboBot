@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+import { listings } from '../data/listings.js';
+const shortlistData = listings.map(({ slug, title, location, priceLabel, image }) => ({ slug, title, location, priceLabel, image }));
+---
+<Base title="Contact" description="Begin a private conversation with Cascadia Living about waterfront and legacy acreage in Snohomish and Skagit Counties, Washington." image="/images/hero-house.webp">
+  <style>
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+    .contact-info h2{font-size:clamp(2.6rem,4.4vw,4.3rem);margin:16px 0 22px}
+    .contact-info h2 em{color:var(--gold-soft)}
+    .contact-info p{font-size:.95rem;line-height:1.85;max-width:440px;margin-bottom:26px}
+    .contact-methods{display:flex;flex-direction:column;gap:0;margin-top:10px}
+    .contact-method{padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center}
+    .contact-method:last-child{border-bottom:1px solid var(--line)}
+    .contact-method small{display:block;font-size:.57rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+    .contact-method a,.contact-method span{font-size:.92rem;color:var(--mist)}
+    .contact-method a:hover{color:var(--gold-soft)}
+    .context-box{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:rgba(10,36,40,.58);margin-bottom:22px;display:none}
+    .context-box.show{display:block}
+    .context-box h4{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:10px}
+    .context-line{font-size:.78rem;color:var(--muted);line-height:1.7}
+    .context-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+    .context-chips span{font-size:.65rem;border:1px solid var(--line-gold);border-radius:999px;padding:6px 10px;color:var(--gold-soft)}
+    .what-next{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+    .what-next div{border-left:1px solid var(--line-gold);padding-left:18px}
+    .what-next strong{font-family:var(--serif);font-size:1.65rem;color:var(--gold-soft);display:block;margin-bottom:7px;font-weight:400}
+    .what-next p{font-size:.8rem;line-height:1.7}
+    @media (max-width:1000px){
+      .contact-grid{grid-template-columns:1fr;gap:44px}
+      .what-next{grid-template-columns:1fr}
+    }
+  </style>
+
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('/images/hero-house.webp')"></div>
+    <div class="wrap">
+      <p class="eyebrow reveal">Contact</p>
+      <h1 class="reveal">Begin a quiet <em>conversation.</em></h1>
+      <p class="lead reveal reveal-d1">Share what you're looking for — a shoreline, a valley, a retreat — and we'll help you find the place that fits.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap contact-grid">
+      <div class="contact-info reveal">
+        <p class="eyebrow">Cascadia Living</p>
+        <h2>Your next chapter starts with <em>place.</em></h2>
+        <p>Whether you're beginning to explore ownership of a waterfront sanctuary or considering the next chapter for a legacy property, we'd be glad to talk — with discretion and no pressure.</p>
+        <div class="contact-methods">
+          <div class="contact-method"><div><small>Email</small><a href={`mailto:${site.email}`}>{site.email}</a></div></div>
+          <div class="contact-method"><div><small>Telephone</small><a href={site.phoneHref}>{site.phone}</a></div></div>
+          <div class="contact-method"><div><small>Service area</small><span>Snohomish &amp; Skagit Counties, WA</span></div></div>
+          <div class="contact-method"><div><small>Availability</small><span>By appointment · Private consultations</span></div></div>
+        </div>
+        <p style="font-size:.76rem;line-height:1.75;margin-top:22px;color:rgba(236,229,214,.48)">Pre-launch preview: contact details and form delivery are placeholders and will be activated before launch. Cascadia Living is not yet a licensed brokerage or agent.</p>
+      </div>
+
+      <div class="form-card reveal reveal-d1">
+        <p class="eyebrow" style="margin-bottom:10px">Private consultation</p>
+        <h3>Tell us what you're drawn to.</h3>
+        <p class="sub">A few details help us prepare a thoughtful reply. Your saved shortlist and finder preferences travel with your request.</p>
+        <div class="context-box" id="contextBox" aria-live="polite">
+          <h4>Carried over from your visit</h4>
+          <div class="context-line" id="contextPrefs"></div>
+          <div class="context-chips" id="contextShortlist"></div>
+        </div>
+        <form id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="cName">Name</label><input id="cName" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="cPhone">Phone <span style="text-transform:none;letter-spacing:0;color:rgba(236,229,214,.4)">(optional)</span></label><input id="cPhone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="cInterest">I'm interested in</label>
+              <select id="cInterest" name="interest">
+                <option>Buying a waterfront property</option>
+                <option>Buying legacy acreage</option>
+                <option>Selling a property</option>
+                <option>Both buying and selling</option>
+                <option>Just exploring / staying in touch</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="cMsg">Your message</label><textarea id="cMsg" name="message" placeholder="Tell us about the place you're imagining — shoreline, acreage, county, timeline, or anything else on your mind."></textarea></div>
+          <label class="checkbox-row"><input type="checkbox" id="cConsent" required> I agree to be contacted about my inquiry and understand this is a pre-launch preview form.</label>
+          <button class="btn btn-gold" style="width:100%" type="submit">Request private consultation
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+          </button>
+          <p class="form-note">This preview form validates and confirms in your browser only — no data leaves your device yet. In the live site, it will be delivered securely to Cascadia Living.</p>
+        </form>
+        <div class="form-success" id="contactSuccess" role="status">
+          <div class="icon">✓</div>
+          <h3>Thank you — your note is ready.</h3>
+          <p id="contactSuccessText">This is a pre-launch preview, so no message has been sent yet. In the live site, your private consultation request would now be on its way.</p>
+          <p>We'd normally follow up within one business day.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap what-next reveal">
+      <div><strong>01</strong><p><span style="color:var(--mist)">We listen.</span> A short discovery conversation about the life you're imagining, your timing and questions.</p></div>
+      <div><strong>02</strong><p><span style="color:var(--mist)">We curate.</span> A private shortlist of places that fit — including quiet opportunities beyond the public market.</p></div>
+      <div><strong>03</strong><p><span style="color:var(--mist)">We walk the land.</span> Thoughtful, unhurried visits to see how a place feels in person.</p></div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ shortlistData }}>
+    document.addEventListener('DOMContentLoaded', () => {
+      const map = new Map((shortlistData || []).map(x => [x.slug, x]));
+      const get = (k, f) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? f : v; } catch(e) { return f; } };
+      const prefs = get('cl_prefs', null);
+      const saved = (get('cl_shortlist', []) || []).filter(s => map.has(s));
+      const box = document.getElementById('contextBox');
+      if (prefs || saved.length) {
+        const modeLabels = { waterfront: 'Waterfront', acreage: 'Legacy acreage', both: 'Waterfront & acreage' };
+        const budgets = ['$2M – $5M', '$5M – $10M', '$10M+'];
+        const parts = [];
+        if (prefs) parts.push(`Guided Finder: ${modeLabels[prefs.mode] || 'Waterfront'} · ${budgets[Number(prefs.budget) || 0] || budgets[1]}`);
+        box.classList.add('show');
+        document.getElementById('contextPrefs').textContent = parts.join(' · ') || 'Your saved shortlist is ready to share.';
+        if (saved.length) {
+          document.getElementById('contextShortlist').innerHTML = saved.map(slug => {
+            const item = map.get(slug);
+            return `<span>${item.title} · ${item.priceLabel}</span>`;
+          }).join('');
+        }
+        const msg = document.getElementById('cMsg');
+        if (!msg.value && saved.length) {
+          msg.value = `I'd love to learn more about ${saved.map(s => map.get(s).title).join(', ')}.`;
+        }
+      }
+      const form = document.getElementById('contactForm');
+      const success = document.getElementById('contactSuccess');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+        form.querySelectorAll('[required]').forEach(el => {
+          let ok = el.type === 'checkbox' ? el.checked : el.value.trim() !== '';
+          if (el.type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value);
+          el.classList.toggle('is-error', !ok);
+          if (!ok) valid = false;
+        });
+        if (!valid) {
+          if (window.CL) window.CL.toast('Please complete the highlighted fields.');
+          return;
+        }
+        const name = document.getElementById('cName').value.trim().split(' ')[0];
+        try {
+          const list = get('cl_inquiries', []);
+          list.push({ type: 'contact', name: document.getElementById('cName').value.trim(), email: document.getElementById('cEmail').value.trim(), interest: document.getElementById('cInterest').value, message: document.getElementById('cMsg').value.trim(), at: new Date().toISOString() });
+          localStorage.setItem('cl_inquiries', JSON.stringify(list));
+        } catch (err) {}
+        document.getElementById('contactSuccessText').textContent = `Thank you, ${name}. This is a pre-launch preview, so no message has been sent yet. In the live site, your private consultation request would now be on its way.`;
+        form.style.display = 'none';
+        success.classList.add('show');
+      });
+    });
+  </script>
+</Base>

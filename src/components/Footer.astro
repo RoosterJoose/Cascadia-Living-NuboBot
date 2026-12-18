@@ -1,0 +1,41 @@
+---
+import { site } from '../data/site.js';
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/logo.webp" alt="Cascadia Living" width="900" height="300">
+        <p>Waterfront sanctuaries and legacy acreage across Snohomish and Skagit Counties — represented with discretion, local insight and a distinctly modern hand.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="/properties/">Preview collection</a>
+        <a href="/areas/">Neighborhoods</a>
+        <a href="/sell/">Sell with Cascadia</a>
+        <a href="/insights/">The Journal</a>
+        <a href="/about/">About</a>
+      </div>
+      <div class="footer-col">
+        <h4>Areas</h4>
+        <a href="/areas/">Snohomish County</a>
+        <a href="/areas/">Skagit County</a>
+        <a href="/areas/">Camano Island</a>
+        <a href="/areas/">La Conner &amp; Bow</a>
+      </div>
+      <div class="footer-col">
+        <h4>Begin a conversation</h4>
+        <a href={'mailto:' + site.email}>{site.email}</a>
+        <a href={site.phoneHref}>{site.phone}</a>
+        <span>By appointment · Snohomish &amp; Skagit, WA</span>
+        <div class="footer-cta">
+          <a class="btn btn-outline btn-sm" href="/contact/">Private consultation</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} Cascadia Living. Pre-launch preview. {site.licenseNote}.</span>
+      <span>{site.disclaimer}</span>
+    </div>
+  </div>
+</footer>

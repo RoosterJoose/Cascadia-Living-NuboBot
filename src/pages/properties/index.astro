@@ -1,0 +1,208 @@
+---
+import Base from '../../layouts/Base.astro';
+import PropertyCard from '../../components/PropertyCard.astro';
+import { listings, settingFilters } from '../../data/listings.js';
+---
+<Base title="Preview Collection" description="Explore waterfront and legacy acreage sample properties across Snohomish and Skagit Counties — filter, search and save your shortlist." image="/images/hero-house.webp">
+  <style>
+    .filter-wrap{position:sticky;top:84px;z-index:40;margin-top:-1px;background:rgba(5,21,24,.86);backdrop-filter:blur(18px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+    .search-row{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+    .search-box{flex:1;position:relative}
+    .search-box svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--gold);fill:none;pointer-events:none}
+    .search-box input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:13px 18px 13px 44px;color:var(--mist);font-size:.88rem}
+    .search-box input:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.08)}
+    .search-box input::placeholder{color:rgba(236,229,214,.38)}
+    .filter-grid{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:10px;align-items:center}
+    .filter-grid select{width:100%;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:999px;padding:11px 34px 11px 16px;font-size:.78rem;color:var(--mist);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' fill='none' stroke='%23d7b87a' stroke-width='1.4'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+    .filter-grid select:focus{outline:none;border-color:var(--gold)}
+    .filter-grid select option{background:#0a2428;color:var(--mist)}
+    .reset-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:11px 16px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;transition:all .25s;white-space:nowrap}
+    .reset-btn:hover{border-color:var(--gold);color:var(--gold-soft)}
+    .results-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+    .results-count{font-size:.78rem;color:var(--muted);letter-spacing:.04em}
+    .results-count strong{color:var(--gold-soft);font-weight:500}
+    .active-pills{display:flex;gap:8px;flex-wrap:wrap}
+    .active-pill{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line-gold);color:var(--gold-soft);border-radius:999px;padding:6px 11px}
+    .empty-state{display:none;text-align:center;padding:70px 24px;border:1px dashed var(--line);border-radius:22px;background:rgba(5,21,24,.35)}
+    .empty-state.show{display:block}
+    .empty-state h3{font-family:var(--serif);font-size:2rem;margin-bottom:10px}
+    .empty-state p{max-width:420px;margin:0 auto 22px;font-size:.9rem}
+    .collection-note{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:rgba(10,36,40,.5);margin-bottom:34px;font-size:.78rem;line-height:1.7;color:var(--muted)}
+    .collection-note i{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:7px;flex-shrink:0;box-shadow:0 0 10px var(--gold)}
+    .hidden-card{display:none!important}
+    @media (max-width:1000px){
+      .filter-grid{grid-template-columns:1fr 1fr 1fr}
+      .filter-grid .reset-btn{grid-column:1/-1}
+      .filter-wrap{top:70px}
+    }
+    @media (max-width:640px){
+      .filter-grid{grid-template-columns:1fr 1fr}
+      .search-row{flex-direction:column;align-items:stretch}
+      .filter-wrap{position:static}
+    }
+  </style>
+
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('/images/hero-house.webp')"></div>
+    <div class="wrap">
+      <p class="eyebrow reveal">The preview collection</p>
+      <h1 class="reveal">Find the place that feels like <em>yours.</em></h1>
+      <p class="lead reveal reveal-d1">A curated preview of waterfront and legacy acreage properties across Snohomish and Skagit Counties. Filter by lifestyle, search in your own words, and save the places that stay with you.</p>
+    </div>
+  </section>
+
+  <div class="filter-wrap">
+    <div class="wrap">
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+          <label class="sr-only" for="searchInput">Search properties in your own words</label>
+          <input id="searchInput" type="search" placeholder="Describe your place — try “waterfront dock” or “equestrian acreage”" autocomplete="off">
+        </div>
+      </div>
+      <div class="filter-grid">
+        <label class="sr-only" for="countyFilter">County</label>
+        <select id="countyFilter">
+          <option value="all">All counties</option>
+          <option value="Snohomish County">Snohomish County</option>
+          <option value="Skagit County">Skagit County</option>
+        </select>
+        <label class="sr-only" for="settingFilter">Setting</label>
+        <select id="settingFilter">
+          <option value="all">All settings</option>
+          {settingFilters.filter(s => s !== 'All').map(s => <option value={s}>{s}</option>)}
+        </select>
+        <label class="sr-only" for="priceFilter">Price</label>
+        <select id="priceFilter">
+          <option value="all">Any price</option>
+          <option value="lt4">Up to $4M</option>
+          <option value="4to6">$4M – $6M</option>
+          <option value="gt6">$6M+</option>
+        </select>
+        <label class="sr-only" for="bedsFilter">Bedrooms</label>
+        <select id="bedsFilter">
+          <option value="all">Any bedrooms</option>
+          <option value="3">3+ bedrooms</option>
+          <option value="4">4+ bedrooms</option>
+          <option value="5">5+ bedrooms</option>
+        </select>
+        <label class="sr-only" for="sortFilter">Sort</label>
+        <select id="sortFilter">
+          <option value="featured">Sort: Curated</option>
+          <option value="price-desc">Price: High to low</option>
+          <option value="price-asc">Price: Low to high</option>
+          <option value="acres-desc">Acres: Largest first</option>
+          <option value="beds-desc">Bedrooms: Most first</option>
+        </select>
+        <button class="reset-btn" id="resetFilters" type="button">Clear filters</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:56px">
+    <div class="wrap">
+      <div class="collection-note reveal">
+        <i></i>
+        <div><strong style="color:var(--mist);font-weight:500">Preview only.</strong> Cascadia Living is preparing for launch. These six sample properties are illustrative and designed to show how a future MLS/IDX collection will feel — they are not live listings or offers.</div>
+      </div>
+      <div class="results-bar">
+        <div class="results-count" id="resultsCount">Showing <strong>6</strong> preview properties</div>
+        <div class="active-pills" id="activePills"></div>
+      </div>
+      <div class="prop-grid" id="propertyGrid">
+        {listings.map((listing, i) => <PropertyCard listing={listing} delay={i % 3 === 1 ? 'reveal-d1' : i % 3 === 2 ? 'reveal-d2' : ''} />)}
+      </div>
+      <div class="empty-state" id="emptyState">
+        <h3>No places match that brief — yet.</h3>
+        <p>Try broadening your search or clearing a filter. Remember these six properties are preview samples; your ideal place may be one we find together.</p>
+        <button class="btn btn-gold" id="emptyReset" type="button">Clear all filters</button>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('propertyGrid');
+      const cards = Array.from(grid.querySelectorAll('.prop-card'));
+      const initialOrder = cards.slice();
+      const els = {
+        q: document.getElementById('searchInput'),
+        county: document.getElementById('countyFilter'),
+        setting: document.getElementById('settingFilter'),
+        price: document.getElementById('priceFilter'),
+        beds: document.getElementById('bedsFilter'),
+        sort: document.getElementById('sortFilter'),
+        count: document.getElementById('resultsCount'),
+        pills: document.getElementById('activePills'),
+        empty: document.getElementById('emptyState'),
+        reset: document.getElementById('resetFilters'),
+        emptyReset: document.getElementById('emptyReset')
+      };
+      const stop = new Set(['with','a','an','the','and','or','in','on','of','near','for','to','at','by','my','our','that','this','is','are','place']);
+      const params = new URLSearchParams(location.search);
+      if (params.get('setting')) els.setting.value = params.get('setting');
+      if (params.get('county')) els.county.value = params.get('county');
+      if (params.get('q')) els.q.value = params.get('q');
+
+      function priceOk(price, filter) {
+        if (filter === 'lt4') return price <= 4000000;
+        if (filter === '4to6') return price > 4000000 && price <= 6000000;
+        if (filter === 'gt6') return price > 6000000;
+        return true;
+      }
+      function apply() {
+        const query = els.q.value.trim().toLowerCase();
+        const tokens = query.split(/\s+/).filter(t => t && !stop.has(t));
+        const county = els.county.value;
+        const setting = els.setting.value;
+        const price = els.price.value;
+        const minBeds = els.beds.value === 'all' ? 0 : Number(els.beds.value);
+        let visible = 0;
+        cards.forEach(card => {
+          const text = [
+            card.dataset.title, card.dataset.county, card.dataset.setting, card.dataset.keywords,
+            `${card.dataset.beds} bedroom ${card.dataset.baths} bath ${card.dataset.acres} acres $${Number(card.dataset.price).toLocaleString()}`
+          ].join(' ').toLowerCase();
+          const ok = (county === 'all' || card.dataset.county === county)
+            && (setting === 'all' || card.dataset.setting === setting)
+            && priceOk(Number(card.dataset.price), price)
+            && Number(card.dataset.beds) >= minBeds
+            && tokens.every(t => text.includes(t));
+          card.classList.toggle('hidden-card', !ok);
+          if (ok) visible++;
+        });
+        // sort
+        const sort = els.sort.value;
+        const sorted = cards.slice().sort((a, b) => {
+          if (sort === 'price-desc') return Number(b.dataset.price) - Number(a.dataset.price);
+          if (sort === 'price-asc') return Number(a.dataset.price) - Number(b.dataset.price);
+          if (sort === 'acres-desc') return Number(b.dataset.acres) - Number(a.dataset.acres);
+          if (sort === 'beds-desc') return Number(b.dataset.beds) - Number(a.dataset.beds);
+          return initialOrder.indexOf(a) - initialOrder.indexOf(b);
+        });
+        sorted.forEach(card => grid.appendChild(card));
+        els.count.innerHTML = `Showing <strong>${visible}</strong> of ${cards.length} preview properties`;
+        els.empty.classList.toggle('show', visible === 0);
+        const pills = [];
+        if (query) pills.push(`“${els.q.value.trim()}”`);
+        if (county !== 'all') pills.push(county);
+        if (setting !== 'all') pills.push(setting);
+        if (price !== 'all') pills.push(els.price.options[els.price.selectedIndex].text);
+        if (minBeds) pills.push(`${minBeds}+ bedrooms`);
+        els.pills.innerHTML = pills.map(p => `<span class="active-pill">${p.replace(/</g,'&lt;')}</span>`).join('');
+      }
+      function reset() {
+        els.q.value = ''; els.county.value = 'all'; els.setting.value = 'all'; els.price.value = 'all'; els.beds.value = 'all'; els.sort.value = 'featured';
+        history.replaceState(null, '', location.pathname);
+        apply();
+      }
+      Object.values(els).forEach(el => {
+        if (!el || !('addEventListener' in el)) return;
+        el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', apply);
+      });
+      els.reset.addEventListener('click', reset);
+      els.emptyReset.addEventListener('click', reset);
+      apply();
+    });
+  </script>
+</Base>

@@ -38,10 +38,14 @@ src/
 public/
   images/         local imagery
   scripts/site.js shared behavior (navigation, reveal, parallax, shortlist)
-  logo.png        Cascadia Living logo
+  logo.webp        Cascadia Living logo
   favicon.svg     site icon
   robots.txt / sitemap.xml
 ```
+
+## Image assets
+
+To keep the repository text-friendly, the WebP imagery lives in `assets-chunks/` as base64 chunks. `scripts/prepare-assets.mjs` runs automatically before `dev` and `build` to restore `public/images/*.webp` and `public/logo.webp`. You normally don't need to touch the chunks.
 
 ## Placeholders to replace before launch
 

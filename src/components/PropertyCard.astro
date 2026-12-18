@@ -1,0 +1,26 @@
+---
+const { listing, delay = '' } = Astro.props;
+---
+<article class:list={['prop-card reveal', delay]} data-slug={listing.slug} data-county={listing.county} data-setting={listing.setting} data-price={listing.price} data-beds={listing.beds} data-baths={listing.baths} data-acres={listing.acres} data-title={listing.title} data-keywords={`${listing.title} ${listing.location} ${listing.tagline} ${listing.keywords} ${listing.settingTags.join(' ')} ${listing.beds} bedroom ${listing.baths} bath ${listing.acres} acre` .toLowerCase()}>
+  <div class="prop-media">
+    <a href={`/properties/${listing.slug}/`} aria-label={`View ${listing.title}`}>
+      <img src={listing.image} alt={`${listing.title} — ${listing.location}`} loading="lazy" width="1200" height="900">
+    </a>
+    <span class="prop-tag">Sample preview listing</span>
+    <button class="save-btn" type="button" data-slug={listing.slug} aria-label={`Save ${listing.title} to shortlist`} aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.5 3c0 5.5-7.5 10.1-7.5 10.1Z"/></svg>
+    </button>
+  </div>
+  <div class="prop-body">
+    <p class="prop-loc">{listing.location}</p>
+    <h3><a href={`/properties/${listing.slug}/`}>{listing.title}</a></h3>
+    <p class="prop-tagline">{listing.tagline}</p>
+    <div class="prop-meta">
+      <span>{listing.beds} beds</span><span>{listing.baths} baths</span><span>{listing.acres} acres</span><span>{listing.sqft.toLocaleString()} sq ft</span>
+    </div>
+    <div class="prop-foot">
+      <span class="prop-price">{listing.priceLabel}</span>
+      <a class="prop-link" href={`/properties/${listing.slug}/`}>Explore <span>→</span></a>
+    </div>
+  </div>
+</article>

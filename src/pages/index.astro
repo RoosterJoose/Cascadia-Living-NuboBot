@@ -1,0 +1,406 @@
+---
+import Base from '../layouts/Base.astro';
+import PropertyCard from '../components/PropertyCard.astro';
+import { listings } from '../data/listings.js';
+import { areas } from '../data/areas.js';
+import { articles } from '../data/journal.js';
+const featured = listings.filter(l => l.featured);
+const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison', 'anacortes'].includes(a.slug));
+---
+<Base title="Waterfront & Legacy Acreage in the Pacific Northwest" description="Cascadia Living represents exceptional waterfront and legacy acreage properties across Snohomish and Skagit Counties, Washington. Discover a more considered way to find your place.">
+  <style>
+    .home-hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:150px 0 80px;isolation:isolate;overflow:hidden}
+    .home-hero-bg{position:absolute;inset:0;z-index:-3;background:url('/images/hero-forest.webp') center/cover no-repeat;animation:kenburns 26s ease-in-out infinite alternate;filter:saturate(.88)}
+    @keyframes kenburns{to{transform:scale(1.08) translateX(-1%)}}
+    .home-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(4,17,20,.95) 0%,rgba(4,17,20,.78) 40%,rgba(4,17,20,.36) 76%,rgba(4,17,20,.62) 100%),linear-gradient(180deg,rgba(4,17,20,.55),transparent 32%,rgba(4,17,20,.75) 100%)}
+    .glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.22;pointer-events:none}
+    .glow.g1{width:460px;height:460px;background:#2f8f89;right:6%;top:18%;animation:pulse 9s ease-in-out infinite alternate}
+    .glow.g2{width:330px;height:330px;background:#c89a50;left:-6%;bottom:4%;animation:pulse 11s ease-in-out infinite alternate-reverse}
+    @keyframes pulse{to{transform:scale(1.2);opacity:.14}}
+    .home-hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:70px;align-items:center}
+    .home-hero .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:26px;color:var(--gold-soft)}
+    .home-hero .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold)}
+    .home-hero h1{font-size:clamp(3.8rem,8vw,8rem)}
+    .home-hero h1 em{color:var(--gold-soft)}
+    .home-hero .lede{max-width:500px;margin-top:28px;font-size:1.02rem;color:rgba(236,229,214,.78)}
+    .hero-stats{display:flex;gap:44px;margin-top:46px;padding-top:28px;border-top:1px solid var(--line);max-width:560px;flex-wrap:wrap}
+    .hero-stats .num{font-family:var(--serif);font-size:2.15rem;line-height:1;color:var(--gold-soft)}
+    .hero-stats p{font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:9px;line-height:1.6}
+    .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:.56rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.45);display:flex;flex-direction:column;align-items:center;gap:8px}
+    .scroll-hint::after{content:"";width:1px;height:32px;background:linear-gradient(var(--gold),transparent);animation:drop 2.2s ease-in-out infinite}
+    @keyframes drop{50%{transform:translateY(7px);opacity:.4}}
+    .finder{background:var(--panel);backdrop-filter:blur(26px);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:26px;box-shadow:0 34px 90px rgba(0,0,0,.42);position:relative;overflow:hidden}
+    .finder::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent)}
+    .finder-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+    .finder-head .k{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft)}
+    .finder-head .live{display:flex;align-items:center;gap:7px;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+    .finder-head .live i{width:6px;height:6px;border-radius:50%;background:#7fd3a6;box-shadow:0 0 10px #7fd3a6;animation:blink 2s infinite}
+    @keyframes blink{50%{opacity:.35}}
+    .finder h2{font-size:2rem;line-height:1.05;margin-bottom:8px}
+    .finder .sub{font-size:.78rem;line-height:1.6;margin-bottom:20px}
+    .seg-label{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:9px}
+    .finder .chips{margin-bottom:18px}
+    .budget-row{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+    .budget-row input[type=range]{flex:1;accent-color:var(--gold);cursor:pointer}
+    .budget-val{font-size:.72rem;color:var(--gold-soft);min-width:88px;text-align:right;font-variant-numeric:tabular-nums}
+    .match{background:rgba(5,21,24,.55);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:94px 1fr;gap:15px;align-items:center;transition:opacity .25s,transform .25s}
+    .match.switching{opacity:.2;transform:translateY(6px)}
+    .match-img{width:94px;height:88px;border-radius:11px;overflow:hidden}
+    .match-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+    .match:hover .match-img img{transform:scale(1.08)}
+    .match .mini{font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+    .match h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;line-height:1.05;margin:5px 0 6px}
+    .match .meta{display:flex;gap:12px;font-size:.68rem;color:rgba(255,255,255,.58);flex-wrap:wrap}
+    .match .meta strong{color:var(--gold-soft);font-weight:500}
+    .finder-foot{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:14px}
+    .finder-foot .note{font-size:.62rem;color:rgba(255,255,255,.42);line-height:1.5}
+
+    /* chapters */
+    .chapters{padding:110px 0 30px;background:var(--night);position:relative;overflow:hidden}
+    .chapters::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(108,179,173,.1),transparent 65%);left:-240px;top:8%}
+    .story-intro{max-width:760px;margin-bottom:40px}
+    .story-intro h2{font-size:clamp(2.8rem,5vw,5rem);margin-top:16px}
+    .story-intro h2 em{color:var(--gold-soft)}
+    .story-intro p{margin-top:22px;max-width:540px}
+    .chapter{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;padding:62px 0;min-height:82vh}
+    .chapter:nth-child(even) .chapter-media{order:2}
+    .chapter-media{position:sticky;top:112px;border-radius:20px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line);background:var(--deep)}
+    .chapter-media img{width:100%;height:112%;object-fit:cover;transform:translateY(var(--parallax-y,0)) scale(1.03);will-change:transform}
+    .chapter-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(5,21,24,.8))}
+    .chapter-caption{position:absolute;left:24px;right:24px;bottom:22px;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:16px}
+    .chapter-caption span{font-family:var(--serif);font-size:1.4rem;color:var(--mist)}
+    .chapter-caption small{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+    .chapter-copy .n{font-family:var(--serif);font-size:1.2rem;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+    .chapter-copy .n::after{content:"";width:42px;height:1px;background:var(--line-gold)}
+    .chapter-copy h2{font-size:clamp(2.6rem,4.4vw,4.4rem);margin-bottom:20px}
+    .chapter-copy h2 em{color:var(--gold-soft)}
+    .chapter-copy p{font-size:.98rem;max-width:470px;margin-bottom:16px}
+    .chapter-quote{margin:24px 0;padding-left:20px;border-left:1px solid var(--line-gold);font-family:var(--serif);font-style:italic;font-size:1.35rem;line-height:1.35;color:var(--gold-soft);max-width:430px}
+
+    /* steps */
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .step{border:1px solid var(--line);border-radius:18px;padding:28px;background:rgba(5,21,24,.32);transition:transform .45s,border-color .35s}
+    .step:hover{transform:translateY(-6px);border-color:var(--line-gold)}
+    .step .n{font-family:var(--serif);font-size:2.3rem;color:var(--gold-soft);line-height:1;margin-bottom:18px}
+    .step h3{font-family:var(--serif);font-size:1.65rem;line-height:1.08;margin-bottom:10px}
+    .step p{font-size:.85rem;line-height:1.75}
+
+    /* area teaser */
+    .area-teaser{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .area-tile{position:relative;border-radius:18px;overflow:hidden;min-height:310px;display:flex;align-items:flex-end;padding:22px;border:1px solid var(--line);isolation:isolate;transition:transform .5s,border-color .4s}
+    .area-tile:hover{transform:translateY(-7px);border-color:var(--line-gold)}
+    .area-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+    .area-tile:hover img{transform:scale(1.08)}
+    .area-tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,21,24,.04),rgba(5,21,24,.9))}
+    .area-tile .county{font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:7px}
+    .area-tile h3{font-family:var(--serif);font-size:1.85rem;line-height:1}
+    .area-tile p{font-size:.74rem;margin-top:8px;color:rgba(255,255,255,.72);line-height:1.55}
+
+    /* journal */
+    .journal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .journal-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(5,21,24,.3);transition:transform .5s,border-color .4s;display:flex;flex-direction:column}
+    .journal-card:hover{transform:translateY(-8px);border-color:var(--line-gold)}
+    .journal-card .thumb{aspect-ratio:16/10;overflow:hidden}
+    .journal-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+    .journal-card:hover img{transform:scale(1.07)}
+    .journal-card .jbody{padding:24px;display:flex;flex-direction:column;flex:1}
+    .journal-meta{display:flex;gap:12px;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+    .journal-card h3{font-family:var(--serif);font-size:1.75rem;line-height:1.05;margin-bottom:10px}
+    .journal-card p{font-size:.84rem;line-height:1.7;margin-bottom:18px}
+    .journal-card .prop-link{margin-top:auto;align-self:flex-start}
+
+    /* closing */
+    .home-closing{position:relative;padding:130px 0;text-align:center;background:var(--deep);overflow:hidden;isolation:isolate}
+    .home-closing-bg{position:absolute;inset:0;z-index:-2;background:url('/images/interior-1.webp') center/cover no-repeat;opacity:.24}
+    .home-closing::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(10,36,40,.35),rgba(5,21,24,.9) 72%)}
+    .home-closing h2{font-size:clamp(3rem,6vw,6.2rem);max-width:980px;margin:18px auto 0}
+    .home-closing h2 em{color:var(--gold-soft)}
+    .home-closing p{max-width:470px;margin:24px auto 30px}
+    .home-closing .fine{margin-top:22px;font-size:.64rem;letter-spacing:.1em;color:rgba(255,255,255,.4)}
+
+    @media (max-width:1100px){
+      .home-hero-grid{grid-template-columns:1fr;gap:46px}
+      .finder{max-width:620px}
+      .area-teaser{grid-template-columns:repeat(2,1fr)}
+      .journal-grid{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr}
+      .chapter{grid-template-columns:1fr;gap:36px;min-height:auto;padding:52px 0}
+      .chapter:nth-child(even) .chapter-media{order:0}
+      .chapter-media{position:relative;top:0;aspect-ratio:4/3;max-height:520px}
+    }
+    @media (max-width:640px){
+      .home-hero-grid{grid-template-columns:1fr}
+      .home-hero{padding-top:116px}
+      .hero-stats{gap:26px}
+      .finder{padding:20px}
+      .match{grid-template-columns:78px 1fr;gap:12px}
+      .match-img{width:78px;height:78px}
+      .finder-foot{flex-direction:column;align-items:stretch}
+      .finder-foot .btn{width:100%}
+      .area-teaser{grid-template-columns:1fr}
+      .chapters{padding:76px 0 20px}
+      .home-closing{padding:90px 0}
+    }
+  </style>
+
+  <section class="home-hero">
+    <div class="home-hero-bg" aria-hidden="true"></div>
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <div class="wrap home-hero-grid">
+      <div class="home-hero-copy reveal">
+        <p class="eyebrow">Cascadia Living · Washington</p>
+        <h1>Find the place that feels like <em>yours.</em></h1>
+        <p class="lede">High-end waterfront and legacy acreage in Snohomish and Skagit Counties — discovered through a quieter, more personal kind of real estate.</p>
+        <div class="hero-stats">
+          <div><div class="num">02</div><p>Counties<br>Deeply known</p></div>
+          <div><div class="num">2027</div><p>Ready for<br>What's next</p></div>
+          <div><div class="num">By appointment</div><p>Private<br>Consultations</p></div>
+        </div>
+      </div>
+      <aside class="finder reveal reveal-d1" aria-label="Guided property finder">
+        <div class="finder-head">
+          <span class="k">Guided finder</span>
+          <span class="live"><i></i>Interactive preview</span>
+        </div>
+        <h2>What are you drawn to?</h2>
+        <p class="sub">Choose a lifestyle and a range. We'll shape a private shortlist around it.</p>
+        <div class="seg-label">01 — Setting</div>
+        <div class="chips" role="group" aria-label="Property setting">
+          <button class="chip active" data-mode="waterfront" type="button">Waterfront</button>
+          <button class="chip" data-mode="acreage" type="button">Legacy acreage</button>
+          <button class="chip" data-mode="both" type="button">Both</button>
+        </div>
+        <div class="seg-label">02 — Investment range</div>
+        <div class="budget-row">
+          <input type="range" id="budget" min="0" max="2" step="1" value="1" aria-label="Investment range">
+          <span class="budget-val" id="budgetVal">$5M – $10M</span>
+        </div>
+        <div class="match" id="match">
+          <div class="match-img"><img id="matchImg" src="/images/listing-1.webp" alt="The Stillwater House"></div>
+          <div>
+            <div class="mini" id="matchMini">Curated match · Waterfront</div>
+            <h3 id="matchTitle">The Stillwater House</h3>
+            <div class="meta"><span id="matchLoc">Port Susan, Snohomish</span><strong id="matchPrice">$4.85M</strong></div>
+          </div>
+        </div>
+        <div class="finder-foot">
+          <span class="note">Sample preview listing.<br>Not a live MLS result.</span>
+          <a class="btn btn-gold" href="/contact/">Request this brief
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+          </a>
+        </div>
+      </aside>
+    </div>
+    <div class="scroll-hint">Scroll to explore</div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Waterfront</span><span>Legacy acreage</span><span>River valleys</span><span>Island living</span><span>Quiet luxury</span><span>Local expertise</span>
+      <span>Waterfront</span><span>Legacy acreage</span><span>River valleys</span><span>Island living</span><span>Quiet luxury</span><span>Local expertise</span>
+    </div>
+  </div>
+
+  <section class="chapters" aria-label="Our story">
+    <div class="wrap">
+      <div class="story-intro reveal">
+        <p class="eyebrow">A life measured in seasons</p>
+        <h2>Not simply homes.<br><em>Places that hold a life.</em></h2>
+        <p>Between the sound and the North Cascades, a certain kind of property is rare. Scroll slowly. This is what we look for.</p>
+      </div>
+
+      <article class="chapter">
+        <div class="chapter-media reveal">
+          <img src="/images/listing-1.webp" alt="Modern waterfront residence with pool at dusk" data-parallax="0.07">
+          <div class="chapter-caption"><span>The evening light</span><small>Port Susan · Snohomish</small></div>
+        </div>
+        <div class="chapter-copy reveal">
+          <div class="n">01 — By water</div>
+          <h2>Mornings that begin<br><em>with the tide.</em></h2>
+          <p>Water is never just a view here. It is weather, light, a daily measure of time. The finest shoreline homes do not fight the horizon — they orient their rooms, their terraces and their lives around it.</p>
+          <blockquote class="chapter-quote">“The house feels calmer. The water feels closer. And the evening becomes something you plan your day around.”</blockquote>
+          <p>Low-bank shorelines, protected moorage and west-facing sunsets shape a waterfront life that is quiet, private and completely its own.</p>
+          <a class="link-arrow" href="/properties/?setting=Waterfront">Explore waterfront previews</a>
+        </div>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-media reveal">
+          <img src="/images/listing-3.webp" alt="Contemporary cedar-and-glass residence on a Skagit County acreage" data-parallax="0.07">
+          <div class="chapter-caption"><span>Room for the long view</span><small>Skagit County</small></div>
+        </div>
+        <div class="chapter-copy reveal">
+          <div class="n">02 — By land</div>
+          <h2>Space for the<br><em>long view.</em></h2>
+          <p>Legacy acreage is not merely large. It has a certain completeness — privacy from the road, clean water, mature trees, open pasture and a sense of arrival that asks nothing more of you.</p>
+          <blockquote class="chapter-quote">“The best land does not ask to be improved into something else. It tells you what it wants to be.”</blockquote>
+          <p>From 12 to 42 acres across the Skagit Valley, these properties carry room for guests, horses, gardens, or simply the luxury of no one nearby.</p>
+          <a class="link-arrow" href="/properties/?setting=Legacy%20acreage">Explore legacy acreage</a>
+        </div>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-media reveal">
+          <img src="/images/hero-forest.webp" alt="Mountain lake surrounded by evergreen forest" data-parallax="0.07">
+          <div class="chapter-caption"><span>Two counties, one way of life</span><small>Snohomish &amp; Skagit</small></div>
+        </div>
+        <div class="chapter-copy reveal">
+          <div class="n">03 — Where you belong</div>
+          <h2>Rooted here.<br><em>Looking forward.</em></h2>
+          <p>From Camano Island’s sunsets to La Conner’s tidal flats, from Bow’s valley views to Lake Goodwin’s quiet shores — the right place is as much about the community around it as the house itself.</p>
+          <blockquote class="chapter-quote">“Cascadia does not perform for you. It simply goes on being itself, and you find your place in it.”</blockquote>
+          <a class="link-arrow" href="/areas/">Explore the neighborhoods</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-deep">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">The preview collection</p>
+          <h2>Shaped by water.<br><em>Kept by generations.</em></h2>
+        </div>
+        <p>A glimpse of the properties we represent. Listings shown are illustrative samples while Cascadia Living prepares for launch.</p>
+      </div>
+      <div class="prop-grid">
+        {featured.map((listing, i) => <PropertyCard listing={listing} delay={i === 1 ? 'reveal-d1' : i === 2 ? 'reveal-d2' : ''} />)}
+      </div>
+      <div class="center" style="margin-top:42px">
+        <a class="btn btn-outline" href="/properties/">View all preview properties
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">A more considered journey</p>
+          <h2>How it <em>works.</em></h2>
+        </div>
+        <p>Less searching. More recognising. Your preferences and saved places travel with you from first look to private conversation.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="n">01</div><h3>Begin with a feeling</h3><p>Use the Guided Finder or browse by lifestyle. Waterfront, acreage, valley or island — start with how you want to live, not just a ZIP code.</p></div>
+        <div class="step reveal reveal-d1"><div class="n">02</div><h3>Build your shortlist</h3><p>Save the places that stay with you. Compare sizes, shorelines and acreage. Your shortlist is kept privately on your device until you are ready.</p></div>
+        <div class="step reveal reveal-d2"><div class="n">03</div><h3>Open a private conversation</h3><p>Request a consultation that carries your brief, shortlist and questions with it. We will help you see what is possible — with discretion and no pressure.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-deep">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Neighborhoods</p>
+          <h2>Where we <em>belong.</em></h2>
+        </div>
+        <p>From saltwater to valley floor, each community has its own rhythm. Explore a few of the places we know best.</p>
+      </div>
+      <div class="area-teaser">
+        {teaserAreas.map((area, i) => (
+          <a class:list={['area-tile', 'reveal', i === 1 ? 'reveal-d1' : i === 2 ? 'reveal-d2' : i === 3 ? 'reveal-d3' : '']} href="/areas/">
+            <img src={area.image} alt={area.name} loading="lazy">
+            <div><div class="county">{area.county}</div><h3>{area.name}</h3><p>{area.short}</p></div>
+          </a>
+        ))}
+      </div>
+      <div class="center" style="margin-top:42px">
+        <a class="btn btn-outline" href="/areas/">Explore all neighborhoods
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">The Cascadia Journal</p>
+          <h2>Notes on place<br><em>&amp; perspective.</em></h2>
+        </div>
+        <p>Short essays on living well in the Pacific Northwest — water, land, architecture and the seasons in between.</p>
+      </div>
+      <div class="journal-grid">
+        {articles.map((article, i) => (
+          <a class:list={['journal-card', 'reveal', i === 1 ? 'reveal-d1' : i === 2 ? 'reveal-d2' : '']} href={`/insights/${article.slug}/`}>
+            <div class="thumb"><img src={article.image} alt={article.title} loading="lazy"></div>
+            <div class="jbody">
+              <div class="journal-meta"><span>{article.category}</span><span>{article.readTime}</span></div>
+              <h3>{article.title}</h3>
+              <p>{article.excerpt}</p>
+              <span class="prop-link">Read article <span>→</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-closing">
+    <div class="home-closing-bg" aria-hidden="true"></div>
+    <div class="wrap reveal">
+      <p class="eyebrow">Begin a private conversation</p>
+      <h2>Your next chapter<br>starts with <em>place.</em></h2>
+      <p>Tell us what you're drawn to — shoreline, acreage, a particular county — and we'll open the right doors with discretion.</p>
+      <a class="btn btn-gold" href="/contact/">Request a private consultation
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+      </a>
+      <p class="fine">Cascadia Living · Pre-launch preview · Snohomish &amp; Skagit Counties, Washington</p>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const modes = {
+        waterfront: {img:'/images/listing-1.webp', mini:'Curated match · Waterfront', title:'The Stillwater House', loc:'Port Susan, Snohomish', price:'$4.85M', alt:'Modern waterfront residence with pool'},
+        acreage: {img:'/images/hero-house.webp', mini:'Curated match · Legacy acreage', title:'Timberline Estate', loc:'Cape Horn, Skagit', price:'$6.2M', alt:'Timber and glass estate among evergreens'},
+        both: {img:'/images/listing-3.webp', mini:'Curated match · Waterfront acreage', title:'Meadow & Tide', loc:'La Conner, Skagit', price:'$5.75M', alt:'Architectural cedar and glass residence'}
+      };
+      const budgets = ['$2M – $5M', '$5M – $10M', '$10M+'];
+      const match = document.getElementById('match');
+      const budget = document.getElementById('budget');
+      const budgetVal = document.getElementById('budgetVal');
+      let current = 'waterfront';
+      const prefs = window.CL ? window.CL.getPrefs() : { mode: 'waterfront', budget: 1 };
+
+      function applyMode(mode, animate) {
+        if (!modes[mode]) mode = 'waterfront';
+        current = mode;
+        document.querySelectorAll('.finder .chip').forEach(c => c.classList.toggle('active', c.dataset.mode === mode));
+        const m = modes[mode];
+        const update = () => {
+          document.getElementById('matchImg').src = m.img;
+          document.getElementById('matchImg').alt = m.alt;
+          document.getElementById('matchMini').textContent = m.mini;
+          document.getElementById('matchTitle').textContent = m.title;
+          document.getElementById('matchLoc').textContent = m.loc;
+          document.getElementById('matchPrice').textContent = m.price;
+          match.classList.remove('switching');
+        };
+        if (animate) { match.classList.add('switching'); setTimeout(update, 220); } else update();
+        if (window.CL) window.CL.setPrefs({ mode });
+      }
+
+      document.querySelectorAll('.finder .chip').forEach(chip => {
+        chip.addEventListener('click', () => { if (chip.dataset.mode !== current) applyMode(chip.dataset.mode, true); });
+      });
+      if (budget) {
+        const bIndex = Number.isInteger(prefs.budget) ? prefs.budget : 1;
+        budget.value = String(bIndex);
+        budgetVal.textContent = budgets[bIndex] || budgets[1];
+        budget.addEventListener('input', () => {
+          const i = Number(budget.value);
+          budgetVal.textContent = budgets[i];
+          if (window.CL) window.CL.setPrefs({ budget: i });
+        });
+      }
+      applyMode(prefs.mode || 'waterfront', false);
+    });
+  </script>
+</Base>

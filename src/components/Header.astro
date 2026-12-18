@@ -1,0 +1,31 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: '/properties/', label: 'Properties' },
+  { href: '/areas/', label: 'Neighborhoods' },
+  { href: '/sell/', label: 'Sell' },
+  { href: '/insights/', label: 'Journal' },
+  { href: '/about/', label: 'About' }
+];
+const isCurrent = (href) => path === href || path.startsWith(href);
+---
+<header class="site-header" id="siteHeader">
+  <nav class="wrap nav" aria-label="Primary">
+    <a class="brand" href="/" aria-label="Cascadia Living — home">
+      <img src="/logo.webp" alt="Cascadia Living" width="900" height="300">
+    </a>
+    <div class="nav-links">
+      {links.map(l => <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>)}
+      <a class="nav-cta" href="/contact/">Private consultation</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    {links.map(l => <a href={l.href}>{l.label}<span>↗</span></a>)}
+    <a href="/contact/">Private consultation<span>↗</span></a>
+    <div class="mobile-foot">
+      Snohomish &amp; Skagit Counties, Washington<br>
+      Pre-launch preview · Cascadia Living
+    </div>
+  </div>
+</header>
