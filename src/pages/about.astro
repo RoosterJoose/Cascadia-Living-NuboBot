@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="About" description="Cascadia Living is a pre-launch residential real estate brand rooted in Snohomish and Skagit Counties, Washington — focused on waterfront and legacy acreage." image="/images/interior-1.webp">
+<Base title="About" description="Cascadia Living is a pre-launch residential real estate brand rooted in Snohomish and Skagit Counties, Washington — focused on waterfront and legacy acreage." image="/images/founder-portrait.webp">
   <style>
     .about-story{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
     .about-story h2{font-size:clamp(2.7rem,4.8vw,4.8rem);margin:16px 0 22px}
@@ -26,6 +26,12 @@ import Base from '../layouts/Base.astro';
     .founder h2 em{color:var(--gold-soft)}
     .founder p{font-size:.9rem;line-height:1.8;margin-bottom:14px}
     .prelaunch-note{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:rgba(10,36,40,.55);font-size:.78rem;line-height:1.75;color:var(--muted);margin-top:20px}
+    .founder-photo{margin:0;border:1px solid var(--line-gold);border-radius:18px;padding:14px;background:radial-gradient(circle at 50% 30%,rgba(215,184,122,.13),transparent 70%)}
+    .founder-photo img{width:100%;height:auto;display:block;border-radius:12px}
+    .founder-photo figcaption{margin-top:14px;text-align:center;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(236,229,214,.68)}
+    .about-band{margin:0}
+    .about-band img{width:100%;height:auto;display:block;border-radius:24px;border:1px solid var(--line-gold)}
+    .about-band figcaption{margin-top:14px;text-align:center;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(236,229,214,.68)}
     @media (max-width:1000px){
       .about-story{grid-template-columns:1fr;gap:46px}
       .about-visual{max-width:580px;margin:0 auto}
@@ -59,7 +65,7 @@ import Base from '../layouts/Base.astro';
         <a class="link-arrow" href="/properties/" style="margin-top:22px">Explore the preview collection</a>
       </div>
       <div class="about-visual reveal reveal-d1">
-        <div class="frame"><img src="/images/interior-1.webp" alt="Warm modern interior with natural light and natural materials"></div>
+        <div class="frame"><img src="/images/founder-portrait.webp" alt="Bryce Johnson, founder of Cascadia Living"></div>
         <div class="about-quote">“The right place doesn't just impress you. It settles you.”<small>— The Cascadia Living philosophy</small></div>
       </div>
     </div>
@@ -80,13 +86,22 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
+  <section class="section" style="padding-top:0">
+    <div class="wrap reveal">
+      <figure class="about-band">
+        <img src="/images/founder-panorama.webp" alt="Bryce Johnson of Cascadia Living" width="1800" height="900">
+        <figcaption>Cascadia Living · Snohomish &amp; Skagit Counties, Washington</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap">
       <div class="founder reveal">
-        <div class="founder-mark">
-          <img src="/logo.webp" alt="Cascadia Living logo" width="900" height="300">
-          <p>Pre-launch preview · Washington</p>
-        </div>
+        <figure class="founder-photo">
+          <img src="/images/founder-wide.webp" alt="Bryce Johnson, founder of Cascadia Living" width="1600" height="900">
+          <figcaption>Bryce Johnson · Founder, Cascadia Living</figcaption>
+        </figure>
         <div>
           <p class="eyebrow">A note from our founder</p>
           <h2>Built slowly, <em>with intention.</em></h2>
