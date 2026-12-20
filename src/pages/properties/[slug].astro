@@ -1,8 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PropertyCard from '../../components/PropertyCard.astro';
+import Picture from '../../components/Picture.astro';
 import { listings } from '../../data/listings.js';
 import { areas } from '../../data/areas.js';
+import imageManifest from '../../data/image-manifest.json';
 
 export function getStaticPaths() {
   return listings.map((listing) => ({ params: { slug: listing.slug }, props: { listing } }));
@@ -10,11 +12,12 @@ export function getStaticPaths() {
 const { listing } = Astro.props;
 const area = areas.find((a) => a.slug === listing.areaSlug);
 const others = listings.filter((l) => l.slug !== listing.slug).slice(0, 3);
+const galleryImages = Object.fromEntries([...new Set([listing.image, ...listing.gallery])].map((k) => [k, (imageManifest as Record<string, unknown>)[k]]).filter(([, v]) => v));
 ---
 <Base title={listing.title} description={`${listing.title} — ${listing.location}. ${listing.tagline} Sample preview listing from Cascadia Living.`} image={listing.image}>
   <style>
     .property-hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;padding:160px 0 50px;isolation:isolate;overflow:hidden}
-    .property-hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+    :global(.property-hero-media){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
     .property-hero .hero-frame{position:absolute;inset:18px;z-index:1;border:1px solid rgba(215,184,122,.16);pointer-events:none}
     .property-hero .hero-frame::before,.property-hero .hero-frame::after{content:"";position:absolute;width:26px;height:26px;border:1px solid rgba(215,184,122,.62)}
     .property-hero .hero-frame::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
@@ -33,7 +36,7 @@ const others = listings.filter((l) => l.slug !== listing.slug).slice(0, 3);
     .hero-price small{display:block;font-family:var(--sans);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:7px}
     .hero-thumbs{display:flex;gap:9px;flex-wrap:wrap}
     .hero-thumbs button{width:72px;height:52px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:none;opacity:.72;transition:all .25s}
-    .hero-thumbs button img{width:100%;height:100%;object-fit:cover}
+    .hero-thumbs button :global(img){width:100%;height:100%;object-fit:cover}
     .hero-thumbs button.active,.hero-thumbs button:hover{opacity:1;border-color:var(--gold)}
     .fact-strip{background:var(--deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
     .fact-grid{display:grid;grid-template-columns:repeat(6,1fr);divide-x:1px solid var(--line)}
@@ -86,7 +89,7 @@ const others = listings.filter((l) => l.slug !== listing.slug).slice(0, 3);
   </style>
 
   <section class="property-hero" id="propertyHero">
-    <img class="property-hero-media" id="propertyHeroImg" src={listing.image} alt={`${listing.title} — ${listing.location}`} width="1920" height="1080" fetchpriority="high" decoding="async" style={`view-transition-name: prop-${listing.slug}`}>
+    <Picture class="property-hero-media" id="propertyHeroImg" src={listing.image} alt={`${listing.title} — ${listing.location}`} width="1920" height="1080" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" style={`view-transition-name: prop-${listing.slug}`} />
     <div class="hero-frame" aria-hidden="true"></div>
     <div class="wrap hero-top">
       <a class="back-link" href="/properties/">← All preview properties</a>
@@ -103,7 +106,7 @@ const others = listings.filter((l) => l.slug !== listing.slug).slice(0, 3);
         <div class="hero-thumbs" role="group" aria-label="Property gallery">
           {listing.gallery.map((src, i) => (
             <button type="button" class={i === 0 ? 'active' : ''} data-img={src} aria-label={`View gallery image ${i + 1}`}>
-              <img src={src} alt="" loading="lazy">
+              <Picture src={src} alt="" sizes="120px" loading="lazy" />
             </button>
           ))}
         </div>
@@ -247,15 +250,25 @@ const others = listings.filter((l) => l.slug !== listing.slug).slice(0, 3);
     </div>
   </section>
 
-  <script is:inline data-astro-rerun define:vars={{ listingPrice: listing.price, listingTitle: listing.title }}>
+  <script is:inline data-astro-rerun define:vars={{ listingPrice: listing.price, listingTitle: listing.title, galleryImages }}>
     const boot = () => {
       // Gallery
       const hero = document.getElementById('propertyHeroImg');
+      const heroPic = hero ? hero.closest('picture') : null;
       document.querySelectorAll('.hero-thumbs button').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.hero-thumbs button').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          hero.src = btn.dataset.img;
+          const src = btn.dataset.img;
+          const entry = galleryImages ? galleryImages[src] : null;
+          if (heroPic && entry) {
+            heroPic.querySelectorAll('source').forEach((s) => {
+              const type = s.getAttribute('type');
+              if (type === 'image/avif') s.srcset = entry.avif;
+              else if (type === 'image/webp') s.srcset = entry.webp;
+            });
+          }
+          if (hero) hero.src = src;
         });
       });
       // Tour placeholder

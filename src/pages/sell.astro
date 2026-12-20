@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
 ---
 <Base title="Sell With Cascadia" description="A considered, multi-step valuation and consultation experience for legacy waterfront and acreage property owners in Snohomish and Skagit Counties." image="/images/listing-4.webp">
   <style>
@@ -34,7 +35,7 @@ import Base from '../layouts/Base.astro';
     .next-step h3{font-family:var(--serif);font-size:1.55rem;margin-bottom:8px}
     .next-step p{font-size:.83rem;line-height:1.75}
     .sell-founder-band{margin:0}
-    .sell-founder-band img{width:100%;height:auto;display:block;border-radius:24px;border:1px solid var(--line-gold)}
+    .sell-founder-band :global(img){width:100%;height:auto;display:block;border-radius:24px;border:1px solid var(--line-gold)}
     .sell-founder-band figcaption{margin-top:14px;text-align:center;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(236,229,214,.68)}
     @media (max-width:1000px){
       .sell-grid{grid-template-columns:1fr;gap:46px}
@@ -44,7 +45,7 @@ import Base from '../layouts/Base.astro';
   </style>
 
   <section class="page-hero">
-    <div class="page-hero-bg" style="background-image:url('/images/listing-3.webp')"></div>
+    <Picture class="page-hero-bg" src="/images/listing-3.webp" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" />
     <div class="wrap">
       <p class="eyebrow reveal">Sell with Cascadia</p>
       <h1 class="reveal">Your property has a story. <em>Let's tell it well.</em></h1>
@@ -139,7 +140,7 @@ import Base from '../layouts/Base.astro';
   <section class="section" style="padding-top:0;padding-bottom:0">
     <div class="wrap reveal">
       <figure class="sell-founder-band">
-        <img src="/images/bryce-johnson-legacy-acreage-barn-cascadia-living-snohomish-skagit-county.webp" alt="Bryce Johnson, founder of Cascadia Living, in front of a barn — representing legacy acreage and ranch property in Snohomish and Skagit Counties, Washington" width="1800" height="900" loading="lazy">
+        <Picture src="/images/bryce-johnson-legacy-acreage-barn-cascadia-living-snohomish-skagit-county.webp" alt="Bryce Johnson, founder of Cascadia Living, in front of a barn — representing legacy acreage and ranch property in Snohomish and Skagit Counties, Washington" width="1800" height="900" sizes="(min-width: 1340px) 1270px, 94vw" loading="lazy" />
         <figcaption>Bryce Johnson · On the land — legacy acreage, Snohomish &amp; Skagit Counties</figcaption>
       </figure>
     </div>

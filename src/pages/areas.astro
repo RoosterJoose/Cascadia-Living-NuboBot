@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
 import { areas } from '../data/areas.js';
+import imageManifest from '../data/image-manifest.json';
 const initial = areas[0];
+const areaImages = Object.fromEntries([...new Set(areas.map((a) => a.image))].map((k) => [k, (imageManifest as Record<string, unknown>)[k]]).filter(([, v]) => v));
 ---
 <Base title="Neighborhoods" description="Explore Snohomish and Skagit County communities — from Camano Island's shoreline to the Skagit Valley's farmland and small towns." image="/images/hero-water.webp">
   <style>
@@ -18,7 +21,7 @@ const initial = areas[0];
     .pin:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:999px}
     .area-detail{background:var(--panel);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
     .detail-photo{aspect-ratio:16/10;overflow:hidden;position:relative}
-    .detail-photo img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+    .detail-photo :global(img){width:100%;height:100%;object-fit:cover;transition:opacity .3s}
     .detail-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,21,24,.62))}
     .detail-body{padding:26px 28px 30px;display:flex;flex-direction:column;flex:1}
     .detail-body .meta-line{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
@@ -46,7 +49,7 @@ const initial = areas[0];
   </style>
 
   <section class="page-hero">
-    <div class="page-hero-bg" style="background-image:url('/images/hero-water.webp')"></div>
+    <Picture class="page-hero-bg" src="/images/hero-water.webp" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" />
     <div class="wrap">
       <p class="eyebrow reveal">Neighborhoods</p>
       <h1 class="reveal">Two counties. <em>One way of life.</em></h1>
@@ -85,7 +88,7 @@ const initial = areas[0];
       </div>
 
       <aside class="area-detail reveal reveal-d1" id="areaDetail" aria-live="polite">
-        <div class="detail-photo"><img id="areaDetailImg" src={initial.image} alt={initial.name} width="900" height="560"></div>
+        <div class="detail-photo"><Picture picId="areaDetailPic" id="areaDetailImg" src={initial.image} alt={initial.name} width="900" height="560" sizes="(min-width: 1000px) 46vw, 92vw" loading="eager" /></div>
         <div class="detail-body">
           <div class="meta-line"><span id="areaDetailCounty">{initial.county}</span><span id="areaDetailKind">{initial.kind}</span></div>
           <h2 id="areaDetailName">{initial.name}</h2>
@@ -127,13 +130,13 @@ const initial = areas[0];
           <a class="link-arrow" href="/contact/" style="margin-top:26px">Start a private conversation</a>
         </div>
         <div class="reveal reveal-d1" style="border:1px solid var(--line);border-radius:22px;overflow:hidden;aspect-ratio:4/3">
-          <img src="/images/interior-1.webp" alt="Warm contemporary interior with natural light" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          <Picture src="/images/interior-1.webp" alt="Warm contemporary interior with natural light" sizes="(min-width: 1000px) 46vw, 92vw" loading="lazy" style="width:100%;height:100%;object-fit:cover" />
         </div>
       </div>
     </div>
   </section>
 
-  <script is:inline data-astro-rerun define:vars={{ areasData: areas }}>
+  <script is:inline data-astro-rerun define:vars={{ areasData: areas, imageData: areaImages }}>
     const boot = () => {
       const data = areasData || [];
       const bySlug = new Map(data.map(a => [a.slug, a]));
@@ -141,8 +144,20 @@ const initial = areas[0];
         const a = bySlug.get(slug);
         if (!a) return;
         document.querySelectorAll('.pin').forEach(p => p.classList.toggle('active', p.dataset.area === slug));
-        document.getElementById('areaDetailImg').src = a.image;
-        document.getElementById('areaDetailImg').alt = a.name;
+        const areaImg = document.getElementById('areaDetailImg');
+        const areaPic = areaImg ? areaImg.closest('picture') : null;
+        const entry = imageData ? imageData[a.image] : null;
+        if (areaPic && entry) {
+          areaPic.querySelectorAll('source').forEach((s) => {
+            const type = s.getAttribute('type');
+            if (type === 'image/avif') s.srcset = entry.avif;
+            else if (type === 'image/webp') s.srcset = entry.webp;
+          });
+        }
+        if (areaImg) {
+          areaImg.src = a.image;
+          areaImg.alt = a.name;
+        }
         document.getElementById('areaDetailCounty').textContent = a.county;
         document.getElementById('areaDetailKind').textContent = a.kind;
         document.getElementById('areaDetailName').textContent = a.name;

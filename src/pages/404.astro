@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
 ---
 <Base title="Page Not Found">
   <section class="page-hero" style="min-height:70vh;display:flex;align-items:center">
-    <div class="page-hero-bg" style="background-image:url('/images/hero-forest.webp')"></div>
+    <Picture class="page-hero-bg" src="/images/hero-forest.webp" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" />
     <div class="wrap center">
       <p class="eyebrow">404 · A quiet detour</p>
       <h1 style="max-width:820px;margin:16px auto 20px">This path <em>ends here.</em></h1>

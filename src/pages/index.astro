@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PropertyCard from '../components/PropertyCard.astro';
+import Picture from '../components/Picture.astro';
 import { listings } from '../data/listings.js';
 import { areas } from '../data/areas.js';
 import { articles } from '../data/journal.js';
@@ -12,7 +13,8 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
     /* ============ CINEMATIC HERO ============ */
     .home-hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:142px 0 74px;isolation:isolate;overflow:hidden}
     .hero-scenes{position:absolute;inset:0;z-index:-4;overflow:hidden;background:#041114}
-    .hero-scene{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.09);transition:opacity 2.4s ease, transform 9s ease;filter:saturate(.9) contrast(1.04)}
+    .hero-scene{position:absolute;inset:0;opacity:0;transform:scale(1.09);transition:opacity 2.4s ease, transform 9s ease;filter:saturate(.9) contrast(1.04)}
+    .hero-scene :global(img){width:100%;height:100%;object-fit:cover;object-position:center}
     .hero-scene.active{opacity:1;transform:scale(1.01)}
     .home-hero::before{content:"";position:absolute;inset:0;z-index:-3;background:linear-gradient(90deg,rgba(3,13,15,.96) 0%,rgba(3,13,15,.8) 42%,rgba(3,13,15,.34) 76%,rgba(3,13,15,.62) 100%),linear-gradient(180deg,rgba(3,13,15,.58),transparent 30%,rgba(5,21,24,.84) 100%)}
     .home-hero::after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 60% 38%,rgba(108,179,173,.13),transparent 52%)}
@@ -72,7 +74,8 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
     /* ============ PINNED CINEMA STORY ============ */
     .cinema{position:relative;height:340vh;background:var(--night)}
     .cinema-stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
-    .cinema-scene{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.15s ease;transform:scale(1.06);will-change:transform,opacity;filter:saturate(.88) contrast(1.03)}
+    .cinema-scene{position:absolute;inset:0;opacity:0;transition:opacity 1.15s ease;transform:scale(1.06);will-change:transform,opacity;filter:saturate(.88) contrast(1.03)}
+    .cinema-scene :global(img){width:100%;height:100%;object-fit:cover;object-position:center}
     .cinema-scene.active{opacity:1}
     .cinema-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,12,14,.95) 0%,rgba(3,12,14,.72) 42%,rgba(3,12,14,.18) 76%,rgba(3,12,14,.48) 100%),linear-gradient(180deg,rgba(3,12,14,.46),transparent 28%,transparent 64%,rgba(3,12,14,.92))}
     .cinema-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:104px 0 38px}
@@ -119,7 +122,8 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
 
     /* ============ PRIVATE COLLECTION ============ */
     .private{position:relative;padding:132px 0;overflow:hidden;isolation:isolate;background:var(--night)}
-    .private-bg{position:absolute;inset:-6%;z-index:-2;background:url('/images/interior-1.webp') center/cover no-repeat;opacity:.42;filter:saturate(.8);transform:translateY(var(--parallax-y,0)) scale(1.02)}
+    .private-bg{position:absolute;inset:-6%;z-index:-2;opacity:.42;filter:saturate(.8);transform:translateY(var(--parallax-y,0)) scale(1.02)}
+    .private-bg :global(img){width:100%;height:100%;object-fit:cover;object-position:center}
     .private::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,17,20,.94) 0%,rgba(4,17,20,.72) 48%,rgba(4,17,20,.35) 100%),linear-gradient(180deg,rgba(4,17,20,.5),transparent 40%,rgba(4,17,20,.75))}
     .private-panel{max-width:620px;background:rgba(5,21,24,.56);backdrop-filter:blur(24px);border:1px solid var(--line);border-radius:26px;padding:44px;box-shadow:var(--shadow);position:relative;overflow:hidden}
     .private-panel::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent)}
@@ -134,8 +138,8 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
     .area-teaser{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
     .area-tile{position:relative;border-radius:18px;overflow:hidden;min-height:330px;display:flex;align-items:flex-end;padding:22px;border:1px solid var(--line);isolation:isolate;transition:transform .5s,border-color .4s}
     .area-tile:hover{transform:translateY(-7px);border-color:var(--line-gold)}
-    .area-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-    .area-tile:hover img{transform:scale(1.08)}
+    .area-tile :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+    .area-tile:hover :global(img){transform:scale(1.08)}
     .area-tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,21,24,.04),rgba(5,21,24,.92))}
     .area-tile .county{font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:7px}
     .area-tile h3{font-family:var(--serif);font-size:1.95rem;line-height:1}
@@ -146,8 +150,8 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
     .journal-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(5,21,24,.3);transition:transform .5s,border-color .4s;display:flex;flex-direction:column}
     .journal-card:hover{transform:translateY(-8px);border-color:var(--line-gold)}
     .journal-card .thumb{aspect-ratio:16/10;overflow:hidden}
-    .journal-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-    .journal-card:hover img{transform:scale(1.07)}
+    .journal-card :global(img){width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+    .journal-card:hover :global(img){transform:scale(1.07)}
     .journal-card .jbody{padding:24px;display:flex;flex-direction:column;flex:1}
     .journal-meta{display:flex;gap:12px;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
     .journal-card h3{font-family:var(--serif);font-size:1.8rem;line-height:1.05;margin-bottom:10px}
@@ -156,7 +160,8 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
 
     /* ============ CLOSING ============ */
     .home-closing{position:relative;padding:138px 0;text-align:center;background:var(--deep);overflow:hidden;isolation:isolate}
-    .home-closing-bg{position:absolute;inset:-6%;z-index:-2;background:url('/images/hero-water.webp') center/cover no-repeat;opacity:.32;filter:saturate(.8);transform:translateY(var(--parallax-y,0)) scale(1.02)}
+    .home-closing-bg{position:absolute;inset:-6%;z-index:-2;opacity:.32;filter:saturate(.8);transform:translateY(var(--parallax-y,0)) scale(1.02)}
+    .home-closing-bg :global(img){width:100%;height:100%;object-fit:cover;object-position:center}
     .home-closing::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(10,36,40,.4),rgba(5,21,24,.93) 74%)}
     .home-closing h2{font-size:clamp(3rem,6vw,6.4rem);max-width:1000px;margin:18px auto 0;text-shadow:0 10px 50px rgba(0,0,0,.35)}
     .home-closing h2 em{color:var(--gold-soft)}
@@ -220,15 +225,15 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
       .manifesto-text .word{opacity:1}
     }
   .home-founder-band{margin:0}
-    .home-founder-band img{width:100%;height:auto;display:block;border-radius:24px;border:1px solid var(--line-gold)}
+    .home-founder-band :global(img){width:100%;height:auto;display:block;border-radius:24px;border:1px solid var(--line-gold)}
     .home-founder-band figcaption{margin-top:14px;text-align:center;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(236,229,214,.68)}
   </style>
 
   <section class="home-hero" id="home-hero">
     <div class="hero-scenes" aria-hidden="true">
-      <div class="hero-scene active" style="background-image:url('/images/hero-water.webp')"></div>
-      <div class="hero-scene" style="background-image:url('/images/hero-house.webp')"></div>
-      <div class="hero-scene" style="background-image:url('/images/hero-forest.webp')"></div>
+      <div class="hero-scene active"><Picture src="/images/hero-water.webp" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+      <div class="hero-scene"><Picture src="/images/hero-house.webp" alt="" sizes="100vw" loading="lazy" decoding="async" /></div>
+      <div class="hero-scene"><Picture src="/images/hero-forest.webp" alt="" sizes="100vw" loading="lazy" decoding="async" /></div>
     </div>
     <div class="hero-frame" aria-hidden="true"></div>
     <div class="wrap hero-topline"><span>Cascadia Living Presents</span><span>Chapter 00 — The Arrival</span></div>
@@ -283,9 +288,9 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
 
   <section class="cinema" id="story" aria-label="The Cascadia story">
     <div class="cinema-stage">
-      <div class="cinema-scene active" style="background-image:url('/images/hero-water.webp')" data-cinema-scene="0" aria-hidden="true"></div>
-      <div class="cinema-scene" style="background-image:url('/images/hero-house.webp')" data-cinema-scene="1" aria-hidden="true"></div>
-      <div class="cinema-scene" style="background-image:url('/images/hero-forest.webp')" data-cinema-scene="2" aria-hidden="true"></div>
+      <div class="cinema-scene active" data-cinema-scene="0" aria-hidden="true"><Picture src="/images/hero-water.webp" alt="" sizes="100vw" loading="lazy" decoding="async" /></div>
+      <div class="cinema-scene" data-cinema-scene="1" aria-hidden="true"><Picture src="/images/hero-house.webp" alt="" sizes="100vw" loading="lazy" decoding="async" /></div>
+      <div class="cinema-scene" data-cinema-scene="2" aria-hidden="true"><Picture src="/images/hero-forest.webp" alt="" sizes="100vw" loading="lazy" decoding="async" /></div>
       <div class="cinema-shade" aria-hidden="true"></div>
       <div class="wrap cinema-content">
         <div class="cinema-top">
@@ -363,7 +368,7 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
   </section>
 
   <section class="private">
-    <div class="private-bg" data-parallax="0.05" aria-hidden="true"></div>
+    <div class="private-bg" data-parallax="0.05" aria-hidden="true"><Picture src="/images/interior-1.webp" alt="" sizes="100vw" loading="lazy" decoding="async" /></div>
     <div class="wrap">
       <div class="private-panel reveal">
         <p class="eyebrow">The Private Collection</p>
@@ -390,7 +395,7 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
       <div class="area-teaser">
         {teaserAreas.map((area, i) => (
           <a class:list={['area-tile', 'reveal', i === 1 ? 'reveal-d1' : i === 2 ? 'reveal-d2' : i === 3 ? 'reveal-d3' : '']} href="/areas/">
-            <img src={area.image} alt={area.name} loading="lazy">
+            <Picture src={area.image} alt={area.name} sizes="(min-width: 1000px) 23vw, (min-width: 640px) 46vw, 94vw" loading="lazy" />
             <div><div class="county">{area.county}</div><h3>{area.name}</h3><p>{area.short}</p></div>
           </a>
         ))}
@@ -415,7 +420,7 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
       <div class="journal-grid">
         {articles.map((article, i) => (
           <a class:list={['journal-card', 'reveal', i === 1 ? 'reveal-d1' : i === 2 ? 'reveal-d2' : '']} href={`/insights/${article.slug}/`}>
-            <div class="thumb"><img src={article.image} alt={article.title} loading="lazy"></div>
+            <div class="thumb"><Picture src={article.image} alt={article.title} sizes="(min-width: 1000px) 30vw, 94vw" loading="lazy" /></div>
             <div class="jbody">
               <div class="journal-meta"><span>{article.category}</span><span>{article.readTime}</span></div>
               <h3>{article.title}</h3>
@@ -431,14 +436,14 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
   <section class="section" style="padding-top:0;padding-bottom:0">
     <div class="wrap reveal">
       <figure class="home-founder-band">
-        <img src="/images/bryce-johnson-outdoor-cascadia-living-snohomish-skagit-county-washington.webp" alt="Bryce Johnson, founder of Cascadia Living, at an outdoor table in Snohomish and Skagit County, Washington" width="1800" height="900" loading="lazy">
+        <Picture src="/images/bryce-johnson-outdoor-cascadia-living-snohomish-skagit-county-washington.webp" alt="Bryce Johnson, founder of Cascadia Living, at an outdoor table in Snohomish and Skagit County, Washington" width="1800" height="900" sizes="(min-width: 1340px) 1270px, 94vw" loading="lazy" />
         <figcaption>Bryce Johnson · Cascadia Living — Rooted in Snohomish &amp; Skagit Counties</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="home-closing">
-    <div class="home-closing-bg" data-parallax="0.05" aria-hidden="true"></div>
+    <div class="home-closing-bg" data-parallax="0.05" aria-hidden="true"><Picture src="/images/hero-water.webp" alt="" sizes="100vw" loading="lazy" decoding="async" /></div>
     <div class="wrap reveal">
       <p class="eyebrow">Begin a private conversation</p>
       <h2>Your next chapter<br>starts with <em>place.</em></h2>

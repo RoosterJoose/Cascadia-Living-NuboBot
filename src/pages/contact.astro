@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
 import { site } from '../data/site.js';
 import { listings } from '../data/listings.js';
 const shortlistData = listings.map(({ slug, title, location, priceLabel, image }) => ({ slug, title, location, priceLabel, image }));
@@ -31,12 +32,12 @@ const shortlistData = listings.map(({ slug, title, location, priceLabel, image }
       .what-next{grid-template-columns:1fr}
     }
   .founder-contact-photo{margin:26px 0 4px}
-    .founder-contact-photo img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line-gold)}
+    .founder-contact-photo :global(img){width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line-gold)}
     .founder-contact-photo figcaption{margin-top:12px;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(236,229,214,.68)}
   </style>
 
   <section class="page-hero">
-    <div class="page-hero-bg" style="background-image:url('/images/hero-house.webp')"></div>
+    <Picture class="page-hero-bg" src="/images/hero-house.webp" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" />
     <div class="wrap">
       <p class="eyebrow reveal">Contact</p>
       <h1 class="reveal">Begin a quiet <em>conversation.</em></h1>
@@ -51,7 +52,7 @@ const shortlistData = listings.map(({ slug, title, location, priceLabel, image }
         <h2>Your next chapter starts with <em>place.</em></h2>
         <p>Whether you're beginning to explore ownership of a waterfront sanctuary or considering the next chapter for a legacy property, we'd be glad to talk — with discretion and no pressure.</p>
         <figure class="founder-contact-photo reveal">
-          <img src="/images/bryce-johnson-client-planning-session-cascadia-living-snohomish-county.webp" alt="Bryce Johnson of Cascadia Living reviewing a property floor plan with a couple at a table in Snohomish County, Washington" width="1600" height="900" loading="lazy">
+          <Picture src="/images/bryce-johnson-client-planning-session-cascadia-living-snohomish-county.webp" alt="Bryce Johnson of Cascadia Living reviewing a property floor plan with a couple at a table in Snohomish County, Washington" width="1600" height="900" sizes="(min-width: 1000px) 470px, 92vw" loading="lazy" />
           <figcaption>Bryce Johnson · Founder, Cascadia Living — plan review</figcaption>
         </figure>
         <div class="contact-methods">

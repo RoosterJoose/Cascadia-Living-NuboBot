@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
 ---
 <Base title="About" description="Cascadia Living is a pre-launch residential real estate brand rooted in Snohomish and Skagit Counties, Washington — focused on waterfront and legacy acreage." image="/images/bryce-johnson-founder-cascadia-living-portrait-snohomish-skagit-county.webp">
   <style>
@@ -9,7 +10,7 @@ import Base from '../layouts/Base.astro';
     .about-story p{font-size:.96rem;margin-bottom:18px;max-width:520px}
     .about-visual{position:relative}
     .about-visual .frame{border-radius:360px 360px 24px 24px;overflow:hidden;border:1px solid rgba(215,184,122,.4);padding:12px;height:600px}
-    .about-visual .frame img{width:100%;height:100%;object-fit:cover;border-radius:348px 348px 16px 16px}
+    .about-visual .frame :global(img){width:100%;height:100%;object-fit:cover;border-radius:348px 348px 16px 16px}
     .about-quote{position:absolute;left:-24px;bottom:38px;background:rgba(8,27,30,.88);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;padding:20px 22px;max-width:260px;font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.3;color:var(--gold-soft)}
     .about-quote small{display:block;font-family:var(--sans);font-style:normal;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:10px}
     .values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -46,7 +47,7 @@ import Base from '../layouts/Base.astro';
   </style>
 
   <section class="page-hero">
-    <div class="page-hero-bg" style="background-image:url('/images/interior-1.webp')"></div>
+    <Picture class="page-hero-bg" src="/images/interior-1.webp" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" />
     <div class="wrap">
       <p class="eyebrow reveal">About Cascadia Living</p>
       <h1 class="reveal">Rooted here. <em>Looking forward.</em></h1>
@@ -65,7 +66,7 @@ import Base from '../layouts/Base.astro';
         <a class="link-arrow" href="/properties/" style="margin-top:22px">Explore the preview collection</a>
       </div>
       <div class="about-visual reveal reveal-d1">
-        <div class="frame"><img src="/images/bryce-johnson-founder-cascadia-living-portrait-snohomish-skagit-county.webp" alt="Bryce Johnson, founder of Cascadia Living, with a cup of coffee on a deck overlooking the water in Snohomish County, Washington"></div>
+        <div class="frame"><Picture src="/images/bryce-johnson-founder-cascadia-living-portrait-snohomish-skagit-county.webp" alt="Bryce Johnson, founder of Cascadia Living, with a cup of coffee on a deck overlooking the water in Snohomish County, Washington" sizes="(min-width: 1000px) 44vw, 92vw" loading="lazy" /></div>
         <div class="about-quote">“The right place doesn't just impress you. It settles you.”<small>— The Cascadia Living philosophy</small></div>
       </div>
     </div>

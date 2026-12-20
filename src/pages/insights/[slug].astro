@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Picture from '../../components/Picture.astro';
 import { articles } from '../../data/journal.js';
 
 export function getStaticPaths() {
@@ -13,7 +14,7 @@ const related = articles.filter(a => a.slug !== article.slug);
     .article-hero{position:relative;min-height:68vh;display:flex;align-items:flex-end;padding:200px 0 86px;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line)}
     .article-hero::after{content:"";position:absolute;inset:18px;z-index:1;border:1px solid rgba(215,184,122,.15);pointer-events:none}
     .article-hero .wrap{position:relative;z-index:2}
-    .article-hero-bg{position:absolute;inset:-4%;z-index:-2;background-size:cover;background-position:center;filter:saturate(.82);animation:heroDrift 24s ease-in-out infinite alternate}
+    :global(.article-hero-bg){position:absolute;inset:-4%;width:108%;height:108%;max-width:none;z-index:-2;object-fit:cover;object-position:center;filter:saturate(.82);animation:heroDrift 24s ease-in-out infinite alternate}
     .article-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,17,20,.62),rgba(5,21,24,.55) 45%,rgba(5,21,24,.96)),linear-gradient(90deg,rgba(4,17,20,.82),transparent 72%)}
     .article-hero .eyebrow{margin-bottom:18px}
     .article-hero h1{font-size:clamp(2.9rem,6.4vw,6.2rem);max-width:1040px;line-height:.9;text-shadow:0 10px 50px rgba(0,0,0,.35)}
@@ -33,7 +34,7 @@ const related = articles.filter(a => a.slug !== article.slug);
     .related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:26px}
     .related-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .4s,border-color .3s;background:rgba(5,21,24,.25)}
     .related-card:hover{transform:translateY(-5px);border-color:var(--line-gold)}
-    .related-card img{aspect-ratio:16/9;width:100%;object-fit:cover}
+    .related-card :global(img){aspect-ratio:16/9;width:100%;object-fit:cover}
     .related-card .rbody{padding:18px}
     .related-card h3{font-family:var(--serif);font-size:1.35rem;line-height:1.1;margin-bottom:6px}
     .related-card span{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
@@ -46,7 +47,7 @@ const related = articles.filter(a => a.slug !== article.slug);
 
   <article>
     <header class="article-hero">
-      <div class="article-hero-bg" style={`background-image:url('${article.image}')`}></div>
+      <Picture class="article-hero-bg" src={article.image} alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" />
       <div class="wrap">
         <p class="eyebrow">{article.category} · The Cascadia Journal</p>
         <h1>{article.title}</h1>
@@ -67,7 +68,7 @@ const related = articles.filter(a => a.slug !== article.slug);
             <div class="related-grid">
               {related.map(a => (
                 <a class="related-card" href={`/insights/${a.slug}/`}>
-                  <img src={a.image} alt={a.title} loading="lazy">
+                  <Picture src={a.image} alt={a.title} sizes="(min-width: 900px) 320px, 45vw" loading="lazy" />
                   <div class="rbody"><span>{a.category} · {a.readTime}</span><h3>{a.title}</h3></div>
                 </a>
               ))}

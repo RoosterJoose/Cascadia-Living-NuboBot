@@ -1,0 +1,53 @@
+---
+import manifest from '../data/image-manifest.json';
+
+interface Props {
+  src: string;
+  alt?: string;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  decoding?: 'async' | 'sync' | 'auto';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  width?: number | string;
+  height?: number | string;
+  class?: string;
+  style?: string;
+  id?: string;
+  picId?: string;
+}
+
+const {
+  src,
+  alt = '',
+  sizes = '100vw',
+  loading = 'lazy',
+  decoding = 'async',
+  fetchpriority,
+  width,
+  height,
+  class: className,
+  style,
+  id,
+  picId,
+} = Astro.props;
+
+const entry = (manifest as Record<string, { w: number; h: number; webp: string; avif: string }>)[src];
+const w = width ?? entry?.w;
+const h = height ?? entry?.h;
+---
+<picture data-pic={picId}>
+  {entry?.avif && <source type="image/avif" srcset={entry.avif} sizes={sizes} />}
+  {entry?.webp && <source type="image/webp" srcset={entry.webp} sizes={sizes} />}
+  <img
+    src={src}
+    alt={alt}
+    width={w}
+    height={h}
+    loading={loading}
+    decoding={decoding}
+    fetchpriority={fetchpriority}
+    class={className}
+    style={style}
+    id={id}
+  />
+</picture>

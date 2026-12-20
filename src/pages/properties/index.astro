@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Picture from '../../components/Picture.astro';
 import PropertyCard from '../../components/PropertyCard.astro';
 import { listings, settingFilters } from '../../data/listings.js';
 ---
@@ -43,7 +44,7 @@ import { listings, settingFilters } from '../../data/listings.js';
   </style>
 
   <section class="page-hero">
-    <div class="page-hero-bg" style="background-image:url('/images/hero-house.webp')"></div>
+    <Picture class="page-hero-bg" src="/images/hero-house.webp" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" />
     <div class="wrap">
       <p class="eyebrow reveal">The preview collection</p>
       <h1 class="reveal">Find the place that feels like <em>yours.</em></h1>
