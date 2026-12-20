@@ -450,8 +450,12 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
     </div>
   </section>
 
-  <script is:inline>
-    document.addEventListener('DOMContentLoaded', () => {
+  <script is:inline data-astro-rerun>
+    (() => {
+    const boot = () => {
+      if (window.__clHomeAbort) window.__clHomeAbort.abort();
+      const ac = window.__clHomeAbort = new AbortController();
+      const signal = ac.signal;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       /* Guided finder */
@@ -502,11 +506,12 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
       const heroScenes = Array.from(document.querySelectorAll('.hero-scene'));
       if (heroScenes.length > 1 && !reduceMotion && !window.matchMedia('(max-width: 900px)').matches) {
         let heroIndex = 0;
-        setInterval(() => {
+        const heroTimer = setInterval(() => {
           if (document.hidden) return;
           heroIndex = (heroIndex + 1) % heroScenes.length;
           heroScenes.forEach((scene, i) => scene.classList.toggle('active', i === heroIndex));
         }, 6200);
+        signal.addEventListener('abort', () => clearInterval(heroTimer));
       }
 
       /* Pinned cinematic story */
@@ -540,8 +545,8 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
           let ticking = false;
           window.addEventListener('scroll', () => {
             if (!ticking) { window.requestAnimationFrame(() => { updateCinema(); ticking = false; }); ticking = true; }
-          }, { passive: true });
-          window.addEventListener('resize', updateCinema);
+          }, { passive: true, signal });
+          window.addEventListener('resize', updateCinema, { signal });
           updateCinema();
         }
         hud.forEach((btn, i) => btn.addEventListener('click', () => {
@@ -589,11 +594,13 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
           let mTick = false;
           window.addEventListener('scroll', () => {
             if (!mTick) { window.requestAnimationFrame(() => { updateManifesto(); mTick = false; }); mTick = true; }
-          }, { passive: true });
-          window.addEventListener('resize', updateManifesto);
+          }, { passive: true, signal });
+          window.addEventListener('resize', updateManifesto, { signal });
           updateManifesto();
         }
       }
-    });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true }); else boot();
+    })();
   </script>
 </Base>

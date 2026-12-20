@@ -159,8 +159,9 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
-  <script is:inline>
-    document.addEventListener('DOMContentLoaded', () => {
+  <script is:inline data-astro-rerun>
+    (() => {
+    const boot = () => {
       const form = document.getElementById('valuationForm');
       const success = document.getElementById('valuationSuccess');
       const steps = Array.from(form.querySelectorAll('.val-step'));
@@ -210,6 +211,8 @@ import Base from '../layouts/Base.astro';
         document.querySelector('.step-labels').style.display = 'none';
         success.classList.add('show');
       });
-    });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true }); else boot();
+    })();
   </script>
 </Base>

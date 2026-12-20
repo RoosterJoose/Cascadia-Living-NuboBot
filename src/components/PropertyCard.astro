@@ -4,7 +4,7 @@ const { listing, delay = '' } = Astro.props;
 <article class:list={['prop-card reveal', delay]} data-slug={listing.slug} data-county={listing.county} data-setting={listing.setting} data-price={listing.price} data-beds={listing.beds} data-baths={listing.baths} data-acres={listing.acres} data-title={listing.title} data-keywords={`${listing.title} ${listing.location} ${listing.tagline} ${listing.keywords} ${listing.settingTags.join(' ')} ${listing.beds} bedroom ${listing.baths} bath ${listing.acres} acre` .toLowerCase()}>
   <div class="prop-media">
     <a href={`/properties/${listing.slug}/`} aria-label={`View ${listing.title}`}>
-      <img src={listing.image} alt={`${listing.title} — ${listing.location}`} loading="lazy" width="1200" height="900">
+      <img src={listing.image} alt={`${listing.title} — ${listing.location}`} loading="lazy" width="1200" height="900" style={`view-transition-name: prop-${listing.slug}`}>
     </a>
     <span class="prop-tag">Sample preview listing</span>
     <button class="save-btn" type="button" data-slug={listing.slug} aria-label={`Save ${listing.title} to shortlist`} aria-pressed="false">

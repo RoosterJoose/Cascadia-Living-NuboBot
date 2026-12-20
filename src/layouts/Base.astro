@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { listings } from '../data/listings.js';
@@ -34,6 +35,7 @@ const schema = {
   <link rel="preload" as="image" href={image} fetchpriority="high">
   <meta name="theme-color" content="#051518">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <ClientRouter />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -47,23 +49,19 @@ const schema = {
   <script is:inline src="/scripts/site.js" defer></script>
 </head>
 <body>
-  <div class="page-curtain" id="pageCurtain" aria-hidden="true">
-    <img src="/logo.webp" alt="" width="600" height="200">
-    <span></span>
-  </div>
-  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true" transition:persist></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true" transition:persist></div>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true" transition:persist></div>
   <Header />
   <main id="main"><slot /></main>
   <Footer />
-  <button class="shortlist-btn" id="shortlistBtn" type="button" aria-controls="shortlistDrawer" aria-expanded="false">
+  <button class="shortlist-btn" id="shortlistBtn" type="button" aria-controls="shortlistDrawer" aria-expanded="false" transition:persist>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.5 3c0 5.5-7.5 10.1-7.5 10.1Z"/></svg>
     Saved <span class="count zero" id="shortlistCount">0</span><span class="sr-only"> properties · open saved shortlist</span>
   </button>
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="shortlist-drawer" id="shortlistDrawer" aria-label="Saved properties" inert>
+  <div class="drawer-backdrop" id="drawerBackdrop" transition:persist></div>
+  <aside class="shortlist-drawer" id="shortlistDrawer" aria-label="Saved properties" inert transition:persist>
     <div class="drawer-head">
       <h3>Your shortlist</h3>
       <button class="drawer-close" id="drawerClose" type="button" aria-label="Close shortlist">✕</button>
@@ -75,7 +73,7 @@ const schema = {
       <a class="link-arrow" href="/properties/" style="justify-content:center">Browse all preview properties</a>
     </div>
   </aside>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" transition:persist></div>
   <script id="site-listings" type="application/json" set:html={JSON.stringify(shortlistData)}></script>
 </body>
 </html>

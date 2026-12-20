@@ -121,8 +121,9 @@ import { listings, settingFilters } from '../../data/listings.js';
     </div>
   </section>
 
-  <script is:inline>
-    document.addEventListener('DOMContentLoaded', () => {
+  <script is:inline data-astro-rerun>
+    (() => {
+    const boot = () => {
       const grid = document.getElementById('propertyGrid');
       const cards = Array.from(grid.querySelectorAll('.prop-card'));
       const initialOrder = cards.slice();
@@ -204,6 +205,8 @@ import { listings, settingFilters } from '../../data/listings.js';
       els.reset.addEventListener('click', reset);
       els.emptyReset.addEventListener('click', reset);
       apply();
-    });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true }); else boot();
+    })();
   </script>
 </Base>

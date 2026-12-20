@@ -112,8 +112,8 @@ const shortlistData = listings.map(({ slug, title, location, priceLabel, image }
     </div>
   </section>
 
-  <script is:inline define:vars={{ shortlistData }}>
-    document.addEventListener('DOMContentLoaded', () => {
+  <script is:inline data-astro-rerun define:vars={{ shortlistData }}>
+    const boot = () => {
       const map = new Map((shortlistData || []).map(x => [x.slug, x]));
       const get = (k, f) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? f : v; } catch(e) { return f; } };
       const prefs = get('cl_prefs', null);
@@ -162,6 +162,7 @@ const shortlistData = listings.map(({ slug, title, location, priceLabel, image }
         form.style.display = 'none';
         success.classList.add('show');
       });
-    });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true }); else boot();
   </script>
 </Base>

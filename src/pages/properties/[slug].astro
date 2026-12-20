@@ -13,7 +13,8 @@ const others = listings.filter((l) => l.slug !== listing.slug).slice(0, 3);
 ---
 <Base title={listing.title} description={`${listing.title} — ${listing.location}. ${listing.tagline} Sample preview listing from Cascadia Living.`} image={listing.image}>
   <style>
-    .property-hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;padding:160px 0 50px;isolation:isolate;background-size:cover;background-position:center;transition:background-image .5s ease}
+    .property-hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;padding:160px 0 50px;isolation:isolate;overflow:hidden}
+    .property-hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
     .property-hero .hero-frame{position:absolute;inset:18px;z-index:1;border:1px solid rgba(215,184,122,.16);pointer-events:none}
     .property-hero .hero-frame::before,.property-hero .hero-frame::after{content:"";position:absolute;width:26px;height:26px;border:1px solid rgba(215,184,122,.62)}
     .property-hero .hero-frame::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
@@ -84,7 +85,8 @@ const others = listings.filter((l) => l.slug !== listing.slug).slice(0, 3);
     }
   </style>
 
-  <section class="property-hero" id="propertyHero" style={`background-image:url('${listing.image}')`}>
+  <section class="property-hero" id="propertyHero">
+    <img class="property-hero-media" id="propertyHeroImg" src={listing.image} alt={`${listing.title} — ${listing.location}`} width="1920" height="1080" fetchpriority="high" decoding="async" style={`view-transition-name: prop-${listing.slug}`}>
     <div class="hero-frame" aria-hidden="true"></div>
     <div class="wrap hero-top">
       <a class="back-link" href="/properties/">← All preview properties</a>
@@ -245,15 +247,15 @@ const others = listings.filter((l) => l.slug !== listing.slug).slice(0, 3);
     </div>
   </section>
 
-  <script is:inline define:vars={{ listingPrice: listing.price, listingTitle: listing.title }}>
-    document.addEventListener('DOMContentLoaded', () => {
+  <script is:inline data-astro-rerun define:vars={{ listingPrice: listing.price, listingTitle: listing.title }}>
+    const boot = () => {
       // Gallery
-      const hero = document.getElementById('propertyHero');
+      const hero = document.getElementById('propertyHeroImg');
       document.querySelectorAll('.hero-thumbs button').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.hero-thumbs button').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          hero.style.backgroundImage = `url('${btn.dataset.img}')`;
+          hero.src = btn.dataset.img;
         });
       });
       // Tour placeholder
@@ -313,6 +315,7 @@ const others = listings.filter((l) => l.slug !== listing.slug).slice(0, 3);
       }
       [priceEl, downEl, rateEl, termEl].forEach(el => { if (el) el.addEventListener('input', calc); if (el) el.addEventListener('change', calc); });
       calc();
-    });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true }); else boot();
   </script>
 </Base>

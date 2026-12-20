@@ -133,8 +133,8 @@ const initial = areas[0];
     </div>
   </section>
 
-  <script is:inline define:vars={{ areasData: areas }}>
-    document.addEventListener('DOMContentLoaded', () => {
+  <script is:inline data-astro-rerun define:vars={{ areasData: areas }}>
+    const boot = () => {
       const data = areasData || [];
       const bySlug = new Map(data.map(a => [a.slug, a]));
       function setArea(slug, updateHash) {
@@ -156,6 +156,7 @@ const initial = areas[0];
       document.querySelectorAll('.pin').forEach(pin => pin.addEventListener('click', () => setArea(pin.dataset.area, true)));
       const hash = location.hash.replace('#', '');
       if (hash && bySlug.has(hash)) setArea(hash);
-    });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true }); else boot();
   </script>
 </Base>
