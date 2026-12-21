@@ -6,6 +6,39 @@ import { listings, settingFilters } from '../../data/listings.js';
 ---
 <Base title="Preview Collection" description="Explore waterfront and legacy acreage sample properties across Snohomish and Skagit Counties — filter, search and save your shortlist." image="/images/hero-house.webp">
   <style>
+    /* ============ PINNED SETTING CHAPTERS (By water / By land / Where they meet) ============ */
+    .pc{position:relative;height:320vh;background:var(--night)}
+    .pc-stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+    .pc-scene{position:absolute;inset:0;opacity:0;transition:opacity 1.15s ease;transform:scale(1.06);will-change:transform,opacity;filter:saturate(.88) contrast(1.03)}
+    .pc-scene :global(img){width:100%;height:100%;object-fit:cover;object-position:center}
+    .pc-scene.active{opacity:1}
+    .pc-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,12,14,.95) 0%,rgba(3,12,14,.72) 42%,rgba(3,12,14,.18) 76%,rgba(3,12,14,.48) 100%),linear-gradient(180deg,rgba(3,12,14,.46),transparent 28%,transparent 64%,rgba(3,12,14,.92))}
+    .pc-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:104px 0 38px}
+    .pc-top{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(236,229,214,.72)}
+    .pc-top .brandmark{display:flex;align-items:center;gap:11px;color:var(--gold-soft)}
+    .pc-top .brandmark::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+    .pc-top .scroll-note{display:flex;align-items:center;gap:10px}
+    .pc-top .scroll-note::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+    .pc-slides{position:relative;flex:1;display:flex;align-items:center;margin:8px 0}
+    .pc-slide{position:absolute;left:0;top:50%;max-width:860px;opacity:0;visibility:hidden;transform:translateY(calc(-50% + 44px));transition:opacity .75s ease,transform .95s cubic-bezier(.2,.7,.2,1),visibility .75s}
+    .pc-slide.active{opacity:1;visibility:visible;transform:translateY(-50%)}
+    .pc-slide .chapter{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+    .pc-slide h1,.pc-slide h2{font-size:clamp(3.2rem,7vw,7.4rem);line-height:.88;letter-spacing:-.03em;margin:14px 0 22px;text-shadow:0 12px 50px rgba(0,0,0,.4)}
+    .pc-slide h1 em,.pc-slide h2 em{color:var(--gold-soft)}
+    .pc-slide p{max-width:540px;font-size:1rem;line-height:1.85;color:rgba(236,229,214,.84)}
+    .pc-slide .btn{margin-top:30px}
+    .pc-figure{display:none}
+    .pc-hud{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+    .pc-hud-nav{display:flex;gap:18px;flex-wrap:wrap}
+    .pc-hud-item{background:none;border:0;padding:0;font-family:var(--sans);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(236,229,214,.68);transition:color .3s;cursor:pointer}
+    .pc-hud-item:hover{color:var(--mist)}
+    .pc-hud-item.active{color:var(--gold-soft)}
+    .pc-hud-line{flex:1;height:1px;background:rgba(255,255,255,.16);position:relative;min-width:120px}
+    .pc-hud-line i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--teal),var(--gold))}
+    .pc-hud-count{font-family:var(--serif);font-size:1.2rem;color:var(--gold-soft);line-height:1}
+    .pc-hud-count small{font-family:var(--sans);font-size:.58rem;color:rgba(255,255,255,.4);letter-spacing:.14em;margin-left:6px}
+    #collection{scroll-margin-top:96px}
+
     .filter-wrap{position:sticky;top:84px;z-index:40;margin-top:-1px;background:rgba(5,21,24,.86);backdrop-filter:blur(18px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
     .search-row{display:flex;gap:12px;align-items:center;margin-bottom:12px}
     .search-box{flex:1;position:relative}
@@ -36,19 +69,82 @@ import { listings, settingFilters } from '../../data/listings.js';
       .filter-grid .reset-btn{grid-column:1/-1}
       .filter-wrap{top:70px}
     }
+    @media (max-width:900px){
+      .pc{height:auto}
+      .pc-stage{position:relative;height:auto;overflow:visible}
+      .pc-scene,.pc-shade{display:none}
+      .pc-content{height:auto;padding:104px 0 56px}
+      .pc-slides{display:block}
+      .pc-slide{position:relative;top:auto;left:auto;transform:none;opacity:1;visibility:visible;margin:0 0 64px}
+      .pc-slide:last-child{margin-bottom:0}
+      .pc-figure{display:block;height:42vh;min-height:280px;border-radius:20px;overflow:hidden;margin-bottom:24px;border:1px solid var(--line)}
+      .pc-figure :global(img){width:100%;height:100%;object-fit:cover}
+      .pc-hud{display:none}
+      #collection{scroll-margin-top:150px}
+    }
     @media (max-width:640px){
       .filter-grid{grid-template-columns:1fr 1fr}
       .search-row{flex-direction:column;align-items:stretch}
       .filter-wrap{position:static}
     }
+    @media (prefers-reduced-motion:reduce){
+      .pc{height:auto}
+      .pc-stage{position:relative;height:auto;overflow:visible}
+      .pc-scene,.pc-shade{display:none}
+      .pc-content{height:auto;padding:104px 0 64px}
+      .pc-slides{display:block}
+      .pc-slide{position:relative;top:auto;left:auto;transform:none;opacity:1;visibility:visible;margin:0 0 64px;transition:none}
+      .pc-slide:last-child{margin-bottom:0}
+      .pc-figure{display:block;height:46vh;min-height:300px;border-radius:20px;overflow:hidden;margin-bottom:24px;border:1px solid var(--line)}
+      .pc-figure :global(img){width:100%;height:100%;object-fit:cover}
+      .pc-hud{display:none}
+    }
   </style>
 
-  <section class="page-hero">
-    <Picture class="page-hero-bg" src="/images/hero-house.webp" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" />
-    <div class="wrap">
-      <p class="eyebrow reveal">The preview collection</p>
-      <h1 class="reveal">Find the place that feels like <em>yours.</em></h1>
-      <p class="lead reveal reveal-d1">A curated preview of waterfront and legacy acreage properties across Snohomish and Skagit Counties. Filter by lifestyle, search in your own words, and save the places that stay with you.</p>
+  <section class="pc" id="settings" aria-label="Choose your setting — waterfront, legacy acreage, or both">
+    <div class="pc-stage">
+      <div class="pc-scene active" data-pc-scene="0" aria-hidden="true"><Picture src="/images/listing-1.webp" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+      <div class="pc-scene" data-pc-scene="1" aria-hidden="true"><Picture src="/images/listing-6.webp" alt="" sizes="100vw" loading="lazy" decoding="async" /></div>
+      <div class="pc-scene" data-pc-scene="2" aria-hidden="true"><Picture src="/images/listing-3.webp" alt="" sizes="100vw" loading="lazy" decoding="async" /></div>
+      <div class="pc-shade" aria-hidden="true"></div>
+      <div class="wrap pc-content">
+        <div class="pc-top">
+          <span class="brandmark">The preview collection</span>
+          <span class="scroll-note">Scroll — three settings</span>
+        </div>
+        <div class="pc-slides">
+          <article class="pc-slide active" data-pc-slide="0">
+            <figure class="pc-figure"><Picture src="/images/listing-1.webp" alt="Modern waterfront residence at dusk with an infinity-edge pool" sizes="92vw" loading="lazy" decoding="async" /></figure>
+            <div class="chapter">Setting 01 — By water</div>
+            <h1>Find the place that feels like <em>yours.</em></h1>
+            <p>A curated preview of waterfront homes and legacy acreage across Snohomish and Skagit Counties. Begin with the water — shoreline, sunset exposure and the quiet geometry of a house oriented to the horizon.</p>
+            <button class="btn btn-gold" type="button" data-setting-go="Waterfront">View waterfront previews</button>
+          </article>
+          <article class="pc-slide" data-pc-slide="1">
+            <figure class="pc-figure"><Picture src="/images/listing-6.webp" alt="Timber and glass estate set among mature evergreens" sizes="92vw" loading="lazy" decoding="async" /></figure>
+            <div class="chapter">Setting 02 — By land</div>
+            <h2>Space to breathe.<br><em>Land to keep.</em></h2>
+            <p>Legacy acreage is not merely a larger lot. It is pasture, mature timber, clean water and privacy from the road — room for a guest barn, a family compound, or simply the long view, kept.</p>
+            <button class="btn btn-gold" type="button" data-setting-go="Legacy acreage">View legacy acreage</button>
+          </article>
+          <article class="pc-slide" data-pc-slide="2">
+            <figure class="pc-figure"><Picture src="/images/listing-3.webp" alt="Cedar-clad residence where pasture meets the tidal shoreline" sizes="92vw" loading="lazy" decoding="async" /></figure>
+            <div class="chapter">Setting 03 — Where they meet</div>
+            <h2>Where water<br><em>meets land.</em></h2>
+            <p>Some places refuse to choose. Forty acres of fenced pasture running down to a tidal shoreline — the rarest brief in the Pacific Northwest, and the hardest to find. Start here if both matter.</p>
+            <button class="btn btn-gold" type="button" data-setting-go="Waterfront acreage">View waterfront acreage</button>
+          </article>
+        </div>
+        <div class="pc-hud">
+          <div class="pc-hud-nav" role="group" aria-label="Setting chapters">
+            <button class="pc-hud-item active" type="button" data-pc-go="0">01 Water</button>
+            <button class="pc-hud-item" type="button" data-pc-go="1">02 Land</button>
+            <button class="pc-hud-item" type="button" data-pc-go="2">03 Both</button>
+          </div>
+          <div class="pc-hud-line" aria-hidden="true"><i data-pc-progress></i></div>
+          <div class="pc-hud-count"><span data-pc-count>01</span><small>/ 03</small></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -100,7 +196,7 @@ import { listings, settingFilters } from '../../data/listings.js';
     </div>
   </div>
 
-  <section class="section" style="padding-top:56px">
+  <section class="section" id="collection" style="padding-top:56px">
     <div class="wrap">
       <div class="collection-note reveal">
         <i></i>
@@ -125,6 +221,10 @@ import { listings, settingFilters } from '../../data/listings.js';
   <script is:inline data-astro-rerun>
     (() => {
     const boot = () => {
+      if (window.__clPropsAbort) window.__clPropsAbort.abort();
+      const ac = window.__clPropsAbort = new AbortController();
+      const signal = ac.signal;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const grid = document.getElementById('propertyGrid');
       const cards = Array.from(grid.querySelectorAll('.prop-card'));
       const initialOrder = cards.slice();
@@ -174,7 +274,6 @@ import { listings, settingFilters } from '../../data/listings.js';
           card.classList.toggle('hidden-card', !ok);
           if (ok) visible++;
         });
-        // sort
         const sort = els.sort.value;
         const sorted = cards.slice().sort((a, b) => {
           if (sort === 'price-desc') return Number(b.dataset.price) - Number(a.dataset.price);
@@ -206,6 +305,60 @@ import { listings, settingFilters } from '../../data/listings.js';
       els.reset.addEventListener('click', reset);
       els.emptyReset.addEventListener('click', reset);
       apply();
+
+      /* Pinned setting chapters */
+      const pc = document.getElementById('settings');
+      if (pc) {
+        const scenes = Array.from(pc.querySelectorAll('.pc-scene'));
+        const slides = Array.from(pc.querySelectorAll('.pc-slide'));
+        const hud = Array.from(pc.querySelectorAll('.pc-hud-item'));
+        const bar = pc.querySelector('[data-pc-progress]');
+        const count = pc.querySelector('[data-pc-count]');
+        let lastIdx = -1;
+        const desktop = () => !reduceMotion && !window.matchMedia('(max-width: 900px)').matches;
+        const updatePc = () => {
+          const total = pc.offsetHeight - window.innerHeight;
+          if (total <= 0) return;
+          const raw = Math.min(1, Math.max(0, (window.scrollY - pc.offsetTop) / total));
+          const idx = Math.min(2, Math.floor(raw * 3));
+          if (idx !== lastIdx) {
+            lastIdx = idx;
+            scenes.forEach((s, i) => s.classList.toggle('active', i === idx));
+            slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+            hud.forEach((h, i) => h.classList.toggle('active', i === idx));
+            if (count) count.textContent = String(idx + 1).padStart(2, '0');
+          }
+          const local = Math.min(1, Math.max(0, raw * 3 - idx));
+          scenes.forEach((s, i) => {
+            if (i === idx) s.style.transform = `scale(${(1.085 - local * 0.05).toFixed(3)})`;
+          });
+          if (bar) bar.style.width = (raw * 100).toFixed(1) + '%';
+        };
+        if (desktop()) {
+          let ticking = false;
+          window.addEventListener('scroll', () => {
+            if (!ticking) { window.requestAnimationFrame(() => { updatePc(); ticking = false; }); ticking = true; }
+          }, { passive: true, signal });
+          window.addEventListener('resize', updatePc, { signal });
+          updatePc();
+        }
+        hud.forEach((btn, i) => btn.addEventListener('click', () => {
+          const total = pc.offsetHeight - window.innerHeight;
+          if (total <= 0) return;
+          const target = pc.offsetTop + total * ((i + 0.35) / 3);
+          window.scrollTo({ top: target, behavior: reduceMotion ? 'auto' : 'smooth' });
+        }, { signal }));
+        document.querySelectorAll('[data-setting-go]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const setting = btn.dataset.settingGo;
+            els.setting.value = setting;
+            apply();
+            history.replaceState(null, '', location.pathname + '?setting=' + encodeURIComponent(setting));
+            const target = document.getElementById('collection');
+            if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+          }, { signal });
+        });
+      }
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true }); else boot();
     })();

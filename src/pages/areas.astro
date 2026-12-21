@@ -2,49 +2,55 @@
 import Base from '../layouts/Base.astro';
 import Picture from '../components/Picture.astro';
 import { areas } from '../data/areas.js';
-import imageManifest from '../data/image-manifest.json';
-const initial = areas[0];
-const areaImages = Object.fromEntries([...new Set(areas.map((a) => a.image))].map((k) => [k, (imageManifest as Record<string, unknown>)[k]]).filter(([, v]) => v));
 ---
 <Base title="Neighborhoods" description="Explore Snohomish and Skagit County communities — from Camano Island's shoreline to the Skagit Valley's farmland and small towns." image="/images/hero-water.webp">
   <style>
-    .explorer-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:stretch}
-    .map-panel{position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:radial-gradient(circle at 30% 20%,rgba(35,105,102,.34),transparent 55%),linear-gradient(160deg,#0b2b2f,#071b1e);min-height:600px;box-shadow:var(--shadow)}
+    /* ============ SCROLL JOURNEY: sticky pin panel + area chapters ============ */
+    .journey{display:grid;grid-template-columns:.92fr 1.08fr;gap:52px;align-items:start}
+    .journey-map{position:sticky;top:104px}
+    .map-panel{position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:radial-gradient(circle at 30% 20%,rgba(35,105,102,.34),transparent 55%),linear-gradient(160deg,#0b2b2f,#071b1e);height:min(78vh,720px);min-height:540px;box-shadow:var(--shadow)}
     .map-panel svg.map-art{position:absolute;inset:0;width:100%;height:100%}
     .map-title{position:absolute;top:22px;left:22px;z-index:2;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);background:rgba(5,21,24,.55);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:8px 13px}
     .map-legend{position:absolute;bottom:20px;left:22px;z-index:2;font-size:.62rem;color:rgba(236,229,214,.56);line-height:1.7;background:rgba(5,21,24,.55);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
     .pin{position:absolute;transform:translate(-50%,-50%);z-index:5;display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--mist);padding:0;font-family:var(--sans)}
     .pin .dot{width:13px;height:13px;border-radius:50%;background:rgba(215,184,122,.45);border:1px solid var(--gold-soft);box-shadow:0 0 0 5px rgba(215,184,122,.12);transition:all .3s;flex-shrink:0}
     .pin .label{font-size:.64rem;letter-spacing:.06em;background:rgba(5,21,24,.72);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:5px 9px;white-space:nowrap;opacity:.78;transition:all .3s}
-    .pin:hover .dot,.pin.active .dot{background:var(--gold);transform:scale(1.25);box-shadow:0 0 0 7px rgba(215,184,122,.22),0 0 22px rgba(215,184,122,.5)}
+    .pin:hover .dot,.pin.active .dot{background:var(--gold);transform:scale(1.3);box-shadow:0 0 0 7px rgba(215,184,122,.22),0 0 22px rgba(215,184,122,.5)}
     .pin:hover .label,.pin.active .label{opacity:1;border-color:var(--line-gold);color:var(--gold-soft)}
     .pin:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:999px}
-    .area-detail{background:var(--panel);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
-    .detail-photo{aspect-ratio:16/10;overflow:hidden;position:relative}
-    .detail-photo :global(img){width:100%;height:100%;object-fit:cover;transition:opacity .3s}
-    .detail-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,21,24,.62))}
-    .detail-body{padding:26px 28px 30px;display:flex;flex-direction:column;flex:1}
-    .detail-body .meta-line{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-    .detail-body h2{font-family:var(--serif);font-size:2.5rem;line-height:1;margin-bottom:12px}
-    .detail-body p{font-size:.9rem;line-height:1.8;margin-bottom:18px}
-    .best-for{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+
+    .j-chapters{display:flex;flex-direction:column;gap:84px}
+    .j-chapter{scroll-margin-top:120px}
+    .j-photo{aspect-ratio:16/10;border-radius:20px;overflow:hidden;border:1px solid var(--line);position:relative;background:var(--deep)}
+    .j-photo :global(img){width:100%;height:100%;object-fit:cover;transform:scale(1.09);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+    .j-chapter.active .j-photo :global(img){transform:scale(1.02)}
+    .j-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,21,24,.5));pointer-events:none}
+    .j-num{position:absolute;top:16px;left:18px;z-index:2;font-size:.6rem;letter-spacing:.22em;color:var(--gold-soft);background:rgba(5,21,24,.6);backdrop-filter:blur(8px);border:1px solid var(--line-gold);border-radius:999px;padding:7px 12px}
+    .j-body{background:var(--panel);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:20px;padding:28px 30px 32px;margin-top:-38px;margin-left:22px;margin-right:22px;position:relative;z-index:2;box-shadow:var(--shadow)}
+    .j-body .meta-line{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+    .j-body h3{font-family:var(--serif);font-size:2.6rem;line-height:1;margin-bottom:12px}
+    .j-body p{font-size:.92rem;line-height:1.82}
+    .best-for{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 24px}
     .best-for span{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line-gold);border-radius:999px;padding:7px 11px;color:var(--gold-soft)}
-    .detail-body .btn{align-self:flex-start;margin-top:auto}
-    .areas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-    .area-card{border:1px solid var(--line);border-radius:16px;padding:22px;background:rgba(5,21,24,.3);transition:transform .4s,border-color .3s}
-    .area-card:hover{transform:translateY(-5px);border-color:var(--line-gold)}
-    .area-card .county{font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
-    .area-card h3{font-family:var(--serif);font-size:1.7rem;line-height:1;margin-bottom:9px}
-    .area-card p{font-size:.78rem;line-height:1.7}
+    .j-body .btn{align-self:flex-start}
+
     @media (max-width:1000px){
-      .explorer-grid{grid-template-columns:1fr}
-      .map-panel{min-height:520px}
-      .areas-grid{grid-template-columns:1fr 1fr}
+      .journey{grid-template-columns:1fr;gap:36px}
+      .journey-map{top:78px;z-index:30}
+      .map-panel{height:300px;min-height:0}
+      .map-legend{display:none}
+      .j-chapters{gap:64px}
     }
     @media (max-width:640px){
-      .map-panel{min-height:470px}
-      .pin .label{font-size:.55rem;padding:4px 7px}
-      .areas-grid{grid-template-columns:1fr}
+      .pin .label{display:none}
+      .pin.active .label{display:block;font-size:.55rem;padding:4px 7px}
+      .j-body{margin-left:10px;margin-right:10px;padding:24px 22px 28px}
+      .j-body h3{font-size:2.2rem}
+      .j-chapter{scroll-margin-top:400px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .j-photo :global(img){transform:none;transition:none}
+      .j-chapter.active .j-photo :global(img){transform:none}
     }
   </style>
 
@@ -53,74 +59,70 @@ const areaImages = Object.fromEntries([...new Set(areas.map((a) => a.image))].ma
     <div class="wrap">
       <p class="eyebrow reveal">Neighborhoods</p>
       <h1 class="reveal">Two counties. <em>One way of life.</em></h1>
-      <p class="lead reveal reveal-d1">From saltwater shorelines to valley farmland, each community in Snohomish and Skagit has its own rhythm. Tap a place on the map to get to know it.</p>
+      <p class="lead reveal reveal-d1">From saltwater shorelines to valley farmland, each community in Snohomish and Skagit has its own rhythm. Follow the route north to south — the pin keeps pace with wherever you are.</p>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap explorer-grid">
-      <div class="map-panel reveal" aria-label="Interactive stylized map of Snohomish and Skagit Counties">
-        <span class="map-title">Explore the region · Tap a pin</span>
-        <svg class="map-art" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(108,179,173,.26)"/><stop offset="1" stop-color="rgba(108,179,173,.05)"/></linearGradient>
-            <linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.055)"/><stop offset="1" stop-color="rgba(255,255,255,.015)"/></linearGradient>
-          </defs>
-          <path d="M0 0h600v700H0z" fill="url(#landGrad)"/>
-          <path d="M0 0h170C130 100 150 205 95 310 55 390 65 520 0 610Z" fill="url(#waterGrad)"/>
-          <path d="M60 0C45 120 20 190 38 300c12 75 50 140 30 210-11 39-30 65-45 90" fill="none" stroke="rgba(108,179,173,.35)" stroke-width="2"/>
-          <path d="M120 0C100 140 80 250 110 370c20 80 55 140 40 230" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1.2" stroke-dasharray="4 7"/>
-          <path d="M95 300C150 270 210 300 260 340c50 40 95 35 150 60" fill="none" stroke="rgba(108,179,173,.22)" stroke-width="3"/>
-          <path d="M0 80h600" fill="none" stroke="none"/>
-          <path d="M0 330h600" fill="none" stroke="rgba(215,184,122,.25)" stroke-width="1" stroke-dasharray="6 8"/>
-          <text x="48" y="52" fill="rgba(215,184,122,.55)" font-family="Manrope,sans-serif" font-size="12" letter-spacing="4">SKAGIT COUNTY</text>
-          <text x="48" y="660" fill="rgba(215,184,122,.55)" font-family="Manrope,sans-serif" font-size="12" letter-spacing="4">SNOHOMISH COUNTY</text>
-          <path d="M480 60l38 70h-76zM560 140l45 82h-90zM420 240l34 64h-68z" fill="rgba(255,255,255,.035)" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-          <text x="532" y="250" fill="rgba(255,255,255,.25)" font-family="Manrope,sans-serif" font-size="9" letter-spacing="2" transform="rotate(-90 532 250)">CASCADE FOOTHILLS</text>
-          <path d="M0 450c90-25 140 20 220 0s150-35 240-5 140 0 140 0" fill="none" stroke="rgba(108,179,173,.18)" stroke-width="2"/>
-        </svg>
-        {areas.map((area, i) => (
-          <button class:list={['pin', i === 0 ? 'active' : '']} type="button" data-area={area.slug} style={`left:${area.x}%;top:${area.y}%`} aria-label={`Explore ${area.name}`}>
-            <span class="dot"></span><span class="label">{area.name}</span>
-          </button>
-        ))}
-        <div class="map-legend">Stylized regional map · not to scale<br>Snohomish &amp; Skagit Counties, Washington</div>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">The journey</p><h2>North to south, <em>county by county.</em></h2></div>
+        <p>Eight communities, one coastline. Scroll the route — tap any pin to jump to its chapter.</p>
       </div>
-
-      <aside class="area-detail reveal reveal-d1" id="areaDetail" aria-live="polite">
-        <div class="detail-photo"><Picture picId="areaDetailPic" id="areaDetailImg" src={initial.image} alt={initial.name} width="900" height="560" sizes="(min-width: 1000px) 46vw, 92vw" loading="eager" /></div>
-        <div class="detail-body">
-          <div class="meta-line"><span id="areaDetailCounty">{initial.county}</span><span id="areaDetailKind">{initial.kind}</span></div>
-          <h2 id="areaDetailName">{initial.name}</h2>
-          <p id="areaDetailDesc">{initial.description}</p>
-          <div class="best-for" id="areaDetailBest">{initial.bestFor.map(b => <span>{b}</span>)}</div>
-          <a class="btn btn-gold" id="areaDetailLink" href="/properties/">Explore preview properties
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
-          </a>
+      <div class="journey">
+        <div class="journey-map">
+          <div class="map-panel reveal" aria-label="Stylized map of Snohomish and Skagit Counties — tap a pin to jump to that community">
+            <span class="map-title">Explore the region · Tap a pin</span>
+            <svg class="map-art" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(108,179,173,.26)"/><stop offset="1" stop-color="rgba(108,179,173,.05)"/></linearGradient>
+                <linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.055)"/><stop offset="1" stop-color="rgba(255,255,255,.015)"/></linearGradient>
+              </defs>
+              <path d="M0 0h600v700H0z" fill="url(#landGrad)"/>
+              <path d="M0 0h170C130 100 150 205 95 310 55 390 65 520 0 610Z" fill="url(#waterGrad)"/>
+              <path d="M60 0C45 120 20 190 38 300c12 75 50 140 30 210-11 39-30 65-45 90" fill="none" stroke="rgba(108,179,173,.35)" stroke-width="2"/>
+              <path d="M120 0C100 140 80 250 110 370c20 80 55 140 40 230" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1.2" stroke-dasharray="4 7"/>
+              <path d="M95 300C150 270 210 300 260 340c50 40 95 35 150 60" fill="none" stroke="rgba(108,179,173,.22)" stroke-width="3"/>
+              <path d="M0 330h600" fill="none" stroke="rgba(215,184,122,.25)" stroke-width="1" stroke-dasharray="6 8"/>
+              <text x="48" y="52" fill="rgba(215,184,122,.55)" font-family="Manrope,sans-serif" font-size="12" letter-spacing="4">SKAGIT COUNTY</text>
+              <text x="48" y="660" fill="rgba(215,184,122,.55)" font-family="Manrope,sans-serif" font-size="12" letter-spacing="4">SNOHOMISH COUNTY</text>
+              <path d="M480 60l38 70h-76zM560 140l45 82h-90zM420 240l34 64h-68z" fill="rgba(255,255,255,.035)" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+              <text x="532" y="250" fill="rgba(255,255,255,.25)" font-family="Manrope,sans-serif" font-size="9" letter-spacing="2" transform="rotate(-90 532 250)">CASCADE FOOTHILLS</text>
+              <path d="M0 450c90-25 140 20 220 0s150-35 240-5 140 0 140 0" fill="none" stroke="rgba(108,179,173,.18)" stroke-width="2"/>
+            </svg>
+            {areas.map((area, i) => (
+              <button class:list={['pin', i === 0 ? 'active' : '']} type="button" data-area={area.slug} data-index={i} style={`left:${area.x}%;top:${area.y}%`} aria-label={`Go to ${area.name}`}>
+                <span class="dot"></span><span class="label">{area.name}</span>
+              </button>
+            ))}
+            <div class="map-legend">Stylized regional map · not to scale<br>Snohomish &amp; Skagit Counties, Washington</div>
+          </div>
         </div>
-      </aside>
+
+        <div class="j-chapters">
+          {areas.map((area, i) => (
+            <article class:list={['j-chapter', 'reveal', i === 0 ? 'active' : '']} id={`area-${area.slug}`} data-area-chapter={area.slug} data-index={i}>
+              <div class="j-photo">
+                <span class="j-num">Stop {String(i + 1).padStart(2, '0')} / 08</span>
+                <Picture src={area.image} alt={`${area.name} — ${area.kind}`} sizes="(min-width: 1000px) 46vw, 92vw" loading="lazy" decoding="async" />
+              </div>
+              <div class="j-body">
+                <div class="meta-line"><span>{area.county}</span><span>{area.kind}</span></div>
+                <h3>{area.name}</h3>
+                <p>{area.description}</p>
+                <div class="best-for">{area.bestFor.map(b => <span>{b}</span>)}</div>
+                <a class="btn btn-outline btn-sm" href={`/properties/?county=${encodeURIComponent(area.county)}`}>Explore {area.name} previews
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="section section-deep">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div><p class="eyebrow">A closer look</p><h2>Places we <em>know by heart.</em></h2></div>
-        <p>Beyond the map, a short introduction to each community — and what makes it feel like home.</p>
-      </div>
-      <div class="areas-grid">
-        {areas.map((area, i) => (
-          <article class:list={['area-card', 'reveal', i % 4 === 1 ? 'reveal-d1' : i % 4 === 2 ? 'reveal-d2' : i % 4 === 3 ? 'reveal-d3' : '']}>
-            <div class="county">{area.county} · {area.kind}</div>
-            <h3>{area.name}</h3>
-            <p>{area.short}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
     <div class="wrap">
       <div class="two-col">
         <div class="reveal">
@@ -136,42 +138,48 @@ const areaImages = Object.fromEntries([...new Set(areas.map((a) => a.image))].ma
     </div>
   </section>
 
-  <script is:inline data-astro-rerun define:vars={{ areasData: areas, imageData: areaImages }}>
+  <script is:inline data-astro-rerun>
+    (() => {
     const boot = () => {
-      const data = areasData || [];
-      const bySlug = new Map(data.map(a => [a.slug, a]));
-      function setArea(slug, updateHash) {
-        const a = bySlug.get(slug);
-        if (!a) return;
-        document.querySelectorAll('.pin').forEach(p => p.classList.toggle('active', p.dataset.area === slug));
-        const areaImg = document.getElementById('areaDetailImg');
-        const areaPic = areaImg ? areaImg.closest('picture') : null;
-        const entry = imageData ? imageData[a.image] : null;
-        if (areaPic && entry) {
-          areaPic.querySelectorAll('source').forEach((s) => {
-            const type = s.getAttribute('type');
-            if (type === 'image/avif') s.srcset = entry.avif;
-            else if (type === 'image/webp') s.srcset = entry.webp;
-          });
-        }
-        if (areaImg) {
-          areaImg.src = a.image;
-          areaImg.alt = a.name;
-        }
-        document.getElementById('areaDetailCounty').textContent = a.county;
-        document.getElementById('areaDetailKind').textContent = a.kind;
-        document.getElementById('areaDetailName').textContent = a.name;
-        document.getElementById('areaDetailDesc').textContent = a.description;
-        document.getElementById('areaDetailBest').innerHTML = a.bestFor.map(b => `<span>${b}</span>`).join('');
-        const link = document.getElementById('areaDetailLink');
-        link.href = `/properties/?county=${encodeURIComponent(a.county)}`;
-        link.firstChild.textContent = `Explore ${a.name} previews `;
-        if (updateHash) history.replaceState(null, '', '#' + slug);
+      if (window.__clAreasAbort) window.__clAreasAbort.abort();
+      const ac = window.__clAreasAbort = new AbortController();
+      const signal = ac.signal;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const chapters = Array.from(document.querySelectorAll('[data-area-chapter]'));
+      const pins = Array.from(document.querySelectorAll('.pin'));
+      if (!chapters.length) return;
+      let lastIdx = -1;
+      function setActive(idx, scroll) {
+        if (idx < 0 || idx >= chapters.length) return;
+        chapters.forEach((c, i) => c.classList.toggle('active', i === idx));
+        pins.forEach((p, i) => p.classList.toggle('active', i === idx));
+        if (scroll) chapters[idx].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
       }
-      document.querySelectorAll('.pin').forEach(pin => pin.addEventListener('click', () => setArea(pin.dataset.area, true)));
+      function update() {
+        const probe = window.innerHeight * 0.45;
+        let idx = 0;
+        chapters.forEach((c, i) => { if (c.getBoundingClientRect().top <= probe) idx = i; });
+        if (idx !== lastIdx) { lastIdx = idx; setActive(idx, false); }
+      }
+      pins.forEach((pin, i) => pin.addEventListener('click', () => {
+        lastIdx = i;
+        setActive(i, true);
+        history.replaceState(null, '', '#' + pin.dataset.area);
+      }, { signal }));
+      if (!reduceMotion) {
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (!ticking) { window.requestAnimationFrame(() => { update(); ticking = false; }); ticking = true; }
+        }, { passive: true, signal });
+        window.addEventListener('resize', update, { signal });
+      }
       const hash = location.hash.replace('#', '');
-      if (hash && bySlug.has(hash)) setArea(hash);
+      const hashIdx = chapters.findIndex(c => c.dataset.areaChapter === hash);
+      if (hashIdx >= 0) { lastIdx = hashIdx; setActive(hashIdx, false); }
+      else { lastIdx = 0; setActive(0, false); }
+      update();
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true }); else boot();
+    })();
   </script>
 </Base>
