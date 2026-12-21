@@ -4,6 +4,63 @@ import Picture from '../components/Picture.astro';
 ---
 <Base title="About" description="Cascadia Living is a pre-launch residential real estate brand rooted in Snohomish and Skagit Counties, Washington — focused on waterfront and legacy acreage." image="/images/bryce-johnson-founder-cascadia-living-portrait-snohomish-skagit-county.webp">
   <style>
+    /* ============ PINNED ABOUT CHAPTERS ============ */
+    .ac{position:relative;height:320vh;background:var(--night)}
+    .ac-stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+    .ac-scene{position:absolute;inset:0;opacity:0;transition:opacity 1.15s ease;transform:scale(1.06);will-change:transform,opacity;filter:saturate(.88) contrast(1.03)}
+    .ac-scene :global(img){width:100%;height:100%;object-fit:cover;object-position:center}
+    .ac-scene.active{opacity:1}
+    .ac-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,12,14,.95) 0%,rgba(3,12,14,.72) 42%,rgba(3,12,14,.18) 76%,rgba(3,12,14,.48) 100%),linear-gradient(180deg,rgba(3,12,14,.46),transparent 28%,transparent 64%,rgba(3,12,14,.92))}
+    .ac-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:104px 0 38px}
+    .ac-top{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(236,229,214,.72)}
+    .ac-top .brandmark{display:flex;align-items:center;gap:11px;color:var(--gold-soft)}
+    .ac-top .brandmark::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+    .ac-top .scroll-note{display:flex;align-items:center;gap:10px}
+    .ac-top .scroll-note::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+    .ac-slides{position:relative;flex:1;display:flex;align-items:center;margin:8px 0}
+    .ac-slide{position:absolute;left:0;top:50%;max-width:900px;opacity:0;visibility:hidden;transform:translateY(calc(-50% + 44px));transition:opacity .75s ease,transform .95s cubic-bezier(.2,.7,.2,1),visibility .75s}
+    .ac-slide.active{opacity:1;visibility:visible;transform:translateY(-50%)}
+    .ac-slide .chapter{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+    .ac-slide h1,.ac-slide h2{font-size:clamp(3.2rem,7vw,7.4rem);line-height:.86;letter-spacing:-.035em;margin:14px 0 22px;text-shadow:0 12px 50px rgba(0,0,0,.4)}
+    .ac-slide h1 em,.ac-slide h2 em{font-style:italic;background:linear-gradient(92deg,#c9a45c 0%,var(--gold-soft) 52%,#f0e4c3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
+    .ac-slide p{max-width:540px;font-size:1rem;line-height:1.85;color:rgba(236,229,214,.84)}
+    .ac-slide .btn{margin-top:30px}
+    .ac-figure{display:none}
+    .ac-hud{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+    .ac-hud-nav{display:flex;gap:18px;flex-wrap:wrap}
+    .ac-hud-item{background:none;border:0;padding:0;font-family:var(--sans);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(236,229,214,.68);transition:color .3s;cursor:pointer}
+    .ac-hud-item:hover{color:var(--mist)}
+    .ac-hud-item.active{color:var(--gold-soft)}
+    .ac-hud-line{flex:1;height:1px;background:rgba(255,255,255,.16);position:relative;min-width:120px}
+    .ac-hud-line i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--teal),var(--gold))}
+    .ac-hud-count{font-family:var(--serif);font-size:1.2rem;color:var(--gold-soft);line-height:1}
+    .ac-hud-count small{font-family:var(--sans);font-size:.58rem;color:rgba(255,255,255,.4);letter-spacing:.14em;margin-left:6px}
+    #story,#founder-note{scroll-margin-top:96px}
+    @media (max-width:900px){
+      .ac{height:auto}
+      .ac-stage{position:relative;height:auto;overflow:visible}
+      .ac-scene,.ac-shade{display:none}
+      .ac-content{height:auto;padding:104px 0 56px}
+      .ac-slides{display:block}
+      .ac-slide{position:relative;top:auto;left:auto;transform:none;opacity:1;visibility:visible;margin:0 0 64px}
+      .ac-slide:last-child{margin-bottom:0}
+      .ac-figure{display:block;height:42vh;min-height:280px;border-radius:20px;overflow:hidden;margin-bottom:24px;border:1px solid var(--line)}
+      .ac-figure :global(img){width:100%;height:100%;object-fit:cover}
+      .ac-hud{display:none}
+      #story,#founder-note{scroll-margin-top:80px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .ac{height:auto}
+      .ac-stage{position:relative;height:auto;overflow:visible}
+      .ac-scene,.ac-shade{display:none}
+      .ac-content{height:auto;padding:104px 0 64px}
+      .ac-slides{display:block}
+      .ac-slide{position:relative;top:auto;left:auto;transform:none;opacity:1;visibility:visible;margin:0 0 64px;transition:none}
+      .ac-slide:last-child{margin-bottom:0}
+      .ac-figure{display:block;height:46vh;min-height:300px;border-radius:20px;overflow:hidden;margin-bottom:24px;border:1px solid var(--line)}
+      .ac-figure :global(img){width:100%;height:100%;object-fit:cover}
+      .ac-hud{display:none}
+    }
     .about-story{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
     .about-story h2{font-size:clamp(2.7rem,4.8vw,4.8rem);margin:16px 0 22px}
     .about-story h2 em{color:var(--gold-soft)}
@@ -46,16 +103,54 @@ import Picture from '../components/Picture.astro';
     }
   </style>
 
-  <section class="page-hero">
-    <Picture class="page-hero-bg" src="/images/interior-1.webp" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" />
-    <div class="wrap">
-      <p class="eyebrow reveal">About Cascadia Living</p>
-      <h1 class="reveal">Rooted here. <em>Looking forward.</em></h1>
-      <p class="lead reveal reveal-d1">A new kind of residential real estate brand for the Pacific Northwest — built around place, stewardship and a quieter experience.</p>
+  <section class="ac" id="about-chapters" aria-label="About Cascadia Living — our roots, the place, and our intent">
+    <div class="ac-stage">
+      <div class="ac-scene active" data-ac-scene="0" aria-hidden="true"><Picture src="/images/golden-meadow-pasture-dusk-cascadia-living-skagit-valley.webp" alt="" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+      <div class="ac-scene" data-ac-scene="1" aria-hidden="true"><Picture src="/images/tidal-shoreline-water-cascadia-living-snohomish-skagit.webp" alt="" sizes="100vw" loading="lazy" decoding="async" /></div>
+      <div class="ac-scene" data-ac-scene="2" aria-hidden="true"><Picture src="/images/bryce-johnson-legacy-acreage-barn-cascadia-living-snohomish-skagit-county.webp" alt="" sizes="100vw" loading="lazy" decoding="async" /></div>
+      <div class="ac-shade" aria-hidden="true"></div>
+      <div class="wrap ac-content">
+        <div class="ac-top">
+          <span class="brandmark">About Cascadia Living</span>
+          <span class="scroll-note">Scroll — three chapters</span>
+        </div>
+        <div class="ac-slides">
+          <article class="ac-slide active" data-ac-slide="0">
+            <figure class="ac-figure"><Picture src="/images/golden-meadow-pasture-dusk-cascadia-living-skagit-valley.webp" alt="Golden pasture at dusk in the Skagit Valley, Washington" sizes="92vw" loading="lazy" decoding="async" /></figure>
+            <div class="chapter">Chapter 01 — Our roots</div>
+            <h1>Rooted here. <em>Looking forward.</em></h1>
+            <p>A new kind of residential real estate brand for the Pacific Northwest — built around place, stewardship and a quieter experience.</p>
+            <button class="btn btn-gold" type="button" data-about-go="story">Our story</button>
+          </article>
+          <article class="ac-slide" data-ac-slide="1">
+            <figure class="ac-figure"><Picture src="/images/tidal-shoreline-water-cascadia-living-snohomish-skagit.webp" alt="Tidal shoreline water in Snohomish County, Washington" sizes="92vw" loading="lazy" decoding="async" /></figure>
+            <div class="chapter">Chapter 02 — The place</div>
+            <h2>A more considered way to find your place in the <em>Northwest.</em></h2>
+            <p>Shorelines, forest edges, working pastures and valley views that have shaped families for generations — represented with deep local knowledge and quiet care.</p>
+            <button class="btn btn-gold" type="button" data-about-go="founder-note">Meet the founder</button>
+          </article>
+          <article class="ac-slide" data-ac-slide="2">
+            <figure class="ac-figure"><Picture src="/images/bryce-johnson-legacy-acreage-barn-cascadia-living-snohomish-skagit-county.webp" alt="Bryce Johnson in front of a legacy barn in Snohomish and Skagit Counties, Washington" sizes="92vw" loading="lazy" decoding="async" /></figure>
+            <div class="chapter">Chapter 03 — The intent</div>
+            <h2>Built slowly, <em>with intention.</em></h2>
+            <p>Cascadia Living is in its pre-launch chapter — completing Washington licensure and building the brand and experience the right way.</p>
+            <a class="btn btn-gold" href="/contact/">Begin a conversation</a>
+          </article>
+        </div>
+        <div class="ac-hud">
+          <div class="ac-hud-nav" role="group" aria-label="About chapters">
+            <button class="ac-hud-item active" type="button" data-ac-go="0">01 Roots</button>
+            <button class="ac-hud-item" type="button" data-ac-go="1">02 Place</button>
+            <button class="ac-hud-item" type="button" data-ac-go="2">03 Intent</button>
+          </div>
+          <div class="ac-hud-line" aria-hidden="true"><i data-ac-progress></i></div>
+          <div class="ac-hud-count"><span data-ac-count>01</span><small>/ 03</small></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="story">
     <div class="wrap about-story">
       <div class="reveal">
         <p class="eyebrow">Our story</p>
@@ -87,7 +182,7 @@ import Picture from '../components/Picture.astro';
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="founder-note">
     <div class="wrap">
       <div class="founder reveal">
         <div class="founder-mark">
@@ -113,4 +208,58 @@ import Picture from '../components/Picture.astro';
       <a class="btn btn-gold" href="/contact/">Get in touch</a>
     </div>
   </section>
+  <script is:inline data-astro-rerun>
+    (() => {
+    const boot = () => {
+      if (window.__clAboutAbort) window.__clAboutAbort.abort();
+      const acAc = window.__clAboutAbort = new AbortController();
+      const acSignal = acAc.signal;
+      const acReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const ac = document.getElementById('about-chapters');
+      if (ac) {
+        const scenes = Array.from(ac.querySelectorAll('.ac-scene'));
+        const slides = Array.from(ac.querySelectorAll('.ac-slide'));
+        const hud = Array.from(ac.querySelectorAll('.ac-hud-item'));
+        const bar = ac.querySelector('[data-ac-progress]');
+        const count = ac.querySelector('[data-ac-count]');
+        let lastIdx = -1;
+        const desktop = () => !acReduce && !window.matchMedia('(max-width: 900px)').matches;
+        const updateAc = () => {
+          const total = ac.offsetHeight - window.innerHeight;
+          if (total <= 0) return;
+          const raw = Math.min(1, Math.max(0, (window.scrollY - ac.offsetTop) / total));
+          const idx = Math.min(2, Math.floor(raw * 3));
+          if (idx !== lastIdx) {
+            lastIdx = idx;
+            scenes.forEach((el, i) => el.classList.toggle('active', i === idx));
+            slides.forEach((el, i) => el.classList.toggle('active', i === idx));
+            hud.forEach((el, i) => el.classList.toggle('active', i === idx));
+            if (count) count.textContent = String(idx + 1).padStart(2, '0');
+          }
+          const local = Math.min(1, Math.max(0, raw * 3 - idx));
+          scenes.forEach((el, i) => { if (i === idx) el.style.transform = 'scale(' + (1.085 - local * 0.05).toFixed(3) + ')'; });
+          if (bar) bar.style.width = (raw * 100).toFixed(1) + '%';
+        };
+        if (desktop()) {
+          let ticking = false;
+          window.addEventListener('scroll', () => {
+            if (!ticking) { window.requestAnimationFrame(() => { updateAc(); ticking = false; }); ticking = true; }
+          }, { passive: true, signal: acSignal });
+          window.addEventListener('resize', updateAc, { signal: acSignal });
+          updateAc();
+        }
+        hud.forEach((btn, i) => btn.addEventListener('click', () => {
+          const total = ac.offsetHeight - window.innerHeight;
+          if (total <= 0) return;
+          window.scrollTo({ top: ac.offsetTop + total * ((i + 0.35) / 3), behavior: acReduce ? 'auto' : 'smooth' });
+        }, { signal: acSignal }));
+        ac.querySelectorAll('[data-about-go]').forEach(btn => btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.aboutGo);
+          if (target) target.scrollIntoView({ behavior: acReduce ? 'auto' : 'smooth', block: 'start' });
+        }, { signal: acSignal }));
+      }
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true }); else boot();
+    })();
+  </script>
 </Base>

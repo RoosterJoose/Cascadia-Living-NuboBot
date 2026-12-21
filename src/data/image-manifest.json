@@ -1,164 +1,49 @@
 {
-  "/images/area-anacortes.webp": {
-    "w": 1400,
-    "h": 933,
-    "webp": "/images/r/area-anacortes-480.webp 480w, /images/r/area-anacortes-800.webp 800w, /images/r/area-anacortes-1200.webp 1200w, /images/r/area-anacortes-1400.webp 1400w",
-    "avif": "/images/r/area-anacortes-480.avif 480w, /images/r/area-anacortes-800.avif 800w, /images/r/area-anacortes-1200.avif 1200w, /images/r/area-anacortes-1400.avif 1400w"
-  },
-  "/images/area-bow-edison.webp": {
-    "w": 1400,
-    "h": 933,
-    "webp": "/images/r/area-bow-edison-480.webp 480w, /images/r/area-bow-edison-800.webp 800w, /images/r/area-bow-edison-1200.webp 1200w, /images/r/area-bow-edison-1400.webp 1400w",
-    "avif": "/images/r/area-bow-edison-480.avif 480w, /images/r/area-bow-edison-800.avif 800w, /images/r/area-bow-edison-1200.avif 1200w, /images/r/area-bow-edison-1400.avif 1400w"
-  },
-  "/images/area-camano-island.webp": {
-    "w": 1400,
-    "h": 933,
-    "webp": "/images/r/area-camano-island-480.webp 480w, /images/r/area-camano-island-800.webp 800w, /images/r/area-camano-island-1200.webp 1200w, /images/r/area-camano-island-1400.webp 1400w",
-    "avif": "/images/r/area-camano-island-480.avif 480w, /images/r/area-camano-island-800.avif 800w, /images/r/area-camano-island-1200.avif 1200w, /images/r/area-camano-island-1400.avif 1400w"
-  },
-  "/images/area-conway.webp": {
-    "w": 1400,
-    "h": 933,
-    "webp": "/images/r/area-conway-480.webp 480w, /images/r/area-conway-800.webp 800w, /images/r/area-conway-1200.webp 1200w, /images/r/area-conway-1400.webp 1400w",
-    "avif": "/images/r/area-conway-480.avif 480w, /images/r/area-conway-800.avif 800w, /images/r/area-conway-1200.avif 1200w, /images/r/area-conway-1400.avif 1400w"
-  },
-  "/images/area-la-conner.webp": {
-    "w": 1400,
-    "h": 933,
-    "webp": "/images/r/area-la-conner-480.webp 480w, /images/r/area-la-conner-800.webp 800w, /images/r/area-la-conner-1200.webp 1200w, /images/r/area-la-conner-1400.webp 1400w",
-    "avif": "/images/r/area-la-conner-480.avif 480w, /images/r/area-la-conner-800.avif 800w, /images/r/area-la-conner-1200.avif 1200w, /images/r/area-la-conner-1400.avif 1400w"
-  },
-  "/images/area-lake-goodwin.webp": {
-    "w": 1400,
-    "h": 933,
-    "webp": "/images/r/area-lake-goodwin-480.webp 480w, /images/r/area-lake-goodwin-800.webp 800w, /images/r/area-lake-goodwin-1200.webp 1200w, /images/r/area-lake-goodwin-1400.webp 1400w",
-    "avif": "/images/r/area-lake-goodwin-480.avif 480w, /images/r/area-lake-goodwin-800.avif 800w, /images/r/area-lake-goodwin-1200.avif 1200w, /images/r/area-lake-goodwin-1400.avif 1400w"
-  },
-  "/images/area-mount-vernon.webp": {
-    "w": 1400,
-    "h": 933,
-    "webp": "/images/r/area-mount-vernon-480.webp 480w, /images/r/area-mount-vernon-800.webp 800w, /images/r/area-mount-vernon-1200.webp 1200w, /images/r/area-mount-vernon-1400.webp 1400w",
-    "avif": "/images/r/area-mount-vernon-480.avif 480w, /images/r/area-mount-vernon-800.avif 800w, /images/r/area-mount-vernon-1200.avif 1200w, /images/r/area-mount-vernon-1400.avif 1400w"
-  },
+  "ok": true,
+  "status": 200,
+  "content_type": "application/vnd.github.raw",
+  "bytes": 13874,
+  "saved_to": "/workspace/api-results/mxxn72dl.bin",
   "/images/area-stanwood.webp": {
-    "w": 1400,
-    "h": 933,
-    "webp": "/images/r/area-stanwood-480.webp 480w, /images/r/area-stanwood-800.webp 800w, /images/r/area-stanwood-1200.webp 1200w, /images/r/area-stanwood-1400.webp 1400w",
-    "avif": "/images/r/area-stanwood-480.avif 480w, /images/r/area-stanwood-800.avif 800w, /images/r/area-stanwood-1200.avif 1200w, /images/r/area-stanwood-1400.avif 1400w"
-  },
-  "/images/bryce-johnson-client-planning-session-cascadia-living-snohomish-county.webp": {
-    "w": 1600,
-    "h": 900,
-    "webp": "/images/r/bryce-johnson-client-planning-session-cascadia-living-snohomish-county-480.webp 480w, /images/r/bryce-johnson-client-planning-session-cascadia-living-snohomish-county-800.webp 800w, /images/r/bryce-johnson-client-planning-session-cascadia-living-snohomish-county-1200.webp 1200w, /images/r/bryce-johnson-client-planning-session-cascadia-living-snohomish-county-1600.webp 1600w",
-    "avif": "/images/r/bryce-johnson-client-planning-session-cascadia-living-snohomish-county-480.avif 480w, /images/r/bryce-johnson-client-planning-session-cascadia-living-snohomish-county-800.avif 800w, /images/r/bryce-johnson-client-planning-session-cascadia-living-snohomish-county-1200.avif 1200w, /images/r/bryce-johnson-client-planning-session-cascadia-living-snohomish-county-1600.avif 1600w"
-  },
-  "/images/bryce-johnson-founder-cascadia-living-portrait-snohomish-skagit-county.webp": {
-    "w": 1100,
-    "h": 1467,
-    "webp": "/images/r/bryce-johnson-founder-cascadia-living-portrait-snohomish-skagit-county-480.webp 480w, /images/r/bryce-johnson-founder-cascadia-living-portrait-snohomish-skagit-county-800.webp 800w, /images/r/bryce-johnson-founder-cascadia-living-portrait-snohomish-skagit-county-1100.webp 1100w",
-    "avif": "/images/r/bryce-johnson-founder-cascadia-living-portrait-snohomish-skagit-county-480.avif 480w, /images/r/bryce-johnson-founder-cascadia-living-portrait-snohomish-skagit-county-800.avif 800w, /images/r/bryce-johnson-founder-cascadia-living-portrait-snohomish-skagit-county-1100.avif 1100w"
-  },
-  "/images/bryce-johnson-legacy-acreage-barn-cascadia-living-snohomish-skagit-county.webp": {
-    "w": 1800,
-    "h": 900,
-    "webp": "/images/r/bryce-johnson-legacy-acreage-barn-cascadia-living-snohomish-skagit-county-480.webp 480w, /images/r/bryce-johnson-legacy-acreage-barn-cascadia-living-snohomish-skagit-county-800.webp 800w, /images/r/bryce-johnson-legacy-acreage-barn-cascadia-living-snohomish-skagit-county-1200.webp 1200w, /images/r/bryce-johnson-legacy-acreage-barn-cascadia-living-snohomish-skagit-county-1600.webp 1600w, /images/r/bryce-johnson-legacy-acreage-barn-cascadia-living-snohomish-skagit-county-1800.webp 1800w",
-    "avif": "/images/r/bryce-johnson-legacy-acreage-barn-cascadia-living-snohomish-skagit-county-480.avif 480w, /images/r/bryce-johnson-legacy-acreage-barn-cascadia-living-snohomish-skagit-county-800.avif 800w, /images/r/bryce-johnson-legacy-acreage-barn-cascadia-living-snohomish-skagit-county-1200.avif 1200w, /images/r/bryce-johnson-legacy-acreage-barn-cascadia-living-snohomish-skagit-county-1600.avif 1600w, /images/r/bryce-johnson-legacy-acreage-barn-cascadia-living-snohomish-skagit-county-1800.avif 1800w"
-  },
-  "/images/bryce-johnson-outdoor-cascadia-living-snohomish-skagit-county-washington.webp": {
-    "w": 1800,
-    "h": 900,
-    "webp": "/images/r/bryce-johnson-outdoor-cascadia-living-snohomish-skagit-county-washington-480.webp 480w, /images/r/bryce-johnson-outdoor-cascadia-living-snohomish-skagit-county-washington-800.webp 800w, /images/r/bryce-johnson-outdoor-cascadia-living-snohomish-skagit-county-washington-1200.webp 1200w, /images/r/bryce-johnson-outdoor-cascadia-living-snohomish-skagit-county-washington-1600.webp 1600w, /images/r/bryce-johnson-outdoor-cascadia-living-snohomish-skagit-county-washington-1800.webp 1800w",
-    "avif": "/images/r/bryce-johnson-outdoor-cascadia-living-snohomish-skagit-county-washington-480.avif 480w, /images/r/bryce-johnson-outdoor-cascadia-living-snohomish-skagit-county-washington-800.avif 800w, /images/r/bryce-johnson-outdoor-cascadia-living-snohomish-skagit-county-washington-1200.avif 1200w, /images/r/bryce-johnson-outdoor-cascadia-living-snohomish-skagit-county-washington-1600.avif 1600w, /images/r/bryce-johnson-outdoor-cascadia-living-snohomish-skagit-county-washington-1800.avif 1800w"
-  },
-  "/images/hero-forest.webp": {
     "w": 1920,
     "h": 1080,
-    "webp": "/images/r/hero-forest-480.webp 480w, /images/r/hero-forest-800.webp 800w, /images/r/hero-forest-1200.webp 1200w, /images/r/hero-forest-1600.webp 1600w, /images/r/hero-forest-1920.webp 1920w",
-    "avif": "/images/r/hero-forest-480.avif 480w, /images/r/hero-forest-800.avif 800w, /images/r/hero-forest-1200.avif 1200w, /images/r/hero-forest-1600.avif 1600w, /images/r/hero-forest-1920.avif 1920w"
+    "webp": "/images/r/area-stanwood-480.webp 480w, /images/r/area-stanwood-800.webp 800w, /images/r/area-stanwood-1200.webp 1200w, /images/r/area-stanwood-1600.webp 1600w, /images/r/area-stanwood-1920.webp 1920w",
+    "avif": "/images/r/area-stanwood-480.avif 480w, /images/r/area-stanwood-800.avif 800w, /images/r/area-stanwood-1200.avif 1200w, /images/r/area-stanwood-1600.avif 1600w, /images/r/area-stanwood-1920.avif 1920w"
   },
-  "/images/hero-house.webp": {
+  "/images/cloudy-puget-sound-shoreline-cascadia-living-washington.webp": {
     "w": 1920,
     "h": 1080,
-    "webp": "/images/r/hero-house-480.webp 480w, /images/r/hero-house-800.webp 800w, /images/r/hero-house-1200.webp 1200w, /images/r/hero-house-1600.webp 1600w, /images/r/hero-house-1920.webp 1920w",
-    "avif": "/images/r/hero-house-480.avif 480w, /images/r/hero-house-800.avif 800w, /images/r/hero-house-1200.avif 1200w, /images/r/hero-house-1600.avif 1600w, /images/r/hero-house-1920.avif 1920w"
+    "webp": "/images/r/cloudy-puget-sound-shoreline-cascadia-living-washington-480.webp 480w, /images/r/cloudy-puget-sound-shoreline-cascadia-living-washington-800.webp 800w, /images/r/cloudy-puget-sound-shoreline-cascadia-living-washington-1200.webp 1200w, /images/r/cloudy-puget-sound-shoreline-cascadia-living-washington-1600.webp 1600w, /images/r/cloudy-puget-sound-shoreline-cascadia-living-washington-1920.webp 1920w",
+    "avif": "/images/r/cloudy-puget-sound-shoreline-cascadia-living-washington-480.avif 480w, /images/r/cloudy-puget-sound-shoreline-cascadia-living-washington-800.avif 800w, /images/r/cloudy-puget-sound-shoreline-cascadia-living-washington-1200.avif 1200w, /images/r/cloudy-puget-sound-shoreline-cascadia-living-washington-1600.avif 1600w, /images/r/cloudy-puget-sound-shoreline-cascadia-living-washington-1920.avif 1920w"
   },
-  "/images/hero-water.webp": {
+  "/images/dark-evergreen-forest-cascadia-living-pacific-northwest.webp": {
     "w": 1920,
     "h": 1080,
-    "webp": "/images/r/hero-water-480.webp 480w, /images/r/hero-water-800.webp 800w, /images/r/hero-water-1200.webp 1200w, /images/r/hero-water-1600.webp 1600w, /images/r/hero-water-1920.webp 1920w",
-    "avif": "/images/r/hero-water-480.avif 480w, /images/r/hero-water-800.avif 800w, /images/r/hero-water-1200.avif 1200w, /images/r/hero-water-1600.avif 1600w, /images/r/hero-water-1920.avif 1920w"
+    "webp": "/images/r/dark-evergreen-forest-cascadia-living-pacific-northwest-480.webp 480w, /images/r/dark-evergreen-forest-cascadia-living-pacific-northwest-800.webp 800w, /images/r/dark-evergreen-forest-cascadia-living-pacific-northwest-1200.webp 1200w, /images/r/dark-evergreen-forest-cascadia-living-pacific-northwest-1600.webp 1600w, /images/r/dark-evergreen-forest-cascadia-living-pacific-northwest-1920.webp 1920w",
+    "avif": "/images/r/dark-evergreen-forest-cascadia-living-pacific-northwest-480.avif 480w, /images/r/dark-evergreen-forest-cascadia-living-pacific-northwest-800.avif 800w, /images/r/dark-evergreen-forest-cascadia-living-pacific-northwest-1200.avif 1200w, /images/r/dark-evergreen-forest-cascadia-living-pacific-northwest-1600.avif 1600w, /images/r/dark-evergreen-forest-cascadia-living-pacific-northwest-1920.avif 1920w"
   },
-  "/images/interior-1.webp": {
-    "w": 1400,
-    "h": 933,
-    "webp": "/images/r/interior-1-480.webp 480w, /images/r/interior-1-800.webp 800w, /images/r/interior-1-1200.webp 1200w, /images/r/interior-1-1400.webp 1400w",
-    "avif": "/images/r/interior-1-480.avif 480w, /images/r/interior-1-800.avif 800w, /images/r/interior-1-1200.avif 1200w, /images/r/interior-1-1400.avif 1400w"
-  },
-  "/images/interior-2.webp": {
-    "w": 1400,
-    "h": 933,
-    "webp": "/images/r/interior-2-480.webp 480w, /images/r/interior-2-800.webp 800w, /images/r/interior-2-1200.webp 1200w, /images/r/interior-2-1400.webp 1400w",
-    "avif": "/images/r/interior-2-480.avif 480w, /images/r/interior-2-800.avif 800w, /images/r/interior-2-1200.avif 1200w, /images/r/interior-2-1400.avif 1400w"
-  },
-  "/images/journal-legacy-acreage.webp": {
-    "w": 1600,
-    "h": 900,
-    "webp": "/images/r/journal-legacy-acreage-480.webp 480w, /images/r/journal-legacy-acreage-800.webp 800w, /images/r/journal-legacy-acreage-1200.webp 1200w, /images/r/journal-legacy-acreage-1600.webp 1600w",
-    "avif": "/images/r/journal-legacy-acreage-480.avif 480w, /images/r/journal-legacy-acreage-800.avif 800w, /images/r/journal-legacy-acreage-1200.avif 1200w, /images/r/journal-legacy-acreage-1600.avif 1600w"
-  },
-  "/images/journal-skagit-valley.webp": {
-    "w": 1600,
-    "h": 900,
-    "webp": "/images/r/journal-skagit-valley-480.webp 480w, /images/r/journal-skagit-valley-800.webp 800w, /images/r/journal-skagit-valley-1200.webp 1200w, /images/r/journal-skagit-valley-1600.webp 1600w",
-    "avif": "/images/r/journal-skagit-valley-480.avif 480w, /images/r/journal-skagit-valley-800.avif 800w, /images/r/journal-skagit-valley-1200.avif 1200w, /images/r/journal-skagit-valley-1600.avif 1600w"
-  },
-  "/images/journal-waterfront.webp": {
-    "w": 1600,
-    "h": 900,
-    "webp": "/images/r/journal-waterfront-480.webp 480w, /images/r/journal-waterfront-800.webp 800w, /images/r/journal-waterfront-1200.webp 1200w, /images/r/journal-waterfront-1600.webp 1600w",
-    "avif": "/images/r/journal-waterfront-480.avif 480w, /images/r/journal-waterfront-800.avif 800w, /images/r/journal-waterfront-1200.avif 1200w, /images/r/journal-waterfront-1600.avif 1600w"
-  },
-  "/images/listing-1.webp": {
-    "w": 1400,
-    "h": 933,
-    "webp": "/images/r/listing-1-480.webp 480w, /images/r/listing-1-800.webp 800w, /images/r/listing-1-1200.webp 1200w, /images/r/listing-1-1400.webp 1400w",
-    "avif": "/images/r/listing-1-480.avif 480w, /images/r/listing-1-800.avif 800w, /images/r/listing-1-1200.avif 1200w, /images/r/listing-1-1400.avif 1400w"
-  },
-  "/images/listing-2.webp": {
-    "w": 1400,
-    "h": 933,
-    "webp": "/images/r/listing-2-480.webp 480w, /images/r/listing-2-800.webp 800w, /images/r/listing-2-1200.webp 1200w, /images/r/listing-2-1400.webp 1400w",
-    "avif": "/images/r/listing-2-480.avif 480w, /images/r/listing-2-800.avif 800w, /images/r/listing-2-1200.avif 1200w, /images/r/listing-2-1400.avif 1400w"
-  },
-  "/images/listing-3.webp": {
-    "w": 1400,
-    "h": 933,
-    "webp": "/images/r/listing-3-480.webp 480w, /images/r/listing-3-800.webp 800w, /images/r/listing-3-1200.webp 1200w, /images/r/listing-3-1400.webp 1400w",
-    "avif": "/images/r/listing-3-480.avif 480w, /images/r/listing-3-800.avif 800w, /images/r/listing-3-1200.avif 1200w, /images/r/listing-3-1400.avif 1400w"
-  },
-  "/images/listing-4.webp": {
-    "w": 1400,
-    "h": 933,
-    "webp": "/images/r/listing-4-480.webp 480w, /images/r/listing-4-800.webp 800w, /images/r/listing-4-1200.webp 1200w, /images/r/listing-4-1400.webp 1400w",
-    "avif": "/images/r/listing-4-480.avif 480w, /images/r/listing-4-800.avif 800w, /images/r/listing-4-1200.avif 1200w, /images/r/listing-4-1400.avif 1400w"
-  },
-  "/images/listing-5.webp": {
-    "w": 1400,
-    "h": 933,
-    "webp": "/images/r/listing-5-480.webp 480w, /images/r/listing-5-800.webp 800w, /images/r/listing-5-1200.webp 1200w, /images/r/listing-5-1400.webp 1400w",
-    "avif": "/images/r/listing-5-480.avif 480w, /images/r/listing-5-800.avif 800w, /images/r/listing-5-1200.avif 1200w, /images/r/listing-5-1400.avif 1400w"
-  },
-  "/images/listing-6.webp": {
-    "w": 1400,
-    "h": 933,
-    "webp": "/images/r/listing-6-480.webp 480w, /images/r/listing-6-800.webp 800w, /images/r/listing-6-1200.webp 1200w, /images/r/listing-6-1400.webp 1400w",
-    "avif": "/images/r/listing-6-480.avif 480w, /images/r/listing-6-800.avif 800w, /images/r/listing-6-1200.avif 1200w, /images/r/listing-6-1400.avif 1400w"
-  },
-  "/images/private-collection.webp": {
+  "/images/golden-meadow-pasture-dusk-cascadia-living-skagit-valley.webp": {
     "w": 1920,
     "h": 1080,
-    "webp": "/images/r/private-collection-480.webp 480w, /images/r/private-collection-800.webp 800w, /images/r/private-collection-1200.webp 1200w, /images/r/private-collection-1600.webp 1600w, /images/r/private-collection-1920.webp 1920w",
-    "avif": "/images/r/private-collection-480.avif 480w, /images/r/private-collection-800.avif 800w, /images/r/private-collection-1200.avif 1200w, /images/r/private-collection-1600.avif 1600w, /images/r/private-collection-1920.avif 1920w"
+    "webp": "/images/r/golden-meadow-pasture-dusk-cascadia-living-skagit-valley-480.webp 480w, /images/r/golden-meadow-pasture-dusk-cascadia-living-skagit-valley-800.webp 800w, /images/r/golden-meadow-pasture-dusk-cascadia-living-skagit-valley-1200.webp 1200w, /images/r/golden-meadow-pasture-dusk-cascadia-living-skagit-valley-1600.webp 1600w, /images/r/golden-meadow-pasture-dusk-cascadia-living-skagit-valley-1920.webp 1920w",
+    "avif": "/images/r/golden-meadow-pasture-dusk-cascadia-living-skagit-valley-480.avif 480w, /images/r/golden-meadow-pasture-dusk-cascadia-living-skagit-valley-800.avif 800w, /images/r/golden-meadow-pasture-dusk-cascadia-living-skagit-valley-1200.avif 1200w, /images/r/golden-meadow-pasture-dusk-cascadia-living-skagit-valley-1600.avif 1600w, /images/r/golden-meadow-pasture-dusk-cascadia-living-skagit-valley-1920.avif 1920w"
+  },
+  "/images/misty-shoreline-morning-cascadia-living-pacific-northwest.webp": {
+    "w": 1920,
+    "h": 1080,
+    "webp": "/images/r/misty-shoreline-morning-cascadia-living-pacific-northwest-480.webp 480w, /images/r/misty-shoreline-morning-cascadia-living-pacific-northwest-800.webp 800w, /images/r/misty-shoreline-morning-cascadia-living-pacific-northwest-1200.webp 1200w, /images/r/misty-shoreline-morning-cascadia-living-pacific-northwest-1600.webp 1600w, /images/r/misty-shoreline-morning-cascadia-living-pacific-northwest-1920.webp 1920w",
+    "avif": "/images/r/misty-shoreline-morning-cascadia-living-pacific-northwest-480.avif 480w, /images/r/misty-shoreline-morning-cascadia-living-pacific-northwest-800.avif 800w, /images/r/misty-shoreline-morning-cascadia-living-pacific-northwest-1200.avif 1200w, /images/r/misty-shoreline-morning-cascadia-living-pacific-northwest-1600.avif 1600w, /images/r/misty-shoreline-morning-cascadia-living-pacific-northwest-1920.avif 1920w"
+  },
+  "/images/quiet-tidal-flat-dusk-cascadia-living-snohomish-skagit.webp": {
+    "w": 1920,
+    "h": 1080,
+    "webp": "/images/r/quiet-tidal-flat-dusk-cascadia-living-snohomish-skagit-480.webp 480w, /images/r/quiet-tidal-flat-dusk-cascadia-living-snohomish-skagit-800.webp 800w, /images/r/quiet-tidal-flat-dusk-cascadia-living-snohomish-skagit-1200.webp 1200w, /images/r/quiet-tidal-flat-dusk-cascadia-living-snohomish-skagit-1600.webp 1600w, /images/r/quiet-tidal-flat-dusk-cascadia-living-snohomish-skagit-1920.webp 1920w",
+    "avif": "/images/r/quiet-tidal-flat-dusk-cascadia-living-snohomish-skagit-480.avif 480w, /images/r/quiet-tidal-flat-dusk-cascadia-living-snohomish-skagit-800.avif 800w, /images/r/quiet-tidal-flat-dusk-cascadia-living-snohomish-skagit-1200.avif 1200w, /images/r/quiet-tidal-flat-dusk-cascadia-living-snohomish-skagit-1600.avif 1600w, /images/r/quiet-tidal-flat-dusk-cascadia-living-snohomish-skagit-1920.avif 1920w"
+  },
+  "/images/tidal-shoreline-water-cascadia-living-snohomish-skagit.webp": {
+    "w": 1920,
+    "h": 1080,
+    "webp": "/images/r/tidal-shoreline-water-cascadia-living-snohomish-skagit-480.webp 480w, /images/r/tidal-shoreline-water-cascadia-living-snohomish-skagit-800.webp 800w, /images/r/tidal-shoreline-water-cascadia-living-snohomish-skagit-1200.webp 1200w, /images/r/tidal-shoreline-water-cascadia-living-snohomish-skagit-1600.webp 1600w, /images/r/tidal-shoreline-water-cascadia-living-snohomish-skagit-1920.webp 1920w",
+    "avif": "/images/r/tidal-shoreline-water-cascadia-living-snohomish-skagit-480.avif 480w, /images/r/tidal-shoreline-water-cascadia-living-snohomish-skagit-800.avif 800w, /images/r/tidal-shoreline-water-cascadia-living-snohomish-skagit-1200.avif 1200w, /images/r/tidal-shoreline-water-cascadia-living-snohomish-skagit-1600.avif 1600w, /images/r/tidal-shoreline-water-cascadia-living-snohomish-skagit-1920.avif 1920w"
   }
 }
