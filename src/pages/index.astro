@@ -28,8 +28,15 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
     .home-hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.06fr .94fr;gap:70px;align-items:center}
     .home-hero .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:24px;color:var(--gold-soft)}
     .home-hero .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold)}
-    .home-hero h1{font-size:clamp(3.8rem,8vw,8.4rem);text-shadow:0 10px 60px rgba(0,0,0,.35)}
-    .home-hero h1 em{color:var(--gold-soft)}
+    .home-hero h1{font-size:clamp(3.5rem,7.2vw,7.9rem);line-height:.85;letter-spacing:-.035em;text-shadow:0 10px 60px rgba(0,0,0,.35);transform-origin:left center;will-change:transform,opacity}
+    .home-hero .hl{display:block;overflow:hidden;padding:.1em 0 .22em;margin:-.1em 0 -.22em}
+    .home-hero .hl>span{display:block;animation:hlUp 1.15s cubic-bezier(.16,.8,.24,1) both}
+    .home-hero .hl:nth-child(2)>span{animation-delay:.1s}
+    .home-hero .hl:nth-child(3)>span{animation-delay:.2s}
+    .home-hero .hl-last>span{margin-left:.42em}
+    @keyframes hlUp{from{transform:translateY(112%)}to{transform:translateY(0)}}
+    @media (prefers-reduced-motion:reduce){.home-hero .hl>span{animation:none}}
+    .home-hero h1 em{font-style:italic;background:linear-gradient(92deg,#c9a45c 0%,var(--gold-soft) 52%,#f0e4c3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
     .home-hero .lede{max-width:490px;margin-top:24px;font-size:1.02rem;color:rgba(236,229,214,.8)}
     .hero-story-link{display:inline-flex;align-items:center;gap:12px;margin-top:26px;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);padding-bottom:5px;border-bottom:1px solid rgba(215,184,122,.4);transition:gap .3s}
     .hero-story-link:hover{gap:19px}
@@ -85,11 +92,11 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
     .cinema-top .scroll-note{display:flex;align-items:center;gap:10px}
     .cinema-top .scroll-note::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
     .cinema-slides{position:relative;flex:1;display:flex;align-items:center;margin:8px 0}
-    .cinema-slide{position:absolute;left:0;top:50%;max-width:820px;opacity:0;visibility:hidden;transform:translateY(calc(-50% + 44px));transition:opacity .75s ease,transform .95s cubic-bezier(.2,.7,.2,1),visibility .75s}
+    .cinema-slide{position:absolute;left:0;top:50%;max-width:940px;opacity:0;visibility:hidden;transform:translateY(calc(-50% + 44px));transition:opacity .75s ease,transform .95s cubic-bezier(.2,.7,.2,1),visibility .75s}
     .cinema-slide.active{opacity:1;visibility:visible;transform:translateY(-50%)}
     .cinema-slide .chapter{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-    .cinema-slide h2{font-size:clamp(3.4rem,7.4vw,7.9rem);line-height:.86;letter-spacing:-.03em;margin:14px 0 22px;text-shadow:0 12px 50px rgba(0,0,0,.4)}
-    .cinema-slide h2 em{color:var(--gold-soft)}
+    .cinema-slide h2{font-size:clamp(3.6rem,7.8vw,8.2rem);line-height:.84;letter-spacing:-.035em;margin:14px 0 22px;text-shadow:0 12px 50px rgba(0,0,0,.4)}
+    .cinema-slide h2 em{font-style:italic;background:linear-gradient(92deg,#c9a45c 0%,var(--gold-soft) 52%,#f0e4c3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
     .cinema-slide p{max-width:520px;font-size:1rem;line-height:1.85;color:rgba(236,229,214,.82)}
     .cinema-slide blockquote{margin:20px 0;padding-left:18px;border-left:1px solid var(--line-gold);font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.35;color:var(--gold-soft);max-width:450px}
     .cinema-slide .link-arrow{margin-top:26px}
@@ -108,7 +115,7 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
     .manifesto::before{content:"CASCADIA";position:absolute;left:-2vw;bottom:-8vw;font-family:var(--serif);font-size:22vw;line-height:1;color:rgba(255,255,255,.025);letter-spacing:.02em;pointer-events:none;white-space:nowrap}
     .manifesto-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:50px}
     .manifesto-top span{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(236,229,214,.68)}
-    .manifesto-text{font-family:var(--serif);font-weight:300;font-size:clamp(2.45rem,5.3vw,5.5rem);line-height:1.05;letter-spacing:-.028em;max-width:1240px;color:var(--mist);position:relative;z-index:1}
+    .manifesto-text{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,5.8vw,6.2rem);line-height:1.02;letter-spacing:-.032em;max-width:1240px;color:var(--mist);position:relative;z-index:1}
     .manifesto-text em{color:var(--gold-soft)}
     .manifesto-text .word{opacity:.14;transition:opacity .35s ease}
     .manifesto-text .word.lit{opacity:1}
@@ -127,7 +134,7 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
     .private::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,17,20,.94) 0%,rgba(4,17,20,.72) 48%,rgba(4,17,20,.35) 100%),linear-gradient(180deg,rgba(4,17,20,.5),transparent 40%,rgba(4,17,20,.75))}
     .private-panel{max-width:620px;background:rgba(5,21,24,.56);backdrop-filter:blur(24px);border:1px solid var(--line);border-radius:26px;padding:44px;box-shadow:var(--shadow);position:relative;overflow:hidden}
     .private-panel::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent)}
-    .private-panel h2{font-size:clamp(2.6rem,4.6vw,4.4rem);margin:14px 0 18px}
+    .private-panel h2{font-size:clamp(2.8rem,5vw,4.9rem);line-height:.9;letter-spacing:-.03em;margin:14px 0 18px}
     .private-panel h2 em{color:var(--gold-soft)}
     .private-panel p{font-size:.94rem;line-height:1.82;margin-bottom:14px;max-width:480px}
     .private-list{display:flex;gap:20px;flex-wrap:wrap;margin:24px 0 30px;padding-top:20px;border-top:1px solid var(--line)}
@@ -163,8 +170,8 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
     .home-closing-bg{position:absolute;inset:-6%;z-index:-2;opacity:.32;filter:saturate(.8);transform:translateY(var(--parallax-y,0)) scale(1.02)}
     .home-closing-bg :global(img){width:100%;height:100%;object-fit:cover;object-position:center}
     .home-closing::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(10,36,40,.4),rgba(5,21,24,.93) 74%)}
-    .home-closing h2{font-size:clamp(3rem,6vw,6.4rem);max-width:1000px;margin:18px auto 0;text-shadow:0 10px 50px rgba(0,0,0,.35)}
-    .home-closing h2 em{color:var(--gold-soft)}
+    .home-closing h2{font-size:clamp(3.2rem,6.8vw,7.2rem);line-height:.88;letter-spacing:-.035em;max-width:1040px;margin:18px auto 0;text-shadow:0 10px 50px rgba(0,0,0,.35)}
+    .home-closing h2 em{font-style:italic;background:linear-gradient(92deg,#c9a45c 0%,var(--gold-soft) 52%,#f0e4c3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
     .home-closing p{max-width:470px;margin:24px auto 30px}
     .home-closing .fine{margin-top:22px;font-size:.64rem;letter-spacing:.1em;color:rgba(255,255,255,.4)}
 
@@ -240,7 +247,7 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
     <div class="wrap home-hero-grid">
       <div class="home-hero-copy reveal">
         <p class="eyebrow">Cascadia Living · Washington</p>
-        <h1>Find the place that feels like <em>yours.</em></h1>
+        <h1 data-kinetic><span class="hl"><span>Find the place</span></span><span class="hl"><span>that feels like</span></span><span class="hl hl-last"><span><em>yours.</em></span></span></h1>
         <p class="lede">High-end waterfront and legacy acreage in Snohomish and Skagit Counties — discovered through a quieter, more personal kind of real estate.</p>
         <a class="hero-story-link" href="#story">Begin the story <span>↓</span></a>
         <div class="hero-stats">
@@ -462,6 +469,23 @@ const teaserAreas = areas.filter(a => ['camano-island', 'la-conner', 'bow-edison
       const ac = window.__clHomeAbort = new AbortController();
       const signal = ac.signal;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* Kinetic hero type: scroll-linked drift */
+      const kinType = document.querySelector('[data-kinetic]');
+      const heroSec = document.getElementById('home-hero');
+      if (kinType && heroSec && !reduceMotion) {
+        let kinTick = false;
+        const kinUpdate = () => {
+          const total = heroSec.offsetHeight || window.innerHeight;
+          const p = Math.min(1, Math.max(0, -heroSec.getBoundingClientRect().top / total));
+          kinType.style.transform = 'translate3d(0,' + (p * 76).toFixed(1) + 'px,0) scale(' + (1 - p * 0.04).toFixed(3) + ')';
+          kinType.style.opacity = String(1 - p * 0.35);
+        };
+        const kinScroll = () => { if (!kinTick) { window.requestAnimationFrame(() => { kinUpdate(); kinTick = false; }); kinTick = true; } };
+        window.addEventListener('scroll', kinScroll, { passive: true, signal });
+        window.addEventListener('resize', kinScroll, { signal });
+        kinUpdate();
+      }
+
 
       /* Guided finder */
       const modes = {
