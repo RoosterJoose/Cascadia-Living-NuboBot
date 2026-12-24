@@ -54,3 +54,12 @@ test('review identifies a failed request without saving credentials or response 
  assert.doesNotMatch(JSON.stringify(result),/sensitive|private body|example.invalid/);
  assert.equal(env.db.prepare('SELECT state FROM receipts').get().state,'review');
 });
+test('Cloudflare manual redirects never forward authorization or continue delivery',async()=>{
+ let calls=0;
+ await assert.rejects(route({payload:'{}'},{CRM_API_KEY:'fixture'},async(url,init)=>{
+   calls++;
+   assert.equal(init.redirect,'manual');
+   return Response.redirect('https://example.invalid/',302);
+ }),/Reconcile/);
+ assert.equal(calls,1);
+});

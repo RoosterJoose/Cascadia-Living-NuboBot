@@ -48,7 +48,7 @@ export async function route(row,env,send=fetch){
  async function api(step,path,body){
    stage=step;
    status=0;
-   const r=await send('https://app.automatenexuscrm.com/functions/v1/api'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+env.CRM_API_KEY,'Content-Type':'application/json',Accept:'application/json'},body:body?JSON.stringify(body):undefined,redirect:'error',signal:AbortSignal.timeout(8000)});
+   const r=await send('https://app.automatenexuscrm.com/functions/v1/api'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+env.CRM_API_KEY,'Content-Type':'application/json',Accept:'application/json'},body:body?JSON.stringify(body):undefined,redirect:'manual',signal:AbortSignal.timeout(8000)});
    status=r.status;
    check(r.ok);
    const result=await r.json();
