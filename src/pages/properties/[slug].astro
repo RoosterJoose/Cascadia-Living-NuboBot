@@ -206,21 +206,22 @@ const galleryImages = Object.fromEntries([...new Set([listing.image, ...listing.
         <div class="form-card reveal">
           <p class="eyebrow" style="margin-bottom:12px">Private showing</p>
           <h3>See {listing.title} in person.</h3>
-          <p class="sub">Share a note and we'll follow up with next steps. This form is a preview placeholder and does not send yet.</p>
-          <form id="showingForm" novalidate>
+          <p class="sub">Preview only. Use test details. This does not book a showing.</p>
+          <form method="post" action="/api/inquiry" id="showingForm" novalidate>
             <div class="field"><label for="shName">Name</label><input id="shName" name="name" type="text" autocomplete="name" required></div>
             <div class="field"><label for="shEmail">Email</label><input id="shEmail" name="email" type="email" autocomplete="email" required></div>
             <div class="field"><label for="shPhone">Phone <span style="text-transform:none;letter-spacing:0;color:rgba(236,229,214,.65)">(optional)</span></label><input id="shPhone" name="phone" type="tel" autocomplete="tel"></div>
             <div class="field"><label for="shMsg">Message</label><textarea id="shMsg" name="message">I'd like to arrange a private showing of {listing.title}.</textarea></div>
-            <button class="btn btn-gold" style="width:100%" type="submit">Request private showing
+            <label class="checkbox-row"><input type="checkbox" id="shConsent" required> I agree to private storage and internal CRM review of this preview request. No marketing or brokerage services.</label>
+            <button class="btn btn-gold" style="width:100%" type="submit">Save preview request
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
             </button>
-            <p class="form-note">By submitting, you agree to be contacted about this property. Preview form — no data leaves your browser.</p>
+
           </form>
           <div class="form-success" id="showingSuccess" role="status">
             <div class="icon">✓</div>
             <h3>Thank you — your request is noted.</h3>
-            <p>This is a pre-launch preview, so no message has been sent yet. In the live site, your request for {listing.title} would now be delivered privately.</p>
+            <p id="showingReceipt"></p>
           </div>
         </div>
         <div class="sidebar-actions">
@@ -281,7 +282,7 @@ const galleryImages = Object.fromEntries([...new Set([listing.image, ...listing.
       const form = document.getElementById('showingForm');
       const success = document.getElementById('showingSuccess');
       if (form) {
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', async (e) => {
           e.preventDefault();
           let valid = true;
           form.querySelectorAll('[required]').forEach(input => {
@@ -293,13 +294,7 @@ const galleryImages = Object.fromEntries([...new Set([listing.image, ...listing.
             if (window.CL) window.CL.toast('Please add your name and a valid email.');
             return;
           }
-          try {
-            const list = JSON.parse(localStorage.getItem('cl_inquiries') || '[]');
-            list.push({ type: 'showing', property: listingTitle, name: form.name.value.trim(), email: form.email.value.trim(), at: new Date().toISOString() });
-            localStorage.setItem('cl_inquiries', JSON.stringify(list));
-          } catch (err) {}
-          form.style.display = 'none';
-          success.classList.add('show');
+          const stored = await window.savePrivateInquiry(form, 'showing', {name: document.getElementById('shName').value.trim(), email: document.getElementById('shEmail').value.trim(), phone: document.getElementById('shPhone').value.trim(), message: document.getElementById('shMsg').value.trim(), listing:location.pathname.split('/').filter(Boolean).pop()}, 'shConsent', 'showingReceipt');
         });
       }
       // Mortgage calculator

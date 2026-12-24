@@ -267,3 +267,29 @@
   });
   initPage();
 })();
+
+// Only keep an opaque retry reference. Never retain form contents in browser storage.
+window.savePrivateInquiry = async function(form,kind,values,consent,output) {
+  const button=form.querySelector('[type=submit]');
+  if(button.disabled)return;
+  let alert=form.querySelector('[role=alert]');
+  if(!alert){alert=document.createElement('p');alert.setAttribute('role','alert');form.append(alert)}
+  if(!document.getElementById(consent).checked){alert.textContent='Please confirm permission to save this preview request.';return}
+  button.disabled=true;
+  alert.textContent='Saving securely…';
+  try {
+    const body={kind,version:'preview-request-1',consent:true,...values};
+    const content=JSON.stringify(body);
+    if(form.retryContent!==content){form.retryId=crypto.randomUUID();form.retryContent=content}
+    const response=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,id:form.retryId}),redirect:'error',signal:AbortSignal.timeout(15000)});
+    if(response.status!==202)throw Error();
+    const receipt=await response.json();
+    if(receipt.id!==form.retryId)throw Error();
+    document.getElementById(output).textContent='Saved privately. Reference '+receipt.id+'. '+(receipt.state==='preview'?'Preview only. No CRM delivery.':'Delivery to the internal review queue is not yet confirmed.');
+    form.style.display='none';
+    form.nextElementSibling.classList.add('show');
+    return true;
+  }catch{
+    alert.textContent='Could not confirm saving. Check your sign-in and details, then retry here.';
+  }finally{button.disabled=false}
+};

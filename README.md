@@ -160,8 +160,7 @@ Other runtime features:
 LocalStorage keys (client-side only):
 - `cl_prefs` — guided finder
 - `cl_shortlist` — saved property slugs
-- `cl_inquiries` — contact/showing form submissions (preview only)
-- `cl_valuation` — latest valuation form summary
+- New form submissions are never written to local storage. Existing historical entries remain on their original device.
 
 ### Home page specifics — `src/pages/index.astro`
 
@@ -223,10 +222,7 @@ Edit `src/data/site.js` unless noted:
 - **Legal/licensure:** `licenseNote`, `disclaimer`, footer; About founder note; pre-launch badges throughout. Replace once licensed and once brokerage name/address/license number are known.
 - **Founder name/bio:** About page uses placeholder narrative ("I'm completing Washington real estate licensure…"); add real name, bio, headshot when ready.
 - **Listings:** six sample listings clearly labeled `Sample preview listing`; no MLS IDs, no real offers. Swap to real MLS/IDX feed or import data once licensed; preserve `setting` filter values and required fields.
-- **Forms:** contact, showing, valuation forms validate and show confirmation, store in `localStorage` only — **no emails/CRM delivery**. Before launch connect a real backend:
-  - Simplest on Cloudflare: add a Worker API route (would require adding a Worker entrypoint or using Cloudflare Pages Functions/another Worker), validate + verify **Turnstile**, send notification via email provider (Resend/Mailgun/Cloudflare Email Routing) or CRM webhook (Follow Up Boss, kvCORE, HubSpot, etc.), and send auto-confirmation to the lead.
-  - Update forms to POST to the endpoint; keep success/error states; do not store leads only client-side in production.
-  - Keep secrets in Cloudflare environment variables/secrets, never in the repo.
+- **Forms:** Access-only intake now uses POST /api/inquiry. Use synthetic details only. Verify Turnstile, rate limits, current notices and public-site authentication design before any public launch. This endpoint deliberately requires the private Access session.
 - **Virtual tour:** "Virtual tour · coming soon" button is a placeholder toast hook on property details.
 - **Map:** stylized SVG illustration, not a live GIS/map API. If a real map is wanted, use Mapbox/Google Maps/Leaflet with an API key; keep the existing areas data as content.
 - **Journal articles:** sample editorial copy/dates (Feb/Jan/Dec 2027); replace/add real articles via `src/data/journal.js`.
@@ -261,7 +257,7 @@ Manual QA already performed (at time of handoff): guided finder persistence, pro
    - Add real founder portrait/bio, real brand copy review, real contact details.
    - Optional signature additions: PNW-specific hero footage/scroll sequences, refined page-hero variations, property detail cinematic scroll metrics, accessible before/after lightboxes.
 2. **Lead pipeline (highest functional priority)**
-   - Real form delivery + CRM + email notifications + Turnstile spam protection + branded confirmation emails. The Worker is currently static-assets-only; to add server endpoints, either add a Worker script entrypoint with `assets` binding + API route, or deploy a separate function endpoint and POST from forms. Test with real inbox.
+   - Real form delivery + CRM + email notifications + Turnstile spam protection + branded confirmation emails. Private D1 intake is implemented. Prove CRM readback with authorized test data before enabling any public delivery.
 3. **MLS/IDX & listing automation (only after licensure/MLS approval)**
    - Replace `src/data/listings.js` sample data with feed sync/build step; honor MLS display rules/attribution; remove "Sample preview listing" tags; add real listing detail data/media; saved searches/alerts.
 4. **Legal/compliance & launch readiness**
@@ -285,3 +281,11 @@ Manual QA already performed (at time of handoff): guided finder persistence, pro
 7. Update this README when you add/change infrastructure, placeholders, or features.
 
 **Ownership/access:** site belongs to the Cascadia Living owner. GitHub repo, Cloudflare account, domain registrar, and Siteglade account are held by the owner. Do not store credentials or personal allowlist info in this public repo.
+
+## Private intake operations
+
+Astro emits static pages. The NuboBot Worker handles /api/inquiry before asset lookup. It validates the Cloudflare Access JWT, origin, exact form version, permission, field limits and sample listing identity. Access must remain enabled on the whole site. Do not bind a public hostname. Preview URLs are disabled. D1 binding INTAKE uses worker/schema.sql. Use synthetic data only. Never print submission bodies or keys.
+
+The default is preview storage only. A receipt shows persistence, not delivery or an appointment. Even with the dedicated CRM_API_KEY encrypted secret set, dispatch requires CRM_DELIVERY_ENABLED set to true as a separate Worker secret. No other site's secrets are used. Verify approved CRM routing, sender and licensing before enabling. Only new entries become pending. Old preview data is never promoted. The scheduled worker handles one pending item per minute. Contact ambiguity, scope drift and uncertain writes stop processing. Review pending, stuck processing and review states by reference. Check the CRM note, receipt, event run and task before any manual recovery. Accepted means the API accepted the event, not that an email arrived. No customer marketing, booking or deal creation is requested.
+
+Use Node 22.13+ for node --test worker/intake.test.mjs. Static Astro preview alone lacks the Worker. Use Wrangler with an authenticated private environment for a real receipt. To disable delivery, unset the delivery switch and reconcile outstanding items. For rollback, restore the previous Worker deployment, keep Access enabled and retain the private ledger for reconciliation.

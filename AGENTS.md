@@ -41,7 +41,7 @@ npm run dev
 - `src/data/areas.js` — 8 communities + map pin `x/y` percentages.
 - `src/data/journal.js` — 3 journal articles (`p`, `h2`, `quote` blocks).
 - `src/layouts/Base.astro` — SEO/JSON-LD/fonts, page curtain, cursor, header/footer, shortlist drawer, toast.
-- `public/scripts/site.js` — `window.CL` (prefs `cl_prefs`, shortlist `cl_shortlist`, toast, sync), nav, reveal, parallax, curtain transitions, cursor. Local form keys: `cl_inquiries`, `cl_valuation`.
+- `public/scripts/site.js` — `window.CL` (prefs `cl_prefs`, shortlist `cl_shortlist`, toast, sync), nav, reveal, parallax, curtain transitions, cursor. Forms use the private Worker and D1. Keep delivery off until separately authorized.
 - `src/pages/index.astro` — hero scenes, Guided Finder, pinned 3-chapter cinema scroll (`#story`), word-lit manifesto, Private Collection. Scoped CSS + inline JS.
 - `src/styles/global.css` — design tokens, shared components, framed `.page-hero`, footer (keep `height:auto` on footer logo).
 - `src/pages/properties/[slug].astro` — gallery, calculator, showing form, layout preview.
@@ -53,7 +53,7 @@ Built and verified: all 17 pages, cinematic scroll home, framed cinematic page h
 Top priorities:
 1. Replace stock imagery with real Pacific Northwest/Cascadia photography (biggest visual gain).
 2. Replace placeholders: email/phone, founder bio, license/brokerage details.
-3. Wire real lead delivery for contact/showing/valuation forms (backend/CRM/email + Turnstile; keep secrets in Cloudflare).
+3. Validate the private intake path and prepare public delivery for contact/showing/valuation forms (backend/CRM/email + Turnstile; keep secrets in Cloudflare).
 4. MLS/IDX only after licensure/MLS approval; replace sample listings.
 5. Add legal pages, custom domain, analytics, then remove Access only at launch.
 

@@ -160,11 +160,11 @@ import Picture from '../components/Picture.astro';
           <div class="value-point"><div class="n">02</div><div><h3>Position with care</h3><p>Waterfronts and acreage are valued differently. We look at the whole asset, not a formula.</p></div></div>
           <div class="value-point"><div class="n">03</div><div><h3>Present quietly</h3><p>Photography, storytelling and a discreet network of qualified buyers — never noise for noise's sake.</p></div></div>
         </div>
-        <div class="sell-note"><i></i><div><strong style="color:var(--mist);font-weight:500">Pre-launch preview.</strong> Cascadia Living is preparing for launch and licensure. This valuation flow is illustrative and does not provide a formal appraisal or brokerage representation.</div></div>
+        <div class="sell-note"><i></i><div><strong style="color:var(--mist);font-weight:500">Pre-launch preview.</strong> Cascadia Living is preparing for launch and licensure. Use test details only. This valuation flow is illustrative and does not provide a formal appraisal or brokerage representation.</div></div>
       </div>
 
       <div class="form-card reveal reveal-d1">
-        <form id="valuationForm" novalidate>
+        <form method="post" action="/api/inquiry" id="valuationForm" novalidate>
           <div class="step-meter" aria-hidden="true"><span class="done"><i></i></span><span><i></i></span><span><i></i></span></div>
           <div class="step-labels"><span class="active" data-label="1">01 Property</span><span data-label="2">02 Story</span><span data-label="3">03 Contact</span></div>
 
@@ -215,18 +215,18 @@ import Picture from '../components/Picture.astro';
               <div class="field"><label for="vEmail">Email</label><input id="vEmail" type="email" autocomplete="email" required></div>
             </div>
             <div class="field"><label for="vPhone">Phone <span style="text-transform:none;letter-spacing:0;color:rgba(236,229,214,.65)">(optional)</span></label><input id="vPhone" type="tel" autocomplete="tel"></div>
-            <label class="checkbox-row"><input type="checkbox" id="vConsent" required> I agree to be contacted about my property and understand this is a pre-launch preview.</label>
+            <label class="checkbox-row"><input type="checkbox" id="vConsent" required> I agree to private storage and internal CRM review of this preview request. No marketing or brokerage services.</label>
             <div class="form-actions">
               <button class="btn btn-ghost" type="button" data-back="2">← Back</button>
-              <button class="btn btn-gold" type="submit">Request my private valuation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+              <button class="btn btn-gold" type="submit">Save preview request <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
             </div>
           </div>
         </form>
         <div class="form-success" id="valuationSuccess" role="status">
           <div class="icon">✓</div>
           <h3>Your story is in good hands.</h3>
-          <p id="valuationSummary">Thank you. This preview has saved your details on this device only.</p>
-          <p>In the live site, your private valuation request would now be delivered to Cascadia Living for a personal follow-up.</p>
+          <p id="valuationSummary"></p>
+
         </div>
       </div>
     </div>
@@ -287,25 +287,11 @@ import Picture from '../components/Picture.astro';
         show(Number(btn.dataset.next));
       }));
       form.querySelectorAll('[data-back]').forEach(btn => btn.addEventListener('click', () => show(Number(btn.dataset.back))));
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!validate(3)) return;
-        const data = {
-          county: document.getElementById('vCounty').value,
-          propertyType: document.getElementById('vType').value,
-          acres: document.getElementById('vAcres').value,
-          shoreline: document.getElementById('vWater').value,
-          timeline: document.getElementById('vTimeline').value,
-          name: document.getElementById('vName').value.trim(),
-          email: document.getElementById('vEmail').value.trim(),
-          at: new Date().toISOString()
-        };
-        try { localStorage.setItem('cl_valuation', JSON.stringify(data)); } catch (err) {}
-        document.getElementById('valuationSummary').textContent = `Thank you, ${data.name.split(' ')[0] || 'there'}. Your ${data.propertyType.toLowerCase()} in ${data.county} is saved for your private valuation follow-up.`;
-        form.style.display = 'none';
-        document.querySelector('.step-meter').style.display = 'none';
-        document.querySelector('.step-labels').style.display = 'none';
-        success.classList.add('show');
+        const stored = await window.savePrivateInquiry(form, 'valuation', {name: document.getElementById('vName').value.trim(), email: document.getElementById('vEmail').value.trim(), phone: document.getElementById('vPhone').value.trim(), message: document.getElementById('vStory').value.trim(), county: document.getElementById('vCounty').value.trim(), propertyType: document.getElementById('vType').value.trim(), shoreline: document.getElementById('vWater').value.trim(), timeline: document.getElementById('vTimeline').value.trim(), acres: document.getElementById('vAcres').value.trim(), use: document.getElementById('vLiving').value.trim()}, 'vConsent', 'valuationSummary');
+        if(stored) document.querySelectorAll('.step-meter,.step-labels').forEach(el=>el.style.display='none');
       });
       /* Pinned sell chapters */
       if (window.__clSellAbort) window.__clSellAbort.abort();
