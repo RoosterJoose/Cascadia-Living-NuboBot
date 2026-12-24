@@ -1,1 +1,2 @@
 CREATE TABLE IF NOT EXISTS receipts (id TEXT PRIMARY KEY, digest TEXT NOT NULL UNIQUE, payload TEXT NOT NULL, created TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'queued', contact TEXT, note TEXT, updated TEXT NOT NULL); CREATE INDEX IF NOT EXISTS pending ON receipts(state,created);
+CREATE TABLE IF NOT EXISTS delivery_checks (id TEXT PRIMARY KEY, stage TEXT NOT NULL, http_status INTEGER NOT NULL, checked TEXT NOT NULL);

@@ -44,43 +44,56 @@ export async function submit(body,env){
 function check(ok){if(!ok)throw Error('Reconcile receipt before retry')}
 export async function route(row,env,send=fetch){
  const d=JSON.parse(row.payload);
- async function api(path,body){
+ let stage='start',status=0;
+ async function api(step,path,body){
+   stage=step;
+   status=0;
    const r=await send('https://app.automatenexuscrm.com/functions/v1/api'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+env.CRM_API_KEY,'Content-Type':'application/json',Accept:'application/json'},body:body?JSON.stringify(body):undefined,redirect:'error',signal:AbortSignal.timeout(8000)});
-   check(r.ok);return r.json();
+   status=r.status;
+   check(r.ok);
+   const result=await r.json();
+   return result?.data && !Array.isArray(result.data) && result.data.id && !result.id && !result.workspace_id ? result.data : result;
  }
- const me=await api('/me');
+ try{
+ const me=await api('identity','/me');
  check(await hash(me.organization.id)==='0196a4744789c499dbc0966b44f917fa61762641bff928f0c32e3057908f99d2');
- const ws=(await api('/workspaces')).data;
+ const ws=(await api('workspace','/workspaces')).data;
  const match=[];
  for(const w of ws)if(await hash(w.id)==='a0bafa6ccf73db5fad803a1e7d4ac3169a78bec303f06127c4405afe264ff213')match.push(w.id);
  check(match.length===1);
  const workspace_id=match[0];
- const roster=await api('/workflows?limit=100');
+ const roster=await api('roster','/workflows');
  check(!roster.pagination?.has_more&&roster.data.length===52&&await hash(roster.data.filter(x=>x.is_active).map(x=>x.id).sort().join(','))==='f7b95801c85ff5840da202431633c18b0c20cef7ab6d20d329b0aab58a64eaf3');
- const listeners=roster.data.filter(x=>x.is_active&&x.trigger==='custom_event');
+ stage='listener_count';
+ const listeners=roster.data.filter(x=>x.is_active&&(x.trigger?.type??x.trigger)==='custom_event');
  check(listeners.length===1);
- const w=await api('/workflows/'+listeners[0].id);
+ const w=await api('listener','/workflows/'+listeners[0].id);
  check(w.workspace_id===workspace_id&&w.is_active&&w.version===4&&w.trigger.config.event_name==='cascadia.inquiry.confirmed.v1'&&w.steps.every(x=>['notify_team','branch','create_task'].includes(x.type)));
- const people=await api('/contacts?email='+encodeURIComponent(d.email)+'&limit=2');
+ const people=await api('lookup','/contacts?email='+encodeURIComponent(d.email)+'&limit=2');
  check(!people.pagination?.has_more&&people.data.length<=1);
  const names=d.name.split(/\s+/);
- const person=people.data[0]||await api('/contacts',{first_name:names.shift(),last_name:names.join(' ')||'—',email:d.email,workspace_id,source_system:'nubobot_private',source_id:row.id});
+ const person=people.data[0]||await api('create_contact','/contacts',{first_name:names.shift(),last_name:names.join(' ')||'—',email:d.email,workspace_id,source_system:'nubobot_private',source_id:row.id});
  check(uuid.test(person.id));
- const contact=await api('/contacts/'+person.id);
+ const contact=await api('verify_contact','/contacts/'+person.id);
  check(contact.workspace_id===workspace_id&&contact.organization_id===me.organization.id&&contact.email.toLowerCase()===d.email);
  const title='Private preview inquiry '+row.id;
  const body_text=JSON.stringify({received:row.created,permission:'Requested inquiry only. No marketing or automated outreach.',...d});
- await api('/notes',{target_type:'contact',target_id:person.id,title,body_text});
- const notes=await api('/notes?target_type=contact&target_id='+person.id+'&search='+encodeURIComponent(title));
+ await api('save_note','/notes',{target_type:'contact',target_id:person.id,title,body_text});
+ const notes=await api('verify_note','/notes?target_type=contact&target_id='+person.id+'&search='+encodeURIComponent(title));
  const found=notes.data.filter(n=>n.title===title);
  check(found.length===1&&uuid.test(found[0].id)&&found[0].body_text===body_text&&!notes.pagination?.has_more);
  const note=found[0].id;
  const data={reference:row.id,owner_ref:w.steps.find(s=>s.id==='review').config.assigned_to,contact:[{type:'contact',id:person.id}],received_at:row.created,purpose:d.kind,channel:'website',evidence_ref:note,consent_version:version,permission:'inquiry_only',status:'open'};
- const record=await api('/objects/inquiry_receipts/records',{workspace_id,data});
+ const record=await api('receipt','/objects/inquiry_receipts/records',{workspace_id,data});
  check(record.data?.reference===row.id&&record.data.evidence_ref===note&&record.workspace_id===workspace_id);
- const event=await api('/events',{name:w.trigger.config.event_name,contact_id:person.id,data:{submission_id:row.id,note_id:note,receipt_version:'cascadia-inquiry-v1'}});
+ const event=await api('event','/events',{name:w.trigger.config.event_name,contact_id:person.id,data:{submission_id:row.id,note_id:note,receipt_version:'cascadia-inquiry-v1'}});
  check(event.contact_id===person.id&&event.workflows_started===1);
  return {contact:person.id,note};
+ }catch{
+   // Only persist fixed stage names and numeric HTTP status. Never save response bodies.
+   if(env.INTAKE)await env.INTAKE.prepare('INSERT OR REPLACE INTO delivery_checks(id,stage,http_status,checked) VALUES(?,?,?,?)').bind(row.id,stage,status,new Date().toISOString()).run();
+   throw Error('Reconcile receipt before retry');
+ }
 }
 export async function drain(env,deliver=route){
  if(!env.CRM_API_KEY||env.CRM_DELIVERY_ENABLED!=='true')return;

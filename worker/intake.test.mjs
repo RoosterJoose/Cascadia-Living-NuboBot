@@ -43,3 +43,14 @@ test('ambiguous delivery never replays',async()=>{
 test('rejects wrong tenant before writes',async()=>{
  await assert.rejects(route({payload:'{}'},{},async(url,opts)=>{assert.equal(opts.method,'GET');return Response.json({organization:{id:'other'}})}));
 });
+test('review identifies a failed request without saving credentials or response text',async()=>{
+ const env={...setup(),CRM_DELIVERY_ENABLED:'true',CRM_API_KEY:'sensitive'};
+ await submit(sample,env);
+ await drain(env,(row,e)=>route(row,e,async()=>new Response('private body',{status:401})));
+ const result=env.db.prepare('SELECT * FROM delivery_checks').get();
+ assert.equal(result.stage,'identity');
+ assert.equal(result.http_status,401);
+ assert.equal(result.id,sample.id);
+ assert.doesNotMatch(JSON.stringify(result),/sensitive|private body|example.invalid/);
+ assert.equal(env.db.prepare('SELECT state FROM receipts').get().state,'review');
+});
