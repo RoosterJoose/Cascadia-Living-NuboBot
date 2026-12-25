@@ -7,10 +7,11 @@
     "prepare-assets": "node scripts/prepare-assets.mjs",
     "predev": "node scripts/prepare-assets.mjs && node scripts/responsive-images.mjs",
     "dev": "astro dev",
-    "prebuild": "node scripts/prepare-assets.mjs && node scripts/responsive-images.mjs",
+    "prebuild": "npm test && node scripts/prepare-assets.mjs && node scripts/responsive-images.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler versions upload",
+    "test": "node --test worker/*.test.mjs"
   },
   "dependencies": {
     "astro": "5.7.3",

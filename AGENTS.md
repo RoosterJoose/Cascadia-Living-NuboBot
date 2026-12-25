@@ -18,20 +18,20 @@ Quick onboarding for any AI agent or developer picking up this repo. Read `READM
 
 - Repo: `https://github.com/RoosterJoose/Cascadia-Living-NuboBot` (branch `main`)
 - Private preview: `https://cascadia-living-nubobot.johnson-bryce.workers.dev/` behind Cloudflare Access (owner email only; see Cloudflare dashboard)
-- Deploy: Cloudflare Workers Builds auto-deploys on push to `main`; build `npm run build`, deploy `npx wrangler deploy`; static assets from `dist/` via `wrangler.jsonc`
+- Deploy: Cloudflare Workers Builds stages a version on push to `main`; build `npm run build`, stage `npx wrangler versions upload`. Production requires the private combined release; static assets from `dist/` via `wrangler.jsonc`
 - Cloudflare Pages is not used; the earlier Pages Git integration failed and the site runs on the Worker.
 
 ## Local workflow
 
 ```bash
-npm install
+npm ci
 npm run build      # restores images from assets-chunks via prebuild, builds 17 pages
 npm run dev
 ```
 
 - Node 22+.
 - `public/images/*.webp` and `public/logo.webp` are generated from `assets-chunks/` by `scripts/prepare-assets.mjs` and are gitignored. Edit `assets-chunks/` (base64 chunks ≤50k chars each) rather than committing generated binaries, unless you deliberately simplify the pipeline.
-- `package-lock.json` is gitignored; `astro` is pinned in `package.json`, `wrangler` is a devDependency.
+- `package-lock.json` is tracked for reproducible builds; `astro` is pinned in `package.json`, `wrangler` is a devDependency.
 - Local scratch test scripts (`test*.mjs`) are not part of the repo; install `puppeteer-core` with `--no-save` if you need browser checks.
 
 ## Where things live
@@ -48,7 +48,7 @@ npm run dev
 
 ## Current state / what's next
 
-Built and verified: all 17 pages, cinematic scroll home, framed cinematic page heroes on all sections, page transitions/cursor/grain, filters/search/shortlist, property detail + calculator, areas map, valuation steps, contact carryover, mobile + reduced motion. Cloudflare auto-deploy and Access 302 verified.
+Built and verified: all 17 pages, cinematic scroll home, framed cinematic page heroes on all sections, page transitions/cursor/grain, filters/search/shortlist, property detail + calculator, areas map, valuation steps, contact carryover, mobile + reduced motion. Cloudflare Access 302 verified. Review staged versions before a separate private release.
 
 Top priorities:
 1. Replace stock imagery with real Pacific Northwest/Cascadia photography (biggest visual gain).

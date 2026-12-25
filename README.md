@@ -17,9 +17,9 @@ Built with **Astro 5** (static output) and vanilla JavaScript/CSS. No React, no 
 | Default branch | `main` |
 | Private preview URL | `https://cascadia-living-nubobot.johnson-bryce.workers.dev/` |
 | Hosting | Cloudflare **Worker with static assets**, name `cascadia-living-nubobot` |
-| Deploy method | Cloudflare **Workers Builds** connected to GitHub `main` — push to `main` auto-builds and deploys |
+| Deploy method | Cloudflare **Workers Builds** connected to GitHub `main` — push to `main` builds and stages a version for review |
 | Build command | `npm run build` |
-| Deploy command | `npx wrangler deploy` |
+| Deploy command | `npx wrangler versions upload` |
 | Output directory | `dist/` |
 | Privacy layer | Cloudflare **Access** app on the Worker hostname; email allowlist contains only the owner — check the Cloudflare Zero Trust dashboard for the current allowlist (not stored in this public repo) |
 | Existing site warning | Do **NOT** touch existing Cloudflare Workers `cascadia-living-private-preview`, `cascadia-living-private-studio`, or the Access app for `cascadia-living-private-preview`. This project is intentionally a separate worker and separate Access app. |
@@ -33,7 +33,7 @@ Built with **Astro 5** (static output) and vanilla JavaScript/CSS. No React, no 
 ### Cloudflare rebuild notes
 
 - `wrangler.jsonc` defines the Worker name, compatibility date, and `assets.directory = "./dist"` with `not_found_handling: "404-page"`.
-- If Workers Builds needs to be reconnected: Cloudflare dashboard → **Workers & Pages** → **+ Create application** → **Import a repository / Connect GitHub** → select this repo → project name **`cascadia-living-nubobot`** → build `npm run build` → deploy `npx wrangler deploy` → **Protect with Cloudflare Access ON** → Preview builds OFF.
+- If Workers Builds needs to be reconnected: Cloudflare dashboard → **Workers & Pages** → **+ Create application** → **Import a repository / Connect GitHub** → select this repo → project name **`cascadia-living-nubobot`** → build `npm run build` → deploy `npx wrangler versions upload` → **Protect with Cloudflare Access ON** → Preview builds OFF.
 - If Access is ever missing after a deploy, recreate an Access app for `cascadia-living-nubobot.johnson-bryce.workers.dev` with a single allow policy for the owner's email. (The UI toggle did not automatically create the policy on first deploy; the app was added explicitly.)
 - No custom domain is connected yet. Custom domain + removing Access happen only at public launch.
 - Cloudflare Pages was attempted earlier but rejected because the Pages GitHub integration was not installed; **the site runs on a Worker, not Pages**.
@@ -47,11 +47,11 @@ Requires **Node 22+**.
 ```bash
 git clone https://github.com/RoosterJoose/Cascadia-Living-NuboBot.git
 cd Cascadia-Living-NuboBot
-npm install
+npm ci
 npm run dev        # local dev server
 npm run build      # production build → dist/ (also restores image assets first)
 npm run preview    # preview built site
-npm run deploy     # wrangler deploy (normally only Cloudflare Builds runs this)
+npm test           # Worker tests run automatically before the build
 ```
 
 `predev` and `prebuild` automatically run `scripts/prepare-assets.mjs` to decode the image chunks in `assets-chunks/` into `public/images/*.webp` and `public/logo.webp` (those generated files are gitignored). No manual step is needed.
@@ -125,7 +125,7 @@ npm run deploy     # wrangler deploy (normally only Cloudflare Builds runs this)
 └─ README.md
 ```
 
-Local-only files not committed: `test.mjs`, `test-cinema.mjs`, `node_modules/`, `dist/`, `.astro/`, `package-lock.json` (intentionally ignored; installs resolve `astro` from the pinned version in `package.json`).
+Local-only files not committed: `test.mjs`, `test-cinema.mjs`, `node_modules/`, `dist/`, `.astro/` (intentionally ignored; installs resolve `astro` from the pinned version in `package.json`).
 
 ---
 
@@ -233,14 +233,17 @@ Edit `src/data/site.js` unless noted:
 
 ## 8. Deployment & verification checklist
 
+Production uses a private combined release. This public checkout supplies the website and base intake code. Merge website updates into the private release checkout, run the locked build and tests, and verify the combined Worker and asset bindings before separate promotion. Promoting a public-only build removes the owner reports. Preserve Cloudflare Access throughout.
+
+
 ```bash
-npm install
+npm ci
 npm run build        # expect: 17 page(s) built
 npm run preview      # local static preview
 ```
 
-After pushing to `main`, Cloudflare Workers Builds auto-runs `npm run build` and `npx wrangler deploy`. Verify:
-1. Cloudflare dashboard → Worker `cascadia-living-nubobot` has a new deployment.
+After pushing to `main`, Cloudflare Workers Builds auto-runs `npm run build` and `npx wrangler versions upload`. Verify:
+1. Cloudflare dashboard → Worker `cascadia-living-nubobot` shows a new staged version. Verify the production version is still the approved private release.
 2. `curl -I https://cascadia-living-nubobot.johnson-bryce.workers.dev/` returns **302** to Cloudflare Access login (from an unauthenticated client).
 3. Signed-in owner can load home, navigate to Properties, filter/search/save, open property detail (calculator + showing form), Areas pins, Sell steps, Insights articles, Contact context carryover.
 4. Hard-refresh if old cached HTML appears (`cache-control: max-age=0, must-revalidate`).
@@ -273,11 +276,11 @@ Manual QA already performed (at time of handoff): guided finder persistence, pro
 ## 10. Handoff for a new agent / developer
 
 1. Read this README and `AGENTS.md` first.
-2. Clone repo, `npm install`, `npm run build`, `npm run dev`.
+2. Clone repo, `npm ci`, `npm run build`, `npm run dev`.
 3. Confirm Cloudflare Worker `cascadia-living-nubobot` and its Access app exist; **do not modify any other Cascadia workers/Access apps**.
-4. Make focused edits in `src/` (and `assets-chunks/` if imagery changes); never commit `public/images/`, `public/logo.webp`, `node_modules/`, `dist/`, `package-lock.json`, or local test scripts.
+4. Make focused edits in `src/` (and `assets-chunks/` if imagery changes); never commit `public/images/`, `public/logo.webp`, `node_modules/`, `dist/`, or local test scripts.
 5. Build locally and screenshot/verify changes before pushing.
-6. Push to `main` → wait for Cloudflare Workers Builds deployment → verify HTTP 302 for unauthenticated request and preview renders.
+6. Push to `main` → verify the staged build and current production version → verify HTTP 302 for unauthenticated request and preview renders.
 7. Update this README when you add/change infrastructure, placeholders, or features.
 
 **Ownership/access:** site belongs to the Cascadia Living owner. GitHub repo, Cloudflare account, domain registrar, and Siteglade account are held by the owner. Do not store credentials or personal allowlist info in this public repo.
