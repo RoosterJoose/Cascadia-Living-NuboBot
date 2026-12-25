@@ -8,22 +8,22 @@ export function reconcile(rows,records,tasks){
   const contacts=Array.isArray(data?.contact)?data.contact:[data?.contact];
   if(matches.length!==1||contacts.length!==1||contacts[0]?.id!==row.contact||
      data?.evidence_ref!==row.note||!data?.owner_ref||review.length!==1||
-     review[0].assigned_to!==data.owner_ref||review[0].status==='cancelled'||
-     !review[0].description?.includes(row.note)){
+     review[0].assigned_to!==data.owner_ref||!review[0].verified||
+     review[0].description!==row.note){
    mismatches++;continue;
   }
   if(!['resolved','declined','duplicate'].includes(data.status)){
    open++;
    if(!data.acknowledged_at&&!data.responded_at)unacknowledged++;
-   if(review[0].status==='completed')mismatches++;
-  }else if(review[0].status!=='completed')mismatches++;
+
+  }
  }
  return {checkedReceipts:rows.length,mismatches,open,unacknowledged};
 }
 export async function monitor(env,hash,send=fetch){
  const db=env.INTAKE;
- const previous=await db.prepare('SELECT checked FROM operations_snapshot WHERE slot=1').first();
- if(previous&&Date.now()-Date.parse(previous.checked)<14.5*60000)return;
+ const previous=await db.prepare('SELECT checked,report FROM operations_snapshot WHERE slot=1').first();
+ if(previous&&JSON.parse(previous.report).source==='runs'&&Date.now()-Date.parse(previous.checked)<14.5*60000)return;
  const checked=new Date().toISOString();
  let stage='configuration',report;
  try{
@@ -58,11 +58,34 @@ export async function monitor(env,hash,send=fetch){
   }
   const rows=await db.prepare("SELECT id,contact,note FROM receipts WHERE state='accepted' ORDER BY updated DESC LIMIT 100").all();
   const records=await pages('receipts','/objects/inquiry_receipts/records?workspace_id='+encodeURIComponent(workspace)+'&');
-  const tasks=await pages('tasks','/tasks?');
+  const listeners=active.filter(w=>(w.trigger?.type??w.trigger)==='custom_event');
+  if(listeners.length!==1)throw Error();
+  const path='/workflows/'+listeners[0].id;
+  const workflow=await get('listener',path);
+  const owner=workflow.steps.find(s=>s.id==='review')?.config.assigned_to;
+  if(!owner||workflow.version!==4||workflow.workspace_id!==workspace)throw Error();
+  const tasks=[];
+  let cursor='';
+  for(let i=0;i<10;i++){
+   const page=await get('runs',path+'/runs?limit=50&tests=exclude'+cursor);
+   for(const run of page.runs){
+    if(run.is_test)continue;
+    const step=id=>run.steps?.find(s=>s.step_id===id)?.output;
+    const id=step('submission')?.operand;
+    if(!id)continue;
+    const action=step('review');
+    tasks.push({title:'Review Cascadia inquiry — '+id,description:step('note')?.operand,assigned_to:owner,
+      verified:!!(run.status==='completed'&&action?.ok&&action.task_id&&action.contact_id===run.record_id&&
+       action.title==='Review Cascadia inquiry — '+id&&step('alert')?.told===1&&rows.results.some(r=>r.id===id&&r.contact===run.record_id))});
+   }
+   if(!page.next_before)break;
+   if(i===9)throw Error();
+   cursor='&before='+encodeURIComponent(page.next_before);
+  }
   const summary=reconcile(rows.results,records,tasks);
   report={status:summary.mismatches?'review':'matched',active:active.length,...summary};
  }catch{report={status:'incomplete',stage}}
- await db.prepare('INSERT OR REPLACE INTO operations_snapshot(slot,checked,report) VALUES(1,?,?)').bind(checked,JSON.stringify(report)).run();
+ await db.prepare('INSERT OR REPLACE INTO operations_snapshot(slot,checked,report) VALUES(1,?,?)').bind(checked,JSON.stringify({...report,source:"runs"})).run();
 }
 export async function overview(db){
  const row=await db.prepare('SELECT checked,report FROM operations_snapshot WHERE slot=1').first();

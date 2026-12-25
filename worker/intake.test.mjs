@@ -67,13 +67,13 @@ import {monitor,overview,reconcile} from './monitor.mjs';
 test('owner report rejects signed-out reads',async()=>{
  assert.equal((await worker.fetch(new Request('https://cascadia-living-nubobot.johnson-bryce.workers.dev/api/operations'),{})).status,403);
 });
-test('receipt checks catch missing, duplicate, stale or reassigned work',()=>{
+test('receipt checks catch missing, duplicate, failed or misrouted task creation',()=>{
  const rows=[{id:'1',contact:'c',note:'note'}],records=[{data:{reference:'1',contact:[{id:'c'}],evidence_ref:'note',owner_ref:'owner',status:'open'}}];
- const t={title:'Review Cascadia inquiry — 1',description:'note',assigned_to:'owner',status:'pending'};
+ const t={title:'Review Cascadia inquiry — 1',description:'note',assigned_to:'owner',verified:true};
  assert.equal(reconcile(rows,records,[t]).unacknowledged,1);
- for(const tasks of [[],[t,t],[{...t,assigned_to:'other'}],[{...t,status:'completed'}]])assert.equal(reconcile(rows,records,tasks).mismatches,1);
+ for(const tasks of [[],[t,t],[{...t,assigned_to:'other'}],[{...t,verified:false}]])assert.equal(reconcile(rows,records,tasks).mismatches,1);
  records[0].data.status='resolved';
- assert.equal(reconcile(rows,records,[{...t,status:'completed'}]).mismatches,0);
+ assert.equal(reconcile(rows,records,[t]).mismatches,0);
 });
 test('failed monitoring records no sensitive content and limits retries',async()=>{
  const env={...setup(),CRM_API_KEY:'fixture',CRM_DELIVERY_ENABLED:'true'};
