@@ -1,3 +1,4 @@
+import {monitor,overview} from './monitor.mjs';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { listings } from '../src/data/listings.js';
 const issuer = 'https://bitter-bonus-0748.cloudflareaccess.com';
@@ -114,12 +115,17 @@ export default {
  async fetch(req,env){
   const url=new URL(req.url);
   if(url.hostname!==host||url.protocol!=='https:')return new Response(null,{status:403});
-  if(url.pathname!=='/api/inquiry')return env.ASSETS.fetch(req);
-  if(req.method!=='POST'||req.headers.get('origin')!==url.origin||req.headers.get('content-type')!=='application/json')return reply({},403);
+  const dashboard=url.pathname==='/api/operations';
+  if(!dashboard&&url.pathname!=='/api/inquiry')return env.ASSETS.fetch(req);
+  if(dashboard?req.method!=='GET':req.method!=='POST'||req.headers.get('origin')!==url.origin||req.headers.get('content-type')!=='application/json')return reply({},403);
   try{await jwtVerify(req.headers.get('Cf-Access-Jwt-Assertion'),keys,{issuer,audience,algorithms:['RS256'],requiredClaims:['exp','sub','email']})}catch{return reply({},403)}
+  if(dashboard)return reply(await overview(env.INTAKE));
   if(!req.headers.has('content-length')||Number(req.headers.get('content-length'))>16000)return reply({},413);
   let data;try{data=await req.json()}catch{return reply({},400)}
   try{return await submit(data,env)}catch{return reply({},503)}
  },
- async scheduled(_,env){await drain(env)}
+ async scheduled(_,env){
+  await drain(env);
+  await monitor(env,hash);
+ }
 };
